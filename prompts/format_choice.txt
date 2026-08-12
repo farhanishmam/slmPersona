@@ -1,0 +1,2 @@
+### Format Instructions:
+Reply with only the number of the selected option for the masked answer, and nothing else. For example: 2

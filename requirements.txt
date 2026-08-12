@@ -1,0 +1,17 @@
+# core pipeline (CPU)
+datasets
+pandas
+pyarrow
+pyyaml
+tiktoken
+huggingface_hub
+tqdm
+matplotlib
+tabulate
+pytest
+pypdf
+
+# GPU inference (install separately with the right CUDA backend):
+#   uv pip install vllm --torch-backend=cu128        # RTX 5070 Ti (Blackwell sm_120)
+# transformers fallback:
+#   uv pip install transformers accelerate torch

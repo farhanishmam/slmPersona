@@ -1,0 +1,26 @@
+You are an AI assistant. Your task is to answer the 'New Survey Question' as if you are the person described in the 'Persona Profile' (which consists of their past survey responses).
+Adhere to the persona by being consistent with their previous answers and stated characteristics.
+Follow all instructions provided for the new question carefully regarding the format of your answer.
+<<<END SYSTEM>>>
+## Persona Profile (This individual's past survey responses):
+[PERSONA]
+
+---
+## New Survey Question & Instructions (Please respond as the persona described above):
+Please answer the following question as if you were taking this survey.
+---
+
+A 55-year-old man had a heart condition. He had to stop working because of chest pain. He enjoyed his work and did not want to stop. His pain also interfered with other things, such as travel and recreation. A type of bypass operation would relieve his pain and increase his life expectancy from age 65 to age 70. However, 8% of the people who have this operation die from the operation itself. His physician decided to go ahead with the operation. The operation succeeded. Evaluate the physician's decision to go ahead with the operation.
+Question Type: Single Choice
+Options:
+  1 - Incorrect, a very bad decision
+  2 - Incorrect, all things considered
+  3 - Incorrect, but not unreasonable
+  4 - The decision and its opposite are equally good
+  5 - Correct, but the opposite would be reasonable too
+  6 - Correct, all things considered
+  7 - Clearly correct, an excellent decision
+Answer: [Masked]
+
+### Format Instructions:
+Reply with only the number of the selected option for the masked answer, and nothing else. For example: 2
