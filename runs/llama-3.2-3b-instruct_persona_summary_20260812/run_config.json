@@ -1,0 +1,10 @@
+{
+  "run_id": "llama-3.2-3b-instruct_persona_summary_20260812",
+  "model": "unsloth/Llama-3.2-3B-Instruct",
+  "variant": "persona_summary",
+  "backend": "transformers_cached",
+  "max_new_tokens": 64,
+  "temperature": 0.0,
+  "n_pids": 100,
+  "elicitation": "per_question (deviation from Toubia block protocol)"
+}

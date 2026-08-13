@@ -4,11 +4,14 @@
     python -m src.run --variant persona_summary --backend mock --limit-personas 2   # plumbing smoke
 
 Backends:
-    vllm          GPU box (RTX 5070 Ti): automatic prefix caching means each
-                  persona's ~32K prefix is computed once across its ~90 items.
-                  Requires recent vLLM with CUDA 12.8 wheels (Blackwell sm_120).
-    transformers  slow fallback / Mac smoke (cuda, mps or cpu)
-    mock          no model; returns canned answers to test the pipeline
+    vllm                GPU box (Linux): automatic prefix caching means each
+                        persona's ~32K prefix is computed once across its ~90 items.
+                        Requires recent vLLM with CUDA 12.8 wheels (Blackwell sm_120).
+    transformers_cached transformers with manual persona-prefix KV caching —
+                        same prefix-reuse idea as vllm, works on native Windows
+                        (where vllm has no wheels). Preferred on the Windows GPU box.
+    transformers        slow naive fallback / Mac smoke (cuda, mps or cpu)
+    mock                no model; returns canned answers to test the pipeline
 
 Each call appends one JSONL row to runs/{run_id}/raw.jsonl; on restart,
 existing (pid, item_id) pairs are skipped. Never overwrites.
@@ -37,6 +40,26 @@ PROCESSED = ROOT / "data" / "processed"
 # ---------------------------------------------------------------------------
 # Backends
 # ---------------------------------------------------------------------------
+
+
+def _sdpa_priority():
+    """Context manager preferring cuDNN SDPA. Default dispatch on Windows falls
+    back to the fp32 math kernel for GQA decode with no mask (flash kernels are
+    not compiled into Windows torch wheels, mem-efficient can't do enable_gqa,
+    and cuDNN ranks below math) — measured ~100x slower per decode token at 35K
+    context on the RTX 5070 Ti. Priority order fixes it; no-op where unavailable."""
+    try:
+        from torch.nn.attention import SDPBackend, sdpa_kernel
+
+        return sdpa_kernel(
+            [SDPBackend.CUDNN_ATTENTION, SDPBackend.FLASH_ATTENTION,
+             SDPBackend.EFFICIENT_ATTENTION, SDPBackend.MATH],
+            set_priority=True,
+        )
+    except Exception:
+        import contextlib
+
+        return contextlib.nullcontext()
 
 
 class MockBackend:
@@ -85,18 +108,20 @@ class TransformersBackend:
         self.device = "cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu"
         self.tok = AutoTokenizer.from_pretrained(model)
         dtype = torch.bfloat16 if self.device == "cuda" else torch.float16
-        self.model = AutoModelForCausalLM.from_pretrained(model, torch_dtype=dtype).to(self.device)
+        self.model = AutoModelForCausalLM.from_pretrained(model, dtype=dtype).to(self.device)
         self.model.eval()
 
     def generate(self, batch: list[tuple[str, str]], max_tokens: int) -> list[str]:
         out = []
         for system, user in batch:
-            ids = self.tok.apply_chat_template(
+            enc = self.tok.apply_chat_template(
                 [{"role": "system", "content": system}, {"role": "user", "content": user}],
                 add_generation_prompt=True,
                 return_tensors="pt",
-            ).to(self.device)
-            with self.torch.no_grad():
+            )
+            # transformers 4.x returns a tensor; 5.x returns a BatchEncoding
+            ids = (enc if hasattr(enc, "shape") else enc["input_ids"]).to(self.device)
+            with self.torch.no_grad(), _sdpa_priority():
                 gen = self.model.generate(
                     ids, max_new_tokens=max_tokens, do_sample=False,
                     pad_token_id=self.tok.eos_token_id,
@@ -105,7 +130,127 @@ class TransformersBackend:
         return out
 
 
-BACKENDS = {"mock": MockBackend, "vllm": VllmBackend, "transformers": TransformersBackend}
+class CachedTransformersBackend:
+    """TransformersBackend + persona-prefix KV caching.
+
+    The main loop already groups work by persona, so consecutive prompts share
+    a long token prefix (system + header + persona, ~35K tok for persona_text).
+    Before each call the KV cache is cropped to the longest common token prefix
+    with the previous prompt and only the divergent suffix is prefilled.
+    Under causal attention the prefix KVs are position-wise identical to a full
+    prefill, so greedy outputs match the naive backend (this is the same
+    equivalence vLLM's automatic prefix caching relies on).
+
+    Prefill runs through the base decoder (no lm_head) in chunks: computing
+    logits for a 35K-token prompt in one forward would need ~18 GB for the
+    vocab projection alone. Chunking also keeps the SDPA attention buffers
+    bounded — on this Windows box SDPA falls back to the math kernel for long
+    sequences, and a single 35K-token prefill would materialize a 35K x 35K
+    attention matrix (~112 GB); the naive backend OOMs on exactly that.
+    """
+
+    PREFILL_CHUNK = 1024
+
+    def __init__(self, model: str, max_model_len: int, _gpu_mem: float):
+        import torch
+        from transformers import AutoModelForCausalLM, AutoTokenizer
+
+        self.torch = torch
+        self.device = "cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu"
+        self.tok = AutoTokenizer.from_pretrained(model)
+        dtype = torch.bfloat16 if self.device == "cuda" else torch.float16
+        self.model = AutoModelForCausalLM.from_pretrained(model, dtype=dtype).to(self.device)
+        self.model.eval()
+        self._cache = None
+        self._cache_ids: list[int] = []
+
+    def _prompt_ids(self, system: str, user: str) -> list[int]:
+        enc = self.tok.apply_chat_template(
+            [{"role": "system", "content": system}, {"role": "user", "content": user}],
+            add_generation_prompt=True,
+        )
+        # 4.x: list[int]; 5.x: BatchEncoding whose input_ids may be nested
+        ids = enc["input_ids"] if hasattr(enc, "keys") else enc
+        if hasattr(ids, "tolist"):
+            ids = ids.tolist()
+        ids = list(ids)
+        if ids and isinstance(ids[0], (list, tuple)):
+            ids = list(ids[0])
+        return ids
+
+    def _common_prefix_len(self, ids: list[int]) -> int:
+        n = min(len(self._cache_ids), len(ids) - 1)  # always leave >=1 token to forward
+        i = 0
+        while i < n and self._cache_ids[i] == ids[i]:
+            i += 1
+        return i
+
+    def _extend_cache(self, ids: list[int], upto: int) -> None:
+        """Prefill the cache to cover ids[:upto], in chunks, without lm_head."""
+        base = getattr(self.model, "model", self.model)
+        pos = len(self._cache_ids)
+        while pos < upto:
+            chunk = ids[pos : min(pos + self.PREFILL_CHUNK, upto)]
+            t = self.torch.tensor([chunk], device=self.device)
+            with self.torch.no_grad(), _sdpa_priority():
+                out = base(input_ids=t, past_key_values=self._cache, use_cache=True)
+            self._cache = out.past_key_values
+            pos += len(chunk)
+            self._cache_ids = list(ids[:pos])
+
+    def _crop_cache(self, keep: int) -> None:
+        """Truncate the cache to its first `keep` tokens.
+
+        transformers 5.x crop() semantics are tokens-to-remove (negative);
+        positive values only work via a legacy branch removed in 5.18, so
+        express the crop as a negative delta from the live cache length."""
+        cur = self._cache.get_seq_length()
+        if keep < cur:
+            self._cache.crop(keep - cur)
+        self._cache_ids = self._cache_ids[:keep]
+
+    def generate(self, batch: list[tuple[str, str]], max_tokens: int) -> list[str]:
+        from transformers import DynamicCache
+
+        out = []
+        for system, user in batch:
+            ids = self._prompt_ids(system, user)
+            keep = self._common_prefix_len(ids)
+            if self._cache is None or keep == 0:
+                # new persona: drop the old KV (and its VRAM) before re-prefilling
+                self._cache = None
+                if self.device == "cuda":
+                    self.torch.cuda.empty_cache()
+                self._cache = DynamicCache()
+                self._cache_ids = []
+            elif keep < len(self._cache_ids):
+                self._crop_cache(keep)
+            self._extend_cache(ids, len(ids) - 1)
+
+            t = self.torch.tensor([ids], device=self.device)
+            with self.torch.no_grad(), _sdpa_priority():
+                gen = self.model.generate(
+                    t,
+                    attention_mask=self.torch.ones_like(t),
+                    past_key_values=self._cache,
+                    max_new_tokens=max_tokens,
+                    do_sample=False,
+                    pad_token_id=self.tok.eos_token_id,
+                )
+            out.append(self.tok.decode(gen[0, t.shape[1] :], skip_special_tokens=True))
+            # the cache now also covers the generated tokens; roll it back to
+            # the prompt-only prefix so the next item starts from clean state
+            self._cache_ids = list(ids)  # cache covers >= the full prompt here
+            self._crop_cache(len(ids) - 1)
+        return out
+
+
+BACKENDS = {
+    "mock": MockBackend,
+    "vllm": VllmBackend,
+    "transformers": TransformersBackend,
+    "transformers_cached": CachedTransformersBackend,
+}
 
 
 # ---------------------------------------------------------------------------
@@ -132,6 +277,7 @@ def main() -> None:
     ap.add_argument("--limit-personas", type=int, default=None)
     ap.add_argument("--limit-items", type=int, default=None)
     ap.add_argument("--run-suffix", default="", help="appended to run_id")
+    ap.add_argument("--run-id", default=None, help="explicit run_id override (lets a resume keep its run_id across midnight)")
     args = ap.parse_args()
 
     cfg = yaml.safe_load(open(ROOT / "config.yaml"))
@@ -148,18 +294,25 @@ def main() -> None:
         pids = pids[: args.limit_personas]
 
     date = datetime.date.today().strftime("%Y%m%d")
-    run_id = f"{model_short}_{args.variant}_{date}{args.run_suffix}"
+    run_id = args.run_id or f"{model_short}_{args.variant}_{date}{args.run_suffix}"
     run_dir = ROOT / "runs" / run_id
     run_dir.mkdir(parents=True, exist_ok=True)
     raw_path = run_dir / "raw.jsonl"
 
     done = set()
     if raw_path.exists():
+        n_bad = 0
         with open(raw_path) as f:
             for line in f:
-                r = json.loads(line)
-                done.add((r["pid"], r["item_id"]))
-        print(f"resuming: {len(done)} calls already in {raw_path.name}")
+                if not line.strip():
+                    continue
+                try:
+                    r = json.loads(line)
+                    done.add((r["pid"], r["item_id"]))
+                except json.JSONDecodeError:
+                    n_bad += 1  # torn line from an interrupted write; its call is re-queried
+        note = f" ({n_bad} malformed line(s) skipped; their calls will be re-run)" if n_bad else ""
+        print(f"resuming: {len(done)} calls already in {raw_path.name}{note}")
 
     (run_dir / "run_config.json").write_text(
         json.dumps(

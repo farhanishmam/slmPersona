@@ -81,10 +81,17 @@ def parse_output(raw: str, item) -> tuple[float | None, str]:
 
 
 def load_run(run_id: str) -> pd.DataFrame:
-    rows = []
+    rows, n_bad = [], 0
     with open(ROOT / "runs" / run_id / "raw.jsonl") as f:
         for line in f:
-            rows.append(json.loads(line))
+            if not line.strip():
+                continue
+            try:
+                rows.append(json.loads(line))
+            except json.JSONDecodeError:
+                n_bad += 1  # torn line from an interrupted write; the resumed run re-queried it
+    if n_bad:
+        print(f"warning: skipped {n_bad} malformed line(s) in raw.jsonl", file=sys.stderr)
     return pd.DataFrame(rows)
 
 

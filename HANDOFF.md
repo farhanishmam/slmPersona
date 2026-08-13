@@ -1,31 +1,44 @@
 # Session handoff note
 
-The Claude Code conversation that built this pipeline lives on the Mac
-(project folder `~/Desktop/Algoverse/Persona`, which contains this repo).
+**Update 2026-08-13 (Windows GPU box, RTX 5070 Ti): the pilot is DONE.** The original
+Mac session note is preserved at the bottom.
 
-**Session ID:** `75352159-9a8f-4403-9c9d-1905be9c518d`
+## Current state
 
-## To pick that conversation back up
+- Grader gate PASSED on this machine (81.73 / 71.71 / 59.27), 20/20 tests green.
+- Pilot (100 personas x ~92 answered items, greedy, per-question calls):
+  - `persona_summary` -> **65.06%** (parse rate 100%), run `llama-3.2-3b-instruct_persona_summary_20260812`
+  - `persona_text`    -> **64.27%** (worst-case 64.08%, parse 99.96%), run `llama-3.2-3b-instruct_persona_text_20260812`
+  - matched random 59.5 / matched human retest 82.0.
+- **Pre-registered decision rule: 64.27% >= 63% -> proceed to full 2,058 + model ladder.**
+- Headline scientific note: at 3B, summaries slightly BEAT full 35K transcripts (frontier
+  gained +3.7 from text). Discrete-choice items collapse under text personas (48.6% vs
+  55.9%); `prob matching vs. max` falls to 22% (below binary chance) — inspect before the
+  full run. Full report: `results/llama-3.2-3b-instruct_persona_text_20260812/report.md`
+  (includes environment notes + deviations).
+- `runs/` and `results/` for both pilot runs are committed in this repo (4.5 MB total);
+  `data/` is regenerated via `scripts/fetch_data.py` + `python -m src.data`.
 
-- **On the Mac (terminal):** `cd ~/Desktop/Algoverse/Persona && claude --resume 75352159-9a8f-4403-9c9d-1905be9c518d`
-  (or `claude --continue` for the most recent session, or `claude --resume` for a picker)
-- **Into the desktop app:** resume it in the terminal as above, then type `/desktop`
-  to hand the running session over to the desktop app's chat UI.
-- **To the cloud / another machine:** resume it in the terminal, then use `/teleport`
-  to push it to claude.ai/code; from any other machine, `claude --teleport <session-id>`
-  (or **Open in > Terminal** on the web) pulls it down. Note: a teleport creates a
-  local copy — history doesn't sync back automatically.
+## Windows GPU box specifics (read before running here)
 
-## If you just want to continue the WORK (recommended on the GPU box)
+- No vLLM on native Windows -> use `--backend transformers_cached` (persona-prefix KV cache,
+  verified output-identical to naive full prefill; see `scripts/verify_cached_backend.py`).
+- Weights: `unsloth/Llama-3.2-3B-Instruct` mirror via `--model` (gated meta repo needs an HF
+  token this box doesn't have; mirror verified faithful — see report env notes).
+- Always run with `PYTHONUTF8=1`; launch long runs with `python -u`; on resume across
+  midnight pass `--run-id <original>`. Env: `.venv` (Py 3.12.13, torch 2.11.0+cu128,
+  transformers 5.15.0).
+- Timing on this card: summary run ~15 min; text run ~9 h (~4 s/item at 35K ctx).
+  Full 2,058 text run would be ~7 days GPU time; summary ~5 h. 16 GB caps bf16 + 35K ctx
+  at ~4-5B params for the ladder.
 
-You don't need the old conversation. Clone this repo and start fresh:
+## Next steps
 
-```bash
-claude
-```
+1. Inspect `prob matching vs. max` failures in the text run (`results/.../parsed.csv`).
+2. Decide ladder vs full-2,058 (see timings above), then run.
 
-A new session reads `README.md` (setup + pipeline commands) and `CLAUDE.md`
-(guardrails). Current state: grader gate PASSED (81.73/71.71/59.27 vs paper's
-81.72/71.72/59.17), all 20 tests green, pilot NOT yet run. Next step:
-`python -m src.run --variant persona_summary --backend vllm`, then the text
-variant, then grade + report (see README).
+---
+
+*Original note (Mac, 2026-08-12):* the conversation that built this pipeline lives on the
+Mac (`~/Desktop/Algoverse/Persona`), session `75352159-9a8f-4403-9c9d-1905be9c518d`
+(`claude --resume <id>`). Grader gate had passed there; the pilot itself ran here.
