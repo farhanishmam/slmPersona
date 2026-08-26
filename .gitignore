@@ -1,0 +1,41 @@
+# Secrets / credentials
+*.pem
+.env
+.env.*
+.aws/
+credentials
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Generated Twin2K outputs
+twin2k_slm_results/
+generation_shards/
+unique_prompt_generations.json
+unique_prompt_manifest.csv
+participant_summary.csv
+field_scores.csv
+task_scores.csv
+experiment_metadata.json
+preflight_failures.csv
+
+# Logs / telemetry
+*.log
+gpu-*.csv
+gpu-*.pid
+
+# Large archives / checksums
+*.tar.gz
+*.sha256
+
+# Model / cache data
+.cache/
+huggingface/
+models/
+
+# macOS
+.DS_Store
