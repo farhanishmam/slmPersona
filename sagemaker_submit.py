@@ -94,6 +94,10 @@ def main():
     p.add_argument("--backend", default="vllm")
     p.add_argument("--model", default=None,
                    help="HF model id override passed to src.run (e.g. Qwen/Qwen3-4B)")
+    p.add_argument("--models", default=None,
+                   help="comma-separated HF ids run SEQUENTIALLY in one job "
+                        "(e.g. Qwen/Qwen3-0.6B,Qwen/Qwen3-1.7B,Qwen/Qwen3-4B,Qwen/Qwen3-8B); "
+                        "one job = one quota slot, container setup paid once")
     p.add_argument("--gpu-usd", type=float, default=None,
                    help="instance $/hr for the cost ledger (default: 1.10 on-demand, 0.40 spot estimate)")
     p.add_argument("--instance", default=None,
@@ -117,7 +121,8 @@ def main():
     instance = args.instance or os.environ.get("INSTANCE_TYPE", "ml.g6.xlarge")
 
     # SageMaker job names: [a-zA-Z0-9](-*[a-zA-Z0-9])* — no underscores
-    job_name = args.job_name or f"twin2k-{args.condition.replace('_', '-')}-{int(time.time())}"
+    tag = f"-ladder{len(args.models.split(','))}" if args.models else ""
+    job_name = args.job_name or f"twin2k-{args.condition.replace('_', '-')}{tag}-{int(time.time())}"
 
     image_uri = (
         f"763104351884.dkr.ecr.{region}.amazonaws.com/"
@@ -134,8 +139,12 @@ def main():
         "HF_TOKEN": os.environ.get("HF_TOKEN", ""),
         "GPU_HOURLY_USD": str(gpu_usd),
     }
+    if args.model and args.models:
+        p.error("use --model or --models, not both")
     if args.model:
         environment["MODEL"] = args.model
+    if args.models:
+        environment["MODELS"] = args.models
     if args.limit_personas:
         environment["LIMIT_PERSONAS"] = str(args.limit_personas)
     if args.limit_items:
@@ -144,7 +153,7 @@ def main():
     print(f"\n{'=' * 60}")
     print(f"  Job:       {job_name}")
     print(f"  Condition: {args.condition}  (backend: {args.backend})")
-    print(f"  Model:     {args.model or 'config.yaml default'}   Ledger rate: ${gpu_usd}/hr")
+    print(f"  Model(s):  {args.models or args.model or 'config.yaml default'}   Ledger rate: ${gpu_usd}/hr")
     print(f"  Instance:  {instance}{' (spot)' if args.spot else ' (on-demand)'}")
     print(f"  Max run:   {args.max_hours}h")
     print(f"  Source:    {staging_dir}")

@@ -52,36 +52,56 @@ def main():
         )
         cfg_path.write_text(cfg)
 
-    cmd = [sys.executable, "-m", "src.run", "--condition", condition, "--backend", backend]
-    if os.environ.get("MODEL"):
-        cmd += ["--model", os.environ["MODEL"]]
-    for flag, var in (("--limit-personas", "LIMIT_PERSONAS"), ("--limit-items", "LIMIT_ITEMS")):
-        if os.environ.get(var):
-            cmd += [flag, os.environ[var]]
-    sh(cmd)
-
-    run_dirs = sorted((p for p in runs.iterdir() if p.is_dir()), key=lambda p: p.stat().st_mtime)
-    run_id = run_dirs[-1].name
-
-    # Copy the raw run to the model dir BEFORE grading: inference is the
-    # expensive part, and a grading crash must never cost us the raw.jsonl.
+    # --models runs a ladder sequentially in one job; --model is the 1-element case
+    models = [m.strip() for m in os.environ.get(
+        "MODELS", os.environ.get("MODEL", "")).split(",") if m.strip()] or [None]
     model_dir = Path("/opt/ml/model")
-    if model_dir.exists():
-        shutil.copytree(runs / run_id, model_dir / "runs" / run_id, dirs_exist_ok=True)
-        # reflections/routing caches were (re)generated here for this model —
-        # ship them home so later runs and local inspection reuse them
-        for cache in ("reflections", "routing"):
-            src = ROOT / cache
+
+    def save(run_id=None):
+        """Checkpoint outputs to the S3-bound model dir. Called after every
+        stage so a crash mid-ladder never loses a finished model's work."""
+        if not model_dir.exists():
+            return
+        if run_id:
+            shutil.copytree(runs / run_id, model_dir / "runs" / run_id, dirs_exist_ok=True)
+        for extra in ("reflections", "routing", "results"):
+            src = ROOT / extra
             if src.exists():
-                shutil.copytree(src, model_dir / cache, dirs_exist_ok=True)
+                shutil.copytree(src, model_dir / extra, dirs_exist_ok=True)
 
-    sh([sys.executable, "-m", "src.grade", "--run-id", run_id])
+    failures = []
+    for model in models:
+        cmd = [sys.executable, "-m", "src.run", "--condition", condition, "--backend", backend]
+        if model:
+            cmd += ["--model", model]
+        for flag, var in (("--limit-personas", "LIMIT_PERSONAS"), ("--limit-items", "LIMIT_ITEMS")):
+            if os.environ.get(var):
+                cmd += [flag, os.environ[var]]
+        before = {p.name for p in runs.iterdir() if p.is_dir()}
+        try:
+            sh(cmd)
+        except subprocess.CalledProcessError:
+            # one model failing (e.g. OOM) must not kill the rest of the ladder
+            failures.append(model or "default")
+            save()
+            continue
+        new_dirs = sorted((p for p in runs.iterdir() if p.is_dir()),
+                          key=lambda p: p.stat().st_mtime)
+        run_id = next((p.name for p in reversed(new_dirs) if p.name not in before),
+                      new_dirs[-1].name)
 
-    if model_dir.exists():
-        shutil.copytree(runs / run_id, model_dir / "runs" / run_id, dirs_exist_ok=True)
-        results = ROOT / "results"
-        if results.exists():
-            shutil.copytree(results, model_dir / "results", dirs_exist_ok=True)
+        # Checkpoint the raw run BEFORE grading: inference is the expensive
+        # part, and a grading crash must never cost us the raw.jsonl.
+        save(run_id)
+        try:
+            sh([sys.executable, "-m", "src.grade", "--run-id", run_id])
+        except subprocess.CalledProcessError:
+            failures.append(f"{model or 'default'} (grade)")
+        save(run_id)
+
+    if failures:
+        print(f"LADDER INCOMPLETE — failed: {failures}", flush=True)
+        sys.exit(1)  # mark the job Failed so nobody mistakes a partial ladder for done
 
 
 if __name__ == "__main__":

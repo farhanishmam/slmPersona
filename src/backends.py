@@ -74,12 +74,27 @@ class VllmBackend:
     def __init__(self, model: str, max_model_len: int, gpu_memory_utilization: float):
         from vllm import LLM, SamplingParams
 
-        self.llm = LLM(
-            model=model,
-            enable_prefix_caching=True,
-            max_model_len=max_model_len,
-            gpu_memory_utilization=gpu_memory_utilization,
-        )
+        try:
+            self.llm = LLM(
+                model=model,
+                enable_prefix_caching=True,
+                max_model_len=max_model_len,
+                gpu_memory_utilization=gpu_memory_utilization,
+            )
+        except ValueError as e:
+            # config's max_model_len is sized for Llama (128K native); models
+            # with a smaller native window (Qwen3: 40960) make vLLM refuse.
+            # Fall back to the model's own maximum — fine for every condition
+            # except persona_text on <41K-context models, which needs YaRN.
+            if "max_model_len" not in str(e):
+                raise
+            print(f"vllm: requested max_model_len={max_model_len} exceeds the model's "
+                  f"native window; retrying with the model default ({e})", flush=True)
+            self.llm = LLM(
+                model=model,
+                enable_prefix_caching=True,
+                gpu_memory_utilization=gpu_memory_utilization,
+            )
         self.SamplingParams = SamplingParams
 
     def generate(self, batch: list[tuple[str, str]], max_tokens: int) -> list[Gen]:
