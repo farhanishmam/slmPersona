@@ -44,7 +44,17 @@ def main():
         runs.symlink_to(ckpt / "runs")
     runs.mkdir(exist_ok=True)
 
+    # price the cost ledger for this instance (config.yaml ships with null)
+    if os.environ.get("GPU_HOURLY_USD"):
+        cfg_path = ROOT / "config.yaml"
+        cfg = cfg_path.read_text().replace(
+            "gpu_hourly_usd: null", f"gpu_hourly_usd: {os.environ['GPU_HOURLY_USD']}"
+        )
+        cfg_path.write_text(cfg)
+
     cmd = [sys.executable, "-m", "src.run", "--condition", condition, "--backend", backend]
+    if os.environ.get("MODEL"):
+        cmd += ["--model", os.environ["MODEL"]]
     for flag, var in (("--limit-personas", "LIMIT_PERSONAS"), ("--limit-items", "LIMIT_ITEMS")):
         if os.environ.get(var):
             cmd += [flag, os.environ[var]]
@@ -52,9 +62,21 @@ def main():
 
     run_dirs = sorted((p for p in runs.iterdir() if p.is_dir()), key=lambda p: p.stat().st_mtime)
     run_id = run_dirs[-1].name
+
+    # Copy the raw run to the model dir BEFORE grading: inference is the
+    # expensive part, and a grading crash must never cost us the raw.jsonl.
+    model_dir = Path("/opt/ml/model")
+    if model_dir.exists():
+        shutil.copytree(runs / run_id, model_dir / "runs" / run_id, dirs_exist_ok=True)
+        # reflections/routing caches were (re)generated here for this model —
+        # ship them home so later runs and local inspection reuse them
+        for cache in ("reflections", "routing"):
+            src = ROOT / cache
+            if src.exists():
+                shutil.copytree(src, model_dir / cache, dirs_exist_ok=True)
+
     sh([sys.executable, "-m", "src.grade", "--run-id", run_id])
 
-    model_dir = Path("/opt/ml/model")
     if model_dir.exists():
         shutil.copytree(runs / run_id, model_dir / "runs" / run_id, dirs_exist_ok=True)
         results = ROOT / "results"

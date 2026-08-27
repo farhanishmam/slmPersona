@@ -48,6 +48,10 @@ SOURCE_WHITELIST = (
     "routing",
     "config.yaml",
     "sagemaker_entry.py",
+    # grading needs the authors' CSVs (src.grade reads data/raw/..., which is
+    # NOT in the processed channel) — 2.3MB, cheap insurance against a job
+    # that finishes inference and then dies at the grade step
+    "data/raw/LLM_simulation_results/GPT4.1-mini-simulation-llm-vs-human",
 )
 
 
@@ -72,6 +76,7 @@ def stage_source_dir(repo_root: str) -> str:
         if not os.path.exists(src):
             continue
         dst = os.path.join(staging, name)
+        os.makedirs(os.path.dirname(dst), exist_ok=True)
         if os.path.isdir(src):
             shutil.copytree(src, dst, ignore=shutil.ignore_patterns(
                 "__pycache__", "*.pyc", ".pytest_cache",
@@ -87,6 +92,10 @@ def main():
     p.add_argument("--condition", required=True,
                    help="Condition name from src/conditions.py (e.g. persona_summary_zero_shot)")
     p.add_argument("--backend", default="vllm")
+    p.add_argument("--model", default=None,
+                   help="HF model id override passed to src.run (e.g. Qwen/Qwen3-4B)")
+    p.add_argument("--gpu-usd", type=float, default=None,
+                   help="instance $/hr for the cost ledger (default: 1.10 on-demand, 0.40 spot estimate)")
     p.add_argument("--instance", default=None,
                    help="Override instance type (default: INSTANCE_TYPE from env)")
     p.add_argument("--max-hours", type=int, default=12)
@@ -118,11 +127,15 @@ def main():
     repo_root = os.path.dirname(os.path.abspath(__file__))
     staging_dir = stage_source_dir(repo_root)
 
+    gpu_usd = args.gpu_usd if args.gpu_usd is not None else (0.40 if args.spot else 1.10)
     environment = {
         "CONDITION": args.condition,
         "BACKEND": args.backend,
         "HF_TOKEN": os.environ.get("HF_TOKEN", ""),
+        "GPU_HOURLY_USD": str(gpu_usd),
     }
+    if args.model:
+        environment["MODEL"] = args.model
     if args.limit_personas:
         environment["LIMIT_PERSONAS"] = str(args.limit_personas)
     if args.limit_items:
@@ -131,6 +144,7 @@ def main():
     print(f"\n{'=' * 60}")
     print(f"  Job:       {job_name}")
     print(f"  Condition: {args.condition}  (backend: {args.backend})")
+    print(f"  Model:     {args.model or 'config.yaml default'}   Ledger rate: ${gpu_usd}/hr")
     print(f"  Instance:  {instance}{' (spot)' if args.spot else ' (on-demand)'}")
     print(f"  Max run:   {args.max_hours}h")
     print(f"  Source:    {staging_dir}")

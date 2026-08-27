@@ -87,7 +87,14 @@ class VllmBackend:
         messages = [
             [{"role": "system", "content": s}, {"role": "user", "content": u}] for s, u in batch
         ]
-        outputs = self.llm.chat(messages, params, use_tqdm=False)
+        # enable_thinking=False: Qwen3 templates default to a <think> block that
+        # would burn the whole token budget before the answer line; ignored by
+        # templates without the flag (Llama). Older vLLMs lack the kwarg.
+        try:
+            outputs = self.llm.chat(messages, params, use_tqdm=False,
+                                    chat_template_kwargs={"enable_thinking": False})
+        except TypeError:
+            outputs = self.llm.chat(messages, params, use_tqdm=False)
         return [
             Gen(o.outputs[0].text, len(o.prompt_token_ids or []), len(o.outputs[0].token_ids or []))
             for o in outputs
@@ -113,6 +120,7 @@ class TransformersBackend:
                 [{"role": "system", "content": system}, {"role": "user", "content": user}],
                 add_generation_prompt=True,
                 return_tensors="pt",
+                enable_thinking=False,  # no-op for templates without the flag
             )
             # transformers 4.x returns a tensor; 5.x returns a BatchEncoding
             ids = (enc if hasattr(enc, "shape") else enc["input_ids"]).to(self.device)
@@ -163,6 +171,7 @@ class CachedTransformersBackend:
         enc = self.tok.apply_chat_template(
             [{"role": "system", "content": system}, {"role": "user", "content": user}],
             add_generation_prompt=True,
+            enable_thinking=False,  # no-op for templates without the flag
         )
         # 4.x: list[int]; 5.x: BatchEncoding whose input_ids may be nested
         ids = enc["input_ids"] if hasattr(enc, "keys") else enc
