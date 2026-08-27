@@ -80,7 +80,8 @@ def main():
 
     failures = []
     for model in models:
-        cmd = [sys.executable, "-m", "src.run", "--condition", condition, "--backend", backend]
+        cmd = [sys.executable, "-m", "src.run", "--condition", condition, "--backend", backend,
+               "--personas", os.environ.get("PERSONAS", "pilot")]
         if model:
             cmd += ["--model", model]
         for flag, var in (("--limit-personas", "LIMIT_PERSONAS"), ("--limit-items", "LIMIT_ITEMS")):

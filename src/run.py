@@ -67,6 +67,8 @@ def main() -> None:
     ap.add_argument("--backend", default=None, help="vllm | transformers | transformers_cached | mock")
     ap.add_argument("--model", default=None, help="HF model id override")
     ap.add_argument("--pids", default=None, help="comma-separated pid override")
+    ap.add_argument("--personas", default="pilot", choices=["pilot", "all"],
+                    help="pilot = the 100-person pre-registered sample (default); all = full N=2058")
     ap.add_argument("--limit-personas", type=int, default=None)
     ap.add_argument("--limit-items", type=int, default=None)
     ap.add_argument("--run-suffix", default="", help="appended to run_id")
@@ -87,6 +89,8 @@ def main() -> None:
 
     if args.pids:
         pids = [int(p) for p in args.pids.split(",")]
+    elif args.personas == "all":
+        pids = sorted(pd.read_parquet(PROCESSED / "personas.parquet", columns=["pid"])["pid"].tolist())
     else:
         pids = json.loads((PROCESSED / "pilot_pids.json").read_text())["pids"]
     if args.limit_personas:

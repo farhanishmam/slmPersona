@@ -105,6 +105,8 @@ def main():
     p.add_argument("--max-hours", type=int, default=12)
     p.add_argument("--spot", action="store_true",
                    help="Use spot (60-70%% cheaper; runs/ is checkpointed to S3 so resume is safe)")
+    p.add_argument("--personas", default="pilot", choices=["pilot", "all"],
+                   help="pilot = 100-person pre-registered sample (default); all = full N=2058")
     p.add_argument("--limit-personas", type=int, default=None,
                    help="Passthrough smoke-test limit")
     p.add_argument("--limit-items", type=int, default=None,
@@ -138,6 +140,7 @@ def main():
         "BACKEND": args.backend,
         "HF_TOKEN": os.environ.get("HF_TOKEN", ""),
         "GPU_HOURLY_USD": str(gpu_usd),
+        "PERSONAS": args.personas,
     }
     if args.model and args.models:
         p.error("use --model or --models, not both")
@@ -152,7 +155,7 @@ def main():
 
     print(f"\n{'=' * 60}")
     print(f"  Job:       {job_name}")
-    print(f"  Condition: {args.condition}  (backend: {args.backend})")
+    print(f"  Condition: {args.condition}  (backend: {args.backend}, personas: {args.personas})")
     print(f"  Model(s):  {args.models or args.model or 'config.yaml default'}   Ledger rate: ${gpu_usd}/hr")
     print(f"  Instance:  {instance}{' (spot)' if args.spot else ' (on-demand)'}")
     print(f"  Max run:   {args.max_hours}h")
