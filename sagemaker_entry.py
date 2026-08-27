@@ -29,6 +29,15 @@ def main():
     condition = os.environ["CONDITION"]
     backend = os.environ.get("BACKEND", "vllm")
 
+    # The DLC base image ships flash-attn compiled against ITS torch (2.4);
+    # installing vllm upgrades torch (2.13), leaving that .so ABI-broken —
+    # vLLM imports it if present and dies on `undefined symbol`. Remove the
+    # stale binaries; vLLM falls back to its own freshly-installed backend.
+    subprocess.run(
+        [sys.executable, "-m", "pip", "uninstall", "-y", "flash-attn", "transformer-engine"],
+        check=False,
+    )
+
     channel = Path("/opt/ml/input/data/processed")
     processed = ROOT / "data" / "processed"
     if channel.exists() and not processed.exists():
