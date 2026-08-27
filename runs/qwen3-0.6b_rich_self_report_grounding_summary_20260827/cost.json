@@ -1,0 +1,66 @@
+{
+  "pricing": {
+    "gpu_hourly_usd": 0.95,
+    "api_usd_per_mtok_in": null,
+    "api_usd_per_mtok_out": null
+  },
+  "by_stage": {
+    "reflect": {
+      "calls": 400,
+      "prompt_tokens": 1268768,
+      "completion_tokens": 61146,
+      "seconds": 74.2,
+      "gpu_usd": 0.0196,
+      "api_usd": null,
+      "usd": 0.0196
+    },
+    "route": {
+      "calls": 122,
+      "prompt_tokens": 26834,
+      "completion_tokens": 377,
+      "seconds": 2.3,
+      "gpu_usd": 0.0006,
+      "api_usd": null,
+      "usd": 0.0006
+    },
+    "predict": {
+      "calls": 9392,
+      "prompt_tokens": 33521706,
+      "completion_tokens": 1206924,
+      "seconds": 349.1,
+      "gpu_usd": 0.0921,
+      "api_usd": null,
+      "usd": 0.0921
+    }
+  },
+  "total": {
+    "calls": 9914,
+    "prompt_tokens": 34817308,
+    "completion_tokens": 1268447,
+    "seconds": 425.6,
+    "gpu_hours": 0.118,
+    "gpu_usd": 0.1123,
+    "api_usd": null,
+    "usd": 0.1123
+  },
+  "per_persona": {
+    "calls": 99.14,
+    "prompt_tokens": 348173.08,
+    "completion_tokens": 12684.47,
+    "seconds": 4.256,
+    "gpu_usd": 0.0011,
+    "api_usd": null,
+    "usd": 0.0011
+  },
+  "projected_full_sample": {
+    "n": 2058,
+    "calls": 2040.3,
+    "prompt_tokens": 7165402.0,
+    "completion_tokens": 261046.4,
+    "seconds": 87.6,
+    "gpu_usd": 0.0231,
+    "api_usd": null,
+    "usd": 0.0231,
+    "gpu_hours": 0.02
+  }
+}

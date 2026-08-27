@@ -1,0 +1,3 @@
+Imagine you are an expert psychologist (with a PhD) taking notes while reviewing this person's survey responses. Write observations/reflections about the respondent's personality, motivations, emotional patterns, and how they see themselves. (You should make more than 5 observations and fewer than 20. Choose the number that makes sense given the depth of the survey content above.)
+
+Write one observation per line, each starting with "- ". Do not write anything else.

@@ -1,0 +1,10 @@
+{
+  "run_id": "llama32-3b_persona_summary_20260812_mocksmoke",
+  "model": "meta-llama/Llama-3.2-3B-Instruct",
+  "variant": "persona_summary",
+  "backend": "mock",
+  "max_new_tokens": 64,
+  "temperature": 0.0,
+  "n_pids": 2,
+  "elicitation": "per_question (deviation from Toubia block protocol)"
+}

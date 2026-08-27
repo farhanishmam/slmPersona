@@ -1,0 +1,2 @@
+### Format Instructions:
+Reply with only a single number for the masked answer, and nothing else.{range_hint} For example: 70

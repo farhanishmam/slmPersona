@@ -1,0 +1,47 @@
+{
+  "run_id": "llama-3.2-3b-instruct_persona_summary_20260812",
+  "n_personas": 100,
+  "n_calls": 9392,
+  "parse_rate": 1.0,
+  "parse_status_counts": {
+    "parsed": 9392
+  },
+  "headline_acc_dropped": 65.06403594771241,
+  "headline_acc_worstcase": 65.06403594771241,
+  "retest_same_pids_same_mask": 81.9712156862745,
+  "random_same_pids_same_mask": 59.476993464052285,
+  "anchors": {
+    "random": 59.17,
+    "frontier_text": 71.72,
+    "human_retest": 81.72
+  },
+  "by_task_acc_dropped": {
+    "Allais": 44.0,
+    "WTA/WTP-Thaler": 50.44,
+    "absolute vs. relative savings": 54.0,
+    "anchoring and adjustment": 74.5,
+    "base rate": 79.2,
+    "conjunction problem (Linda)": 82.07,
+    "denominator neglect": 35.0,
+    "false consensus": 74.48,
+    "framing problem": 68.2,
+    "less is more": 60.78,
+    "myside": 76.4,
+    "non-separability of risks and benefits": 69.67,
+    "omission": 71.33,
+    "outcome bias": 84.0,
+    "pricing": 58.65,
+    "prob matching vs. max": 52.17,
+    "sunk cost fallacy": 71.2
+  },
+  "by_item_class_acc_dropped": {
+    "discrete-choice": 55.95,
+    "numeric-estimate": 75.2,
+    "rating-scale": 70.0
+  },
+  "by_item_class_parse_rate": {
+    "discrete-choice": 1.0,
+    "numeric-estimate": 1.0,
+    "rating-scale": 1.0
+  }
+}
