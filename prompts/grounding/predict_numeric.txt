@@ -1,0 +1,17 @@
+
+
+=====
+
+Task: What you see above is a person's own survey responses, followed by notes an expert social scientist wrote about them. Based on this material, I want you to predict the participant's survey response. The question asks for a number, and you must guess a number.
+
+As you answer, I want you to take the following steps:
+Step 1) Describe in a few sentences the kind of person that would answer at each end of the range. ("Range Interpretation")
+Step 2) Write a few sentences reasoning on which value best predicts the participant's response. ("Reasoning")
+Step 3) Predict how the participant will actually respond. Predict based on the survey responses and your thoughts. ("Response")
+
+Keep each step to at most two sentences. End your reply with a final line of exactly:
+Response: <number>{range_hint}
+
+Here are the questions:
+
+{question}

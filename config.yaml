@@ -36,3 +36,16 @@ anchors:
 #   text-variant accuracy >= 63%  -> signal above random; proceed to full 2,058 + ladder
 #   59-63%                        -> inspect parse failures + item-type breakdown before concluding
 #   ~59% with clean parsing       -> real null at 3B; document as a finding
+
+# --- Rich self-report grounding (Park et al. 2024, arXiv:2411.10109) ---------
+grounding:
+  reflect_max_new_tokens: 640   # up to 20 one-line observations per expert
+  route_max_new_tokens: 8       # single-word expert label
+
+# --- Cost accounting ---------------------------------------------------------
+# gpu_hourly_usd: what the rented GPU costs per hour (wall-clock billing).
+# Set the api_* pair instead when running a hosted API model (token billing).
+cost:
+  gpu_hourly_usd: null          # e.g. 0.40 for a rented 4090; set on the GPU box
+  api_usd_per_mtok_in: null
+  api_usd_per_mtok_out: null

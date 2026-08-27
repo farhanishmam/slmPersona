@@ -1,0 +1,4 @@
+model,parameters,condition,N,model_accuracy,human_accuracy,human_relative,model_ci_low,model_ci_high,relative_ci_low,relative_ci_high,random_seed_p2_5,random_seed_p97_5,random_runs,parse_rate,prompt_tokens,completion_tokens,gpu_hours,usd,run_id
+Uniform Random,—,uniform_random_no_llm,2058,0.5916783394468899,0.8173166441179647,0.7239279215773464,,,,,0.5892361003131411,0.5943052709972877,100.0,,,,,,uniform_random
+Llama-3.2-3B,3B,persona_text,100,0.6426501062091502,0.8198690032679739,0.783844862590933,0.6270466463464881,0.6582535660718123,0.7662759050504284,0.8078152039917585,,,,0.9995741056218058,,,,,llama-3.2-3b-instruct_persona_text_20260812
+Llama-3.2-3B,3B,persona_summary,100,0.6506403594771243,0.819712156862745,0.7937424790273904,0.6369788100684106,0.664301908885838,0.7780429933358264,0.8182327897262438,,,,1.0,,,,,llama-3.2-3b-instruct_persona_summary_20260812

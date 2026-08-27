@@ -27,15 +27,48 @@ python -m src.data                  # build personas/items/truth parquets + pilo
 python scripts/audit_data.py        # sanity: 2058 personas, 122 items, 17 tasks
 python scripts/validate_grader.py   # ⛔ GATE: must reproduce the paper's numbers
 
-# pilot: 100 personas × ~90 answered items each
-python -m src.run --variant persona_summary --backend vllm
-python -m src.run --variant persona_text    --backend vllm   # ~35K-token prompts; prefix caching makes this tractable
+# zero-shot conditions (pilot: 100 personas × ~90 answered items each)
+python -m src.run --condition persona_summary_zero_shot --backend vllm
+python -m src.run --condition persona_text_zero_shot    --backend vllm   # ~35K-token prompts; prefix caching makes this tractable
+
+# rich self-report grounding (Park et al. 2024, arXiv:2411.10109):
+# expert reflections + per-item routing + grounded CoT — the harness runs all
+# three stages in order and caches reflections/ and routing/ across runs
+python -m src.run --condition rich_self_report_grounding_summary --backend vllm
+python -m src.run --condition rich_self_report_grounding_text    --backend vllm
+# ablations: *_nocot (notes, no chain of thought) and *_noreflect (CoT, no notes)
 
 python -m src.grade --run-id <run_id>       # run_id printed by src.run
-python scripts/report.py --run-id <text_run_id> --compare <summary_run_id>
+python scripts/report.py --run-id <run_id> [--compare <run_id2>]
+
+# ladder results table (teammate schema: model/parameters/condition/N/accuracy/CIs)
+python scripts/results_table.py --random            # once: Uniform Random row
+python scripts/results_table.py --add <run_id> --model-name "Qwen3-4B" --parameters 4B
 ```
 
 Runs are resumable (append-only `runs/{run_id}/raw.jsonl`; restart skips completed calls). Smoke-test the plumbing anywhere with `--backend mock --limit-personas 2 --limit-items 8`.
+
+## Conditions
+
+`src/conditions.py` is the registry; the `condition` string is what lands in
+`results/results_table.csv`. The zero-shot rows reproduce the original pilot
+byte-for-byte. `rich_self_report_grounding_*` implements the Park et al.
+generative-agent architecture on Twin-2K-500 self-reports: four expert
+reflections per persona (psychologist / behavioral economist / political
+scientist / demographer, cached in `reflections/`), a per-item expert routing
+step (122 calls total, cached in `routing/`), and step-by-step grounded
+prediction. `empty_persona_zero_shot` exists as the no-persona floor but has
+NOT been reconciled with the teammate's independent implementation — reproduce
+her numbers before comparing across harnesses.
+
+## Cost accounting
+
+Every model call (reflect / route / predict) is metered into
+`runs/{run_id}/cost.jsonl` and rolled up to `cost.json`: calls, prompt and
+completion tokens, wall-clock, GPU-hours, and dollars via `cost:` in
+`config.yaml` (`gpu_hourly_usd` for rented GPUs, `api_usd_per_mtok_*` for
+hosted APIs), plus a straight-line projection to the full N=2,058. The report
+and the results table both carry the cost columns.
 
 ## Key design points
 

@@ -29,12 +29,26 @@ CSV_DIR = ROOT / "data" / "raw" / "LLM_simulation_results" / "GPT4.1-mini-simula
 
 NUM_RE = re.compile(r"-?\d+(?:,\d{3})*(?:\.\d+)?")
 
+# Chain-of-thought runs end with "Response: <answer>" (grounded conditions);
+# "Response 1/2:" anchors are handled separately, so exclude a digit after the word.
+RESP_RE = re.compile(r"response\s*[:\-]", re.IGNORECASE)
+
 
 def _first_number(text: str) -> float | None:
     m = NUM_RE.search(text)
     if not m:
         return None
     return float(m.group().replace(",", ""))
+
+
+def _final_answer_segment(text: str) -> str:
+    """For CoT outputs, reduce to what follows the LAST "Response:" marker so
+    numbers inside the reasoning steps can never be graded. No marker -> the
+    text unchanged (zero-shot outputs grade exactly as before)."""
+    last = None
+    for last in RESP_RE.finditer(text):
+        pass
+    return text[last.end():] if last else text
 
 
 def parse_output(raw: str, item) -> tuple[float | None, str]:
@@ -48,7 +62,7 @@ def parse_output(raw: str, item) -> tuple[float | None, str]:
     is_anchor = item.context_text == item.context_text and item.context_text is not None  # NaN-safe
 
     if is_anchor:
-        m = re.search(r"answer\s*2\s*[:\-]\s*(-?\d[\d,]*(?:\.\d+)?)", text, re.IGNORECASE)
+        m = re.search(r"(?:answer|response)\s*2\s*[:\-]\s*(-?\d[\d,]*(?:\.\d+)?)", text, re.IGNORECASE)
         if m:
             value = float(m.group(1).replace(",", ""))
         else:
@@ -60,7 +74,7 @@ def parse_output(raw: str, item) -> tuple[float | None, str]:
             return None, "out_of_range"
         return value, "parsed"
 
-    value = _first_number(text)
+    value = _first_number(_final_answer_segment(text))
     if value is None:
         return None, "no_number"
 

@@ -1,5 +1,30 @@
 # Session handoff note
 
+**Update 2026-08-24 (Mac): rich self-report grounding is BUILT, not yet run on GPU.**
+
+- New method (`--condition rich_self_report_grounding_summary|_text`) implements
+  Park et al. 2024 (arXiv:2411.10109): 4 expert reflections/persona (cached in
+  `reflections/`), per-item expert routing (122 calls, cached in `routing/`),
+  grounded CoT prediction (512 tok). Ablations: `_nocot`, `_noreflect`.
+  Zero-shot conditions unchanged — `render_for_condition` on the legacy variants
+  is byte-identical to the pilot (test-covered), and the new CoT-aware parser
+  re-parses both committed pilot runs IDENTICALLY (all 9,392 rows each).
+- Cost metering: every call lands in `runs/{run_id}/cost.jsonl`; set
+  `cost.gpu_hourly_usd` in config.yaml on the rented box to get dollars in the
+  report, `cost.json`, and the results table.
+- Ladder table in the teammate's schema: `scripts/results_table.py`
+  (`--random` once, then `--add <run_id> --model-name "Qwen3-4B" --parameters 4B`).
+  Estimators validated against her Uniform Random row (human 0.817317 exact).
+- 47 tests green, grader gate re-passes. Mock smoke:
+  `python -m src.run --condition rich_self_report_grounding_summary --backend mock --limit-personas 2 --limit-items 8`.
+- On a rented Linux GPU box use `--backend vllm` (prefix caching covers the
+  persona AND persona+notes prefixes; worklist sorts items by routed expert
+  within persona for exactly this reason). To run the Qwen ladder:
+  `--model Qwen/Qwen3-4B` etc.; reflections/routing caches are keyed by model.
+- Decision to make before the full ladder: whether to also reproduce the
+  teammate's `empty_persona_zero_shot` rows in THIS harness as a
+  cross-harness gate (her exact prompt wording is not in this repo).
+
 **Update 2026-08-13 (Windows GPU box, RTX 5070 Ti): the pilot is DONE.** The original
 Mac session note is preserved at the bottom.
 
