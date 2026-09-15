@@ -15,6 +15,7 @@ import os
 import shutil
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -26,6 +27,7 @@ def sh(cmd):
 
 
 def main():
+    os.environ.setdefault("SDPA_NO_CUDNN", "1")  # see src/backends._sdpa_priority
     condition = os.environ["CONDITION"]
     backend = os.environ.get("BACKEND", "vllm")
 
@@ -71,15 +73,44 @@ def main():
         stage so a crash mid-ladder never loses a finished model's work."""
         if not model_dir.exists():
             return
-        if run_id:
+        if run_id and (runs / run_id).exists():
             shutil.copytree(runs / run_id, model_dir / "runs" / run_id, dirs_exist_ok=True)
-        for extra in ("reflections", "routing", "results"):
+        for extra in ("reflections", "routing", "results", "psii_vectors"):
             src = ROOT / extra
             if src.exists():
                 shutil.copytree(src, model_dir / extra, dirs_exist_ok=True)
 
     failures = []
     for model in models:
+        if os.environ.get("RUN_DEADLINE_EPOCH") and time.time() >= float(os.environ["RUN_DEADLINE_EPOCH"]) - 600:
+            print("BUDGET STOP: insufficient time for another model; completed artifacts are saved", flush=True)
+            save()
+            break
+        if condition.startswith("psii"):
+            # PSII: demographic vectors must exist before inference; built
+            # in-container (idempotent per attribute) and shipped home by save()
+            build = [sys.executable, "scripts/build_psii_vectors.py"]
+            if model:
+                build += ["--model", model]
+            else:
+                import yaml
+                build += ["--model", yaml.safe_load(open(ROOT / "config.yaml"))["model"]["hf_id"]]
+            if os.environ.get("REQUIRE_CACHED_PSII_VECTORS") == "1":
+                from src import psii
+                import hashlib, json
+                short = model.split("/")[-1].lower()
+                manifest = json.loads((ROOT / os.environ["PSII_VECTOR_MANIFEST"]).read_text())
+                for name, expected in manifest[short].items():
+                    path = ROOT / "psii_vectors" / short / name
+                    if not path.exists() or hashlib.sha256(path.read_bytes()).hexdigest() != expected:
+                        raise RuntimeError(f"Original PSII vector missing or changed: {path.name}")
+                print(f"{short}: original PSII vectors verified; skipping regeneration", flush=True)
+            else:
+                try:
+                    sh(build)
+                except subprocess.CalledProcessError:
+                    failures.append(f"{model or 'default'} (psii vectors)")
+                    continue
         cmd = [sys.executable, "-m", "src.run", "--condition", condition, "--backend", backend,
                "--personas", os.environ.get("PERSONAS", "pilot")]
         if model:
@@ -87,18 +118,36 @@ def main():
         for flag, var in (("--limit-personas", "LIMIT_PERSONAS"), ("--limit-items", "LIMIT_ITEMS")):
             if os.environ.get(var):
                 cmd += [flag, os.environ[var]]
+        if os.environ.get("ITEM_IDS_FILE"):
+            cmd += ["--item-ids-file", os.environ["ITEM_IDS_FILE"]]
+        if os.environ.get("FRESH_ROUTING") == "1":
+            cmd += ["--fresh-routing"]
+        if os.environ.get("REQUIRE_CACHED_REFLECTIONS") == "1":
+            cmd += ["--require-cached-reflections"]
+        if os.environ.get("REFLECTION_CACHE_DIR"):
+            cmd += ["--reflection-cache-dir", os.environ["REFLECTION_CACHE_DIR"]]
+        explicit_run_id = None
+        if os.environ.get("RUN_TAG"):
+            short = model.split("/")[-1].lower() if model else "default"
+            explicit_run_id = f"{short}_{condition}_{os.environ['RUN_TAG']}"
+            cmd += ["--run-id", explicit_run_id]
         before = {p.name for p in runs.iterdir() if p.is_dir()}
         try:
             sh(cmd)
-        except subprocess.CalledProcessError:
+        except subprocess.CalledProcessError as exc:
             # one model failing (e.g. OOM) must not kill the rest of the ladder
+            save(explicit_run_id)
+            if exc.returncode == 75:
+                print("BUDGET STOP: partial responses safely checkpointed; ending GPU work", flush=True)
+                break
             failures.append(model or "default")
-            save()
+            if os.environ.get("STOP_ON_FAILURE") == "1":
+                break
             continue
         new_dirs = sorted((p for p in runs.iterdir() if p.is_dir()),
                           key=lambda p: p.stat().st_mtime)
-        run_id = next((p.name for p in reversed(new_dirs) if p.name not in before),
-                      new_dirs[-1].name)
+        run_id = explicit_run_id or next((p.name for p in reversed(new_dirs) if p.name not in before),
+                                         new_dirs[-1].name)
 
         # Checkpoint the raw run BEFORE grading: inference is the expensive
         # part, and a grading crash must never cost us the raw.jsonl.

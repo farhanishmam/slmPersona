@@ -49,3 +49,13 @@ cost:
   gpu_hourly_usd: null          # e.g. 0.40 for a rented 4090; set on the GPU box
   api_usd_per_mtok_in: null
   api_usd_per_mtok_out: null
+
+# --- PSII (Wang et al., arXiv:2603.16142) ------------------------------------
+# coef and positions='all' follow their run.sh; noise_std should be calibrated
+# per model via their sensitivity metric (sigma = max(0, 0.4 - sensitivity)) —
+# 0.3 is their qwen2.5-7b value, used as the default pending calibration.
+psii:
+  coef: 2.0
+  seed: 1042
+  noise_std:
+    default: 0.3

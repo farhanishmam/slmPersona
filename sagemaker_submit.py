@@ -46,12 +46,17 @@ SOURCE_WHITELIST = (
     "prompts",
     "reflections",
     "routing",
+    "psii_vectors",
     "config.yaml",
     "sagemaker_entry.py",
+    "repair",
     # grading needs the authors' CSVs (src.grade reads data/raw/..., which is
     # NOT in the processed channel) — 2.3MB, cheap insurance against a job
     # that finishes inference and then dies at the grade step
     "data/raw/LLM_simulation_results/GPT4.1-mini-simulation-llm-vs-human",
+    # PSII: demographics + option labels (catalog 214KB, wave1 CSV 5.4MB)
+    "data/raw/question_catalog_and_human_response_csv/question_catalog.json",
+    "data/raw/question_catalog_and_human_response_csv/wave1_3_response.csv",
 )
 
 
@@ -68,19 +73,25 @@ def load_env_file():
         os.environ.setdefault(key.strip(), val.strip())
 
 
-def stage_source_dir(repo_root: str) -> str:
+def stage_source_dir(repo_root: str, *, condition: str = "", reflection_cache_dir: str | None = None) -> str:
     """Copy only whitelisted paths to a temp dir; write container requirements."""
     staging = tempfile.mkdtemp(prefix="sm-twin2k-source-")
     for name in SOURCE_WHITELIST:
+        if condition:
+            if name == "psii_vectors" and not condition.startswith("psii"):
+                continue
+            if name == "reflections" and (reflection_cache_dir or "grounding" not in condition):
+                continue
         src = os.path.join(repo_root, name)
         if not os.path.exists(src):
             continue
         dst = os.path.join(staging, name)
         os.makedirs(os.path.dirname(dst), exist_ok=True)
         if os.path.isdir(src):
-            shutil.copytree(src, dst, ignore=shutil.ignore_patterns(
-                "__pycache__", "*.pyc", ".pytest_cache",
-            ))
+            excluded = ["__pycache__", "*.pyc", ".pytest_cache"]
+            if name == "repair" and not reflection_cache_dir:
+                excluded.append("reflections")
+            shutil.copytree(src, dst, ignore=shutil.ignore_patterns(*excluded))
         else:
             shutil.copy2(src, dst)
     Path(staging, "requirements.txt").write_text(CONTAINER_REQUIREMENTS)
@@ -111,6 +122,11 @@ def main():
                    help="Passthrough smoke-test limit")
     p.add_argument("--limit-items", type=int, default=None,
                    help="Passthrough smoke-test limit")
+    p.add_argument("--item-ids-file", default=None, help="Staged JSON item selection (e.g. repair/item_ids.json)")
+    p.add_argument("--fresh-routing", action="store_true")
+    p.add_argument("--require-cached-reflections", action="store_true")
+    p.add_argument("--reflection-cache-dir", default=None)
+    p.add_argument("--processed-s3-uri", default=None, help="Isolated corrected data channel")
     p.add_argument("--no-wait", action="store_true")
     p.add_argument("--job-name", default=None)
     p.add_argument("--dry-run", action="store_true", help="Print config without submitting")
@@ -132,7 +148,8 @@ def main():
     )
 
     repo_root = os.path.dirname(os.path.abspath(__file__))
-    staging_dir = stage_source_dir(repo_root)
+    staging_dir = stage_source_dir(repo_root, condition=args.condition,
+                                   reflection_cache_dir=args.reflection_cache_dir)
 
     gpu_usd = args.gpu_usd if args.gpu_usd is not None else (0.40 if args.spot else 1.10)
     environment = {
@@ -152,6 +169,18 @@ def main():
         environment["LIMIT_PERSONAS"] = str(args.limit_personas)
     if args.limit_items:
         environment["LIMIT_ITEMS"] = str(args.limit_items)
+    if args.item_ids_file:
+        environment["ITEM_IDS_FILE"] = args.item_ids_file
+    if args.fresh_routing:
+        environment["FRESH_ROUTING"] = "1"
+    if args.require_cached_reflections:
+        environment["REQUIRE_CACHED_REFLECTIONS"] = "1"
+    if args.reflection_cache_dir:
+        environment["REFLECTION_CACHE_DIR"] = args.reflection_cache_dir
+    environment["RUN_TAG"] = job_name
+    processed_uri = args.processed_s3_uri or f"s3://{bucket}/data/processed/"
+    if not processed_uri.endswith("/"):
+        p.error("--processed-s3-uri must end with /")
 
     print(f"\n{'=' * 60}")
     print(f"  Job:       {job_name}")
@@ -160,7 +189,8 @@ def main():
     print(f"  Instance:  {instance}{' (spot)' if args.spot else ' (on-demand)'}")
     print(f"  Max run:   {args.max_hours}h")
     print(f"  Source:    {staging_dir}")
-    print(f"  Data:      s3://{bucket}/data/processed/")
+    print(f"  Data:      {processed_uri}")
+    print(f"  Items:     {args.item_ids_file or 'all'}; fresh routing={args.fresh_routing}")
     print(f"  Region:    {region}  Role: {role_arn.rsplit('/', 1)[-1]}")
 
     if args.dry_run:
@@ -183,7 +213,11 @@ def main():
         max_run=args.max_hours * 3600,
         use_spot_instances=args.spot,
         max_wait=(args.max_hours * 3600 + 3600) if args.spot else None,
-        checkpoint_s3_uri=f"s3://{bucket}/checkpoints/{job_name}/" if args.spot else None,
+        # Always checkpoint, not just on spot: runs/ is symlinked into the
+        # checkpoint dir by sagemaker_entry.py and synced to S3 continuously,
+        # so a multi-hour on-demand job that dies late can be resumed from its
+        # raw.jsonl instead of restarting from zero.
+        checkpoint_s3_uri=f"s3://{bucket}/checkpoints/{job_name}/",
         sagemaker_session=sess,
         output_path=f"s3://{bucket}/runs/{job_name}/output/",
         base_job_name="twin2k",
@@ -199,7 +233,7 @@ def main():
     print(f"{'=' * 60}\n")
     estimator.fit(
         inputs={"processed": TrainingInput(
-            s3_data=f"s3://{bucket}/data/processed/",
+            s3_data=processed_uri,
             s3_data_type="S3Prefix",
             input_mode="File",
         )},

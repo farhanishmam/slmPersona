@@ -1,5 +1,24 @@
 # twin2k-slm — Zero-Shot SLM Replication on Twin-2K-500
 
+## Pipeline update: corrected matrix questions and completed reruns
+
+This branch brings the current zero-shot, rich self-report grounding, and PSII
+pipeline into `farhanishmam/slmPersona`, based on its existing `twin2k-slm`
+branch. It includes the September 2026 matrix-question repair, selective reruns,
+S3 batch persistence, budget shutdown, validated result merging, and tests.
+
+**Start with [the repair guide and corrected results](repair/README.md).** All
+ten corrected full-cohort runs are complete: zero-shot and grounding at 0.6B,
+1.7B, and 4B, plus PSII at 0.6B, 1.7B, 4B, and 8B. Each contains 39,114
+replacement responses merged with unchanged responses into 193,464 records.
+Original pilot artifacts elsewhere in this branch are historical results.
+
+For local verification, install `requirements.txt`, fetch/build the dataset
+using the commands below, then run `python -m pytest -q` and
+`python scripts/validate_grader.py`. GPU inference and AWS submissions are
+separate operations. Install `boto3` to use direct S3 persistence and the
+SageMaker SDK to use `sagemaker_submit.py`.
+
 Replicates Toubia et al.'s persona-prompt protocol ([Twin-2K-500](https://huggingface.co/datasets/LLM-Digital-Twin/Twin-2K-500), [paper](https://arxiv.org/abs/2505.17479)) with `meta-llama/Llama-3.2-3B-Instruct`, zero-shot — the first person-level accuracy numbers below 7B.
 
 **Anchors:** random 59.17% · frontier best 71.72% (GPT-4.1-mini, text persona) · human test-retest 81.72%.
@@ -60,6 +79,29 @@ step (122 calls total, cached in `routing/`), and step-by-step grounded
 prediction. `empty_persona_zero_shot` exists as the no-persona floor but has
 NOT been reconciled with the teammate's independent implementation — reproduce
 her numbers before comparing across harnesses.
+
+## PSII (method 2)
+
+`psii_demographic` implements Parametric Social Identity Injection (Wang et
+al., KDD'26, arXiv:2603.16142; code mirrored from github.com/halsayxi/PSII): a
+short demographic profile in the prompt plus per-attribute identity vectors
+added to hidden states (coef 2.0, positions=all, seeded Gaussian noise) at
+depth-tiered layers (50/64/79% — matches their per-model `vector_q_codes`).
+Twin-2K's 14 wave-1 demographics are the attributes; the multilingual value-
+vector branch is dropped (monolingual sample — equals their reported
+`demographic_vectors,prompt_engineering` ablation). `demographic_zero_shot` is
+the same prompt with no injection, isolating the representation-level effect.
+
+```bash
+python scripts/build_psii_vectors.py --model Qwen/Qwen3-4B   # once per model
+python -m src.run --condition psii_demographic     --backend transformers  # hooks -> no vllm
+python -m src.run --condition demographic_zero_shot --backend vllm
+```
+
+On SageMaker the entry script builds missing vectors in-container
+automatically; pass `--backend transformers` to `sagemaker_submit.py` for the
+psii condition. Noise σ defaults to 0.3 (their qwen2.5-7B value) pending
+per-model sensitivity calibration — logged as a deviation.
 
 ## Cost accounting
 

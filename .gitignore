@@ -1,8 +1,28 @@
+# Local dependencies and generated files
 .venv/
 __pycache__/
 *.pyc
+.pytest_cache/
 .DS_Store
-data/
-runs/
-results/
-outputs/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Participant data, raw runs and generated caches stay outside new commits.
+/data
+/runs/
+/results/
+/outputs/
+/reflections/
+/routing/
+/psii_vectors/
+
+# Publish only the repair protocol, item selection, vector digests and aggregates.
+/repair/*
+!/repair/README.md
+!/repair/item_ids.json
+!/repair/psii_vector_manifest.json
+!/repair/comparison.csv
+!/repair/psii_comparison.csv

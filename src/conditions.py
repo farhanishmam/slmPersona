@@ -38,14 +38,16 @@ class Condition:
     reflections: bool  # generate + inject routed expert notes
     cot: bool  # Park et al. step-by-step elicitation instead of a bare answer
     max_new_tokens: int
+    psii: bool = False  # hidden-state identity injection (needs transformers backend)
+    profile: bool = False  # short demographic profile instead of a persona dump
 
     @property
     def needs_persona(self) -> bool:
         return self.persona_source is not None
 
 
-def _c(name, source, reflections, cot, max_new_tokens):
-    return Condition(name, source, reflections, cot, max_new_tokens)
+def _c(name, source, reflections, cot, max_new_tokens, **kw):
+    return Condition(name, source, reflections, cot, max_new_tokens, **kw)
 
 
 CONDITIONS: dict[str, Condition] = {
@@ -64,6 +66,14 @@ CONDITIONS: dict[str, Condition] = {
     "rich_self_report_grounding_text": _c(
         "rich_self_report_grounding_text", "persona_text", True, True, 512
     ),
+    # --- PSII (Wang et al., arXiv:2603.16142): demographic profile prompt +
+    #     hidden-state identity-vector injection. demographic_zero_shot is the
+    #     SAME prompt with no injection — the pair isolates the injection.
+    #     psii_demographic requires --backend transformers (forward hooks).
+    "psii_demographic": _c("psii_demographic", None, False, False, 64,
+                           psii=True, profile=True),
+    "demographic_zero_shot": _c("demographic_zero_shot", None, False, False, 64,
+                                profile=True),
     # --- ablations: each half of the method on its own --------------------
     "rich_self_report_grounding_summary_nocot": _c(
         "rich_self_report_grounding_summary_nocot", "persona_summary", True, False, 64

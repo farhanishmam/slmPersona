@@ -27,13 +27,19 @@ def _sdpa_priority():
     and cuDNN ranks below math) — measured ~100x slower per decode token at 35K
     context on the RTX 5070 Ti. Priority order fixes it; no-op where unavailable."""
     try:
+        import os
+
         from torch.nn.attention import SDPBackend, sdpa_kernel
 
-        return sdpa_kernel(
-            [SDPBackend.CUDNN_ATTENTION, SDPBackend.FLASH_ATTENTION,
-             SDPBackend.EFFICIENT_ATTENTION, SDPBackend.MATH],
-            set_priority=True,
-        )
+        order = [SDPBackend.CUDNN_ATTENTION, SDPBackend.FLASH_ATTENTION,
+                 SDPBackend.EFFICIENT_ATTENTION, SDPBackend.MATH]
+        if os.environ.get("SDPA_NO_CUDNN"):
+            # SageMaker DLCs: system libcudnn is ABI-incompatible with the
+            # pip-installed torch — invoking cuDNN attention hard-aborts the
+            # process (no traceback). Linux pip wheels ship flash kernels, so
+            # dropping cuDNN costs nothing there.
+            order = order[1:]
+        return sdpa_kernel(order, set_priority=True)
     except Exception:
         import contextlib
 
@@ -46,6 +52,9 @@ class MockBackend:
 
     def __init__(self, *_args, **_kw):
         pass
+
+    def set_steering(self, *_a, **_kw):
+        pass  # PSII plumbing no-op for smoke tests
 
     @staticmethod
     def _reply(user: str) -> str:
@@ -127,6 +136,22 @@ class TransformersBackend:
         dtype = torch.bfloat16 if self.device == "cuda" else torch.float16
         self.model = AutoModelForCausalLM.from_pretrained(model, dtype=dtype).to(self.device)
         self.model.eval()
+        self._steer = None  # (per_layer, coef, noise_std, seed) set per persona
+
+    def set_steering(self, per_layer, coef: float, noise_std: float, seed: int) -> None:
+        """Arm PSII hidden-state injection for subsequent generate() calls
+        (per_layer=None disarms). See src/psii.py."""
+        self._steer = None if per_layer is None else (per_layer, coef, noise_std, seed)
+
+    def _steer_ctx(self):
+        if self._steer is None:
+            import contextlib
+
+            return contextlib.nullcontext()
+        from src.psii import Steerer
+
+        per_layer, coef, noise_std, seed = self._steer
+        return Steerer(self.model, per_layer, coef, noise_std, seed)
 
     def generate(self, batch: list[tuple[str, str]], max_tokens: int) -> list[Gen]:
         out = []
@@ -139,7 +164,7 @@ class TransformersBackend:
             )
             # transformers 4.x returns a tensor; 5.x returns a BatchEncoding
             ids = (enc if hasattr(enc, "shape") else enc["input_ids"]).to(self.device)
-            with self.torch.no_grad(), _sdpa_priority():
+            with self.torch.no_grad(), _sdpa_priority(), self._steer_ctx():
                 gen = self.model.generate(
                     ids, max_new_tokens=max_tokens, do_sample=False,
                     pad_token_id=self.tok.eos_token_id,

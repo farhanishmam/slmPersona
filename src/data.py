@@ -84,9 +84,18 @@ def build_items() -> pd.DataFrame:
             options = q["Columns"]
             kind = "matrix"
             suffix = csv_col[len(qid) + 1 :]  # e.g. QID287_10 -> "10"
+            row_labels = q.get("Rows") or []   # NB: not `rows` — that is the output accumulator
             rows_id = q.get("RowsID") or []
             if suffix in rows_id:
-                sub_text = q["Rows"][rows_id.index(suffix)]
+                sub_text = row_labels[rows_id.index(suffix)]
+            elif suffix.isdigit() and 1 <= int(suffix) <= len(row_labels):
+                # Some catalog entries carry Rows but no RowsID (Linda,
+                # non-separability, prob-matching). The CSV suffix is then the
+                # 1-based row position — verified against the authors' own
+                # persona_text rendering, which numbers rows in Rows order.
+                # Without this fallback the row label is dropped and every
+                # sub-item of the question is asked identically.
+                sub_text = row_labels[int(suffix) - 1]
         elif qtype == "Slider":
             kind = "numeric"
             rng = q.get("Range") or {}
