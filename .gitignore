@@ -13,7 +13,9 @@ __pycache__/
 # Participant data, raw runs and generated caches stay outside new commits.
 /data
 /runs/
-/results/
+/results/*
+# Team-format aggregate tables (model x task level, like Jay's results/final_analysis on main).
+!/results/final_analysis_v6/
 /outputs/
 /reflections/
 /routing/

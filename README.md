@@ -19,6 +19,46 @@ using the commands below, then run `python -m pytest -q` and
 separate operations. Install `boto3` to use direct S3 persistence and the
 SageMaker SDK to use `sagemaker_submit.py`.
 
+## Team-standard scoring (v6, same as the baselines and vector-steering branches)
+
+Every number that goes next to the team's results must come from
+`src/score_v6.py`. It applies Jay's frozen scorer
+`corrected_official_anchor_pooling_parser_v6` (used on `main` and
+`vector-steering`) to this pipeline's runs. `src/v6_core.py` is his parser and
+field scorer, copied verbatim from his notebook. The rules:
+
+- Field score: binary fields are exact match. Ordinal and numeric fields score
+  `1 − |pred − truth| / range`, and a value outside the legal range scores 0.
+  Anchoring estimates score `1 − |Δ decile| / 9`, with deciles from the pooled
+  wave 1–3 answers of all 2,058 people.
+- An answer that the parser cannot convert gets **zero credit**. It is never
+  dropped. The legacy `src/grade.py` headline drops these answers, so it is
+  higher for runs with format errors.
+- Participant score = mean of the 17 task means. Cohort score = mean over
+  participants. Human benchmark = 81.73166% (wave 4 retest).
+- 95% CIs: participant bootstrap, 10,000 replicates, seed 42, percentile.
+  Contrasts between conditions are paired by participant.
+
+```bash
+python scripts/fetch_data.py                 # now also fetches wave_split/ (pinned revision)
+python -m src.score_v6 --run-id <run_id>     # -> results/<run_id>/scoring_v6/ (Jay's file names and columns)
+python scripts/v6_tables.py --preset matrixfix_2026_09   # -> results/final_analysis_v6/ (his final_analysis tables)
+python scripts/fetch_v6_fixture.py           # once: Jay's regression fixture for the tests
+python -m pytest tests/test_score_v6.py
+```
+
+`python -m src.grade` also writes the v6 outputs and puts the v6 headline
+under `"v6"` in `summary.json`. The test suite replays Jay's embedded Qwen3-8B
+Empty fixture: all 2,058 participant scores match his to 1e-12, through his
+question-level path and through our per-column adapter. The bootstrap
+reproduces his published human CI [81.42057, 82.03202] digit for digit.
+
+The scoring is identical. The elicitation is not: his runs ask one call per
+question (MC answered with option text, matrix as a numbered list), and ours
+ask one call per scored column (option numbers). `src/score_v6.py` documents
+how each of our replies is passed to his parser. That adapter is the only
+non-verbatim scoring code.
+
 Replicates Toubia et al.'s persona-prompt protocol ([Twin-2K-500](https://huggingface.co/datasets/LLM-Digital-Twin/Twin-2K-500), [paper](https://arxiv.org/abs/2505.17479)) with `meta-llama/Llama-3.2-3B-Instruct`, zero-shot — the first person-level accuracy numbers below 7B.
 
 **Anchors:** random 59.17% · frontier best 71.72% (GPT-4.1-mini, text persona) · human test-retest 81.72%.
@@ -57,7 +97,8 @@ python -m src.run --condition rich_self_report_grounding_summary --backend vllm
 python -m src.run --condition rich_self_report_grounding_text    --backend vllm
 # ablations: *_nocot (notes, no chain of thought) and *_noreflect (CoT, no notes)
 
-python -m src.grade --run-id <run_id>       # run_id printed by src.run
+python -m src.grade --run-id <run_id>       # run_id printed by src.run (legacy + v6 outputs)
+python -m src.score_v6 --run-id <run_id>    # team-standard v6 score only
 python scripts/report.py --run-id <run_id> [--compare <run_id2>]
 
 # ladder results table (teammate schema: model/parameters/condition/N/accuracy/CIs)
@@ -114,7 +155,7 @@ and the results table both carry the cost columns.
 
 ## Key design points
 
-- **Metric** (`src/metric.py`): binary → match; numeric → `1 − |Δ|/range`; anchoring estimates decile-binned on the pooled wave1-3 distribution; aggregation respondent → task → mean-over-tasks → mean-over-respondents. Unparseable answers are *dropped* under the authors' protocol; we also report a worst-case headline where they score 0.
+- **Metric**: the team standard is v6 (`src/score_v6.py`, see above). The legacy metric (`src/metric.py`): binary → match; numeric → `1 − |Δ|/range`; anchoring estimates decile-binned on the pooled wave1-3 distribution; aggregation respondent → task → mean-over-tasks → mean-over-respondents. Unparseable answers are *dropped* under the authors' protocol; we also report a worst-case headline where they score 0.
 - **Prompts** (`prompts/`, `src/prompts.py`): authors' persona header, separator, system instruction and question layouts verbatim; per-question elicitation with a minimal answer contract (logged deviation).
 - **Anchoring items** carry their unscored anchor question ("more or fewer than 12/65…") in the same call — the anchor is the experimental condition.
 - All deviations from the Toubia protocol are auto-listed in every report.
