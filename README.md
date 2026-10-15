@@ -65,20 +65,6 @@ alpha = 4 had highest correct - shuffled value at n = 200
 see notebooks/qwen3_8b_alphasweep/05_twin2k_qwen3_8b_participant_vector_alpha_sweep_n200_a100.ipynb
 
 <div>
-<style scoped>
-    .dataframe tbody tr th:only-of-type {
-        vertical-align: middle;
-    }
-
-    .dataframe tbody tr th {
-        vertical-align: top;
-    }
-
-    .dataframe thead th {
-        text-align: right;
-    }
-
-</style>
 <table border="1" class="dataframe">
   <thead>
     <tr style="text-align: right;">
@@ -159,8 +145,6 @@ see notebooks/qwen3_8b_alphasweep/05_twin2k_qwen3_8b_participant_vector_alpha_sw
 
 ## alpha = 1 vs. alpha = 4
 
-<style type="text/css">
-</style>
 <table id="T_e8859" class="dataframe">
   <thead>
     <tr>
