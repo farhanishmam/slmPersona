@@ -102,6 +102,37 @@ Re-sync `data/processed/` to S3 before the next SageMaker job (it now holds
 `v6_requests.parquet` and a larger `personas.parquet`). Run a smoke test
 first, because the container now pins vLLM 0.27.1.
 
+### Run provenance and one environment per comparison
+
+Every run can now be tied to its code, packages, GPU and data:
+
+- `src/run.py` writes `runs/<run_id>/provenance.jsonl` (one line per session:
+  git commit and dirty flag, GPUs, Python, key package versions, SHA-256 of the
+  processed inputs) and `environment.txt` (every installed package). A resume
+  in a different environment (other commit, GPU type, torch, transformers or
+  vLLM) stops. Override: `--allow-env-change`.
+- A real backend stops before it loads a model if any GPU does not match
+  `config.yaml` `hardware.expected_gpu` (L40S, Jay's baseline GPU on AWS
+  g6e.xlarge). It also stops if the checkout has uncommitted changes.
+  Overrides: `--expected-gpu any`, `--allow-dirty`.
+- `sagemaker_submit.py` takes the instance from `hardware.sagemaker_instance`.
+  It refuses an instance with another GPU, refuses a dirty checkout, and sends
+  the commit to the job, because the source upload has no `.git`.
+- The container installs `container/requirements.lock` (exact versions with
+  hashes, resolved for Python 3.11 x86_64 Linux: vLLM 0.27.1, torch 2.13.0,
+  transformers 5.16.1, pandas 2.3.3, pyarrow 24.0.0). `sagemaker_entry.py`
+  checks every pin before GPU work. To change a dependency, edit
+  `container/requirements.in` and regenerate the lock with the command at its
+  top. Run one smoke test after each regeneration, because the lock is
+  resolved, not yet installed in a job.
+- `scripts/v6_tables.py` compares two runs only if they share GPU type,
+  backend, dtype, model revision and torch/transformers/vLLM versions. It
+  writes `environment_check.csv`. The September 2026 runs have no provenance
+  record, and SageMaker history shows that they used L4, L40S and A10G GPUs
+  and two backends. Their tables are therefore marked provisional.
+
+L40S costs more than L4 or A10G. Use `--spot` where the job can resume.
+
 Replicates Toubia et al.'s persona-prompt protocol ([Twin-2K-500](https://huggingface.co/datasets/LLM-Digital-Twin/Twin-2K-500), [paper](https://arxiv.org/abs/2505.17479)) with `meta-llama/Llama-3.2-3B-Instruct`, zero-shot — the first person-level accuracy numbers below 7B.
 
 **Anchors:** random 59.17% · frontier best 71.72% (GPT-4.1-mini, text persona) · human test-retest 81.72%.

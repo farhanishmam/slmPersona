@@ -14,6 +14,13 @@ elicitation: per_question   # DEVIATION from Toubia's block-per-call protocol â€
 
 backend: auto               # vllm on the GPU box; transformers fallback; mock for plumbing tests
 
+# One GPU type for every run that will be compared (src/provenance.py checks it
+# before loading a model; sagemaker_submit.py refuses other instance types).
+# L40S on AWS g6e.xlarge is the GPU of Jay's baseline runs.
+hardware:
+  expected_gpu: L40S
+  sagemaker_instance: ml.g6e.xlarge
+
 vllm:
   max_model_len: 49152      # text personas ~35K tok + question + headroom
   # Jay's team-standard engine (baseline notebooks, vLLM 0.27.1 on AWS g6e L40S):

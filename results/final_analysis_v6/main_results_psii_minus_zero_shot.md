@@ -1,3 +1,5 @@
+> Environment not verified as identical for 3 of 3 pairs (see environment_check.csv). Treat these contrasts as provisional.
+
 | Model | zero shot | psii (95% CI) | psii − zero shot (95% CI) | psii human-relative (95% CI) |
 |---|---:|---:|---:|---:|
 | Qwen3-0.6B | 55.3609% | 51.6385% [51.2758, 52.0181] | **−3.7224 pp** [−4.0920, −3.3564] | 63.1805% [62.6707, 63.7074] |

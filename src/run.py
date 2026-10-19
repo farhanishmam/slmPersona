@@ -51,7 +51,7 @@ import pandas as pd
 import yaml
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
-from src import backends, conditions, prompts, prompts_v6, reflect, route
+from src import backends, conditions, prompts, prompts_v6, provenance, reflect, route
 from src.cost import CostLedger
 from src.durable import DurableResults, should_stop
 
@@ -121,6 +121,13 @@ def main() -> None:
     ap.add_argument("--model-revision", default=None, help="HF commit; default from config.yaml model_revisions")
     ap.add_argument("--allow-wave4-leak", action="store_true",
                     help="permit the full_persona persona_text source (pilot reproduction only)")
+    ap.add_argument("--expected-gpu", default=None,
+                    help="GPU name substring every visible GPU must contain (default: $EXPECTED_GPU, "
+                         "then config.yaml hardware.expected_gpu); 'any' skips the check")
+    ap.add_argument("--allow-dirty", action="store_true",
+                    help="run from a checkout with uncommitted changes (the run then cannot be tied to a commit)")
+    ap.add_argument("--allow-env-change", action="store_true",
+                    help="resume a run in a different code/GPU/package environment (recorded, not recommended)")
     args = ap.parse_args()
 
     if not args.condition and not args.variant:
@@ -140,6 +147,16 @@ def main() -> None:
     backend_name = args.backend or ("mock" if cfg.get("backend") == "auto" else cfg["backend"])
     if backend_name == "mock":
         model_short = f"mock-{model_short}"  # mock output must never poison real caches
+    else:
+        # Fail closed before creating the run or loading weights: one GPU type and one
+        # committed code version per run, so results can be tied to their environment.
+        expected_gpu = (args.expected_gpu or os.environ.get("EXPECTED_GPU")
+                        or (cfg.get("hardware") or {}).get("expected_gpu"))
+        provenance.check_gpu(expected_gpu, provenance.gpu_info())
+        git = provenance.git_state(ROOT)
+        if git["dirty"] and not args.allow_dirty:
+            raise SystemExit("uncommitted changes in the checkout: commit them (or pass --allow-dirty) so "
+                             f"this run can be tied to its code. Changed: {git['dirty_paths'][:5]}")
     gcfg = cfg.get("grounding", {})
     if args.reflection_cache_dir:
         reflect.REFLECTIONS = pathlib.Path(args.reflection_cache_dir).resolve()
@@ -187,6 +204,12 @@ def main() -> None:
         note = f" ({n_bad} malformed line(s) skipped; their calls will be re-run)" if n_bad else ""
         print(f"resuming: {len(done)} calls already in {raw_path.name}{note}")
 
+    try:
+        prov = provenance.record_session(run_dir, provenance.collect(ROOT, PROCESSED),
+                                         allow_change=args.allow_env_change)
+    except provenance.EnvironmentMismatch as e:
+        raise SystemExit(str(e))
+
     (run_dir / "run_config.json").write_text(
         json.dumps(
             {"run_id": run_id, "model": model, "condition": cond.name,
@@ -201,6 +224,8 @@ def main() -> None:
              "model_revision": revision,
              "engine": {"vllm": cfg.get("vllm"), "transformers": cfg.get("transformers")},
              "shuffled_seed": cfg.get("psii", {}).get("shuffle_seed", 42) if cond.shuffled else None,
+             "provenance": {**provenance.fingerprint(prov), "git_dirty": prov["git"]["dirty"],
+                            "details": "provenance.jsonl, environment.txt"},
              "selected_item_ids": selected, "fresh_routing": args.fresh_routing,
              "psii": cfg.get("psii") if cond.psii else None,
              "durable_results_s3_uri": os.environ.get("DURABLE_RESULTS_S3_URI"),

@@ -70,6 +70,7 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
+from src import provenance
 from src import v6_core as core
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -557,6 +558,23 @@ def load_replies_v6(raw_path: pathlib.Path) -> tuple[dict, dict, int]:
     return replies, qids, n_dup
 
 
+def run_environment(run_dir: pathlib.Path, run_cfg: dict) -> dict:
+    """What scripts/v6_tables.py compares across paired runs. `fingerprint`
+    is None for runs made before src/provenance.py existed."""
+    backend = run_cfg.get("backend")
+    engine = run_cfg.get("engine") or {}
+    section = engine.get("vllm" if backend == "vllm" else "transformers") or {}
+    first = provenance.load_first(run_dir)
+    return {
+        "backend": backend,
+        "elicitation": run_cfg.get("elicitation"),
+        "dtype": section.get("dtype"),
+        "model_revision": run_cfg.get("model_revision"),
+        "git_commit": (first or {}).get("git", {}).get("commit"),
+        "fingerprint": provenance.fingerprint(first) if first else None,
+    }
+
+
 def model_label_for(run_cfg: dict) -> str:
     return str(run_cfg.get("model", "?")).split("/")[-1]
 
@@ -671,6 +689,7 @@ def score_run(run_id: str, runs_dir: pathlib.Path = ROOT / "runs", results_dir: 
             "unparseable_rule": "error (--strict)" if strict else "zero credit",
         },
         "vendored_core_sha256": protocol["vendored_core_sha256"],
+        "environment": run_environment(run_dir, run_cfg),
     }
     if n_people == EXPECTED_PARTICIPANTS and abs(mean_human - EXPECTED_HUMAN_ACCURACY) > 5e-12:
         raise RuntimeError(f"Human benchmark mismatch: {mean_human} != {EXPECTED_HUMAN_ACCURACY}")

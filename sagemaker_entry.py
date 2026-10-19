@@ -26,6 +26,30 @@ def sh(cmd):
     subprocess.run(cmd, check=True, cwd=ROOT)
 
 
+def verify_lock(lock: Path) -> None:
+    """Fail before GPU work unless every pin in the lock is installed exactly."""
+    import importlib.metadata
+    import re
+
+    wrong = []
+    for line in lock.read_text().splitlines():
+        m = re.match(r"^([A-Za-z0-9_.\-]+)==([^\s;\\]+)", line)
+        if not m:
+            continue
+        name, want = m.groups()
+        try:
+            have = importlib.metadata.version(name)
+        except importlib.metadata.PackageNotFoundError:
+            have = None
+        if have != want:
+            wrong.append(f"{name}: want {want}, have {have}")
+    if wrong:
+        print("LOCK CHECK FAILED — the container does not match container/requirements.lock:", flush=True)
+        print("\n".join("  " + w for w in wrong[:40]), flush=True)
+        sys.exit(1)
+    print(f"lock check passed: {lock.name}", flush=True)
+
+
 def main():
     os.environ.setdefault("SDPA_NO_CUDNN", "1")  # see src/backends._sdpa_priority
     condition = os.environ["CONDITION"]
@@ -39,6 +63,8 @@ def main():
         [sys.executable, "-m", "pip", "uninstall", "-y", "flash-attn", "transformer-engine"],
         check=False,
     )
+    if os.environ.get("REQUIREMENTS_LOCKED") == "1":
+        verify_lock(ROOT / "container" / "requirements.lock")
 
     channel = Path("/opt/ml/input/data/processed")
     processed = ROOT / "data" / "processed"

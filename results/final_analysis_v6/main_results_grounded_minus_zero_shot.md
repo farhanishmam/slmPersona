@@ -1,3 +1,5 @@
+> Environment not verified as identical for 3 of 3 pairs (see environment_check.csv). Treat these contrasts as provisional.
+
 | Model | zero shot | grounded (95% CI) | grounded − zero shot (95% CI) | grounded human-relative (95% CI) |
 |---|---:|---:|---:|---:|
 | Qwen3-0.6B | 55.3609% | 60.3062% [60.0039, 60.5975] | **+4.9453 pp** [+4.4594, +5.4175] | 73.7856% [73.3380, 74.2413] |

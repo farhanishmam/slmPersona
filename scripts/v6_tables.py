@@ -9,6 +9,12 @@ Reads each run's results/{run_id}/scoring_v6/ (python -m src.score_v6) and write
     task_level_{left}_minus_{right}_paired_bootstrap_ci.csv       = task_level_paired_bootstrap_ci.csv
     task_level_{left}_minus_{right}_paired_bootstrap_ci_wide.csv  = task_level_paired_bootstrap_ci_wide.csv
     main_results_{left}_minus_{right}.md              the two README tables
+    environment_check.csv                             per pair: same environment, differs, or unknown
+
+A contrast compares two runs only when they share GPU type, backend, dtype,
+model revision and torch/transformers/vllm versions (src/provenance.py), as
+Jay requires for his conditions. Otherwise the script stops, unless
+--allow-mixed-env; then environment_check.csv and the markdown say so.
 
 With left=full and right=empty the column names are exactly his. All CIs are
 participant bootstraps with 10,000 replicates and seed 42 over participants in
@@ -48,6 +54,9 @@ PRESETS = {
                          for s in ("0.6b", "1.7b", "4b")],
             "psii": [f"qwen3-{s}_psii_demographic_{_MF}-psii-20260909_merged122" for s in ("0.6b", "1.7b", "4b", "8b")],
         },
+        # Made before provenance recording; SageMaker history shows these ran on
+        # L4, L40S and A10G GPUs and on two backends. Comparisons are flagged.
+        "allow_mixed_env": True,
         # psii - zero_shot is a whole-method contrast (profile prompt + injection on the
         # transformers backend vs summary prompt on vLLM). Jay's design isolates the
         # vector with psii_demographic_shuffled and demographic_zero_shot (README).
@@ -72,7 +81,27 @@ def load_scored(results_dir: pathlib.Path, run_id: str) -> dict:
     people = pd.read_csv(d / "participant_summary.csv", dtype={"pid": str})
     tasks = pd.read_csv(d / "all_participant_task_scores.csv", dtype={"pid": str})
     return {"run_id": run_id, "model": meta["model_label"], "people": people, "tasks": tasks,
-            "complete": bool(meta.get("complete_cohort"))}
+            "complete": bool(meta.get("complete_cohort")), "environment": meta.get("environment")}
+
+
+def environment_check(left: dict, right: dict) -> tuple[str, str]:
+    """-> (status, details): "same", "differs" or "unknown" (no provenance)."""
+    a, b = left.get("environment") or {}, right.get("environment") or {}
+    if not a.get("fingerprint") or not b.get("fingerprint"):
+        missing = [r["run_id"] for r, e in ((left, a), (right, b)) if not e.get("fingerprint")]
+        return "unknown", f"no provenance record: {missing}"
+    diffs = []
+    for key in ("backend", "dtype", "model_revision"):
+        if a.get(key) != b.get(key):
+            diffs.append(f"{key}: {a.get(key)} vs {b.get(key)}")
+    fa, fb = a["fingerprint"], b["fingerprint"]
+    for key in ("gpu", "python"):
+        if fa.get(key) != fb.get(key):
+            diffs.append(f"{key}: {fa.get(key)} vs {fb.get(key)}")
+    for pkg in sorted(set(fa.get("packages", {})) | set(fb.get("packages", {}))):
+        if fa["packages"].get(pkg) != fb["packages"].get(pkg):
+            diffs.append(f"{pkg}: {fa['packages'].get(pkg)} vs {fb['packages'].get(pkg)}")
+    return ("differs", "; ".join(diffs)) if diffs else ("same", "")
 
 
 def _signed(x: float, nd: int) -> str:
@@ -171,8 +200,25 @@ def main_results_md(lname: str, rname: str, ci_l: pd.DataFrame, contrast: pd.Dat
     return "\n".join(lines) + "\n"
 
 
-def write_tables(runs: dict[str, list[dict]], contrasts: list[tuple[str, str]], out: pathlib.Path) -> None:
+def write_tables(runs: dict[str, list[dict]], contrasts: list[tuple[str, str]], out: pathlib.Path,
+                 allow_mixed_env: bool = False) -> None:
+    env_rows = []
+    for lname, rname in contrasts:
+        right = {r["model"]: r for r in runs[rname]}
+        for left in runs[lname]:
+            if left["model"] in right:
+                status, details = environment_check(left, right[left["model"]])
+                env_rows.append({"contrast": f"{lname}_minus_{rname}", "model": left["model"],
+                                 "left_run": left["run_id"], "right_run": right[left["model"]]["run_id"],
+                                 "status": status, "details": details})
+    bad = [r for r in env_rows if r["status"] != "same"]
+    if bad and not allow_mixed_env:
+        lines = "\n".join(f"  {r['contrast']} {r['model']}: {r['status']} ({r['details']})" for r in bad)
+        raise SystemExit(f"runs in these contrasts do not share one environment:\n{lines}\n"
+                         "Re-run them on one GPU type and backend, or pass --allow-mixed-env.")
     out.mkdir(parents=True, exist_ok=True)
+    pd.DataFrame(env_rows, columns=["contrast", "model", "left_run", "right_run", "status", "details"]).to_csv(
+        out / "environment_check.csv", index=False)
     cis = {}
     for cond, rs in runs.items():
         rs.sort(key=lambda r: _size(r["model"]))
@@ -206,7 +252,12 @@ def write_tables(runs: dict[str, list[dict]], contrasts: list[tuple[str, str]], 
         cell.pivot(index="task", columns="model", values="cell")[task_ci.model.unique()].reset_index().to_csv(
             out / f"task_level_{tag}_paired_bootstrap_ci_wide.csv", index=False)
 
-        (out / f"main_results_{tag}.md").write_text(main_results_md(lname, rname, cis[lname], contrast, task_ci))
+        md = main_results_md(lname, rname, cis[lname], contrast, task_ci)
+        flagged = [r for r in env_rows if r["contrast"] == tag and r["status"] != "same"]
+        if flagged:
+            md = (f"> Environment not verified as identical for {len(flagged)} of {len(contrast)} pairs "
+                  "(see environment_check.csv). Treat these contrasts as provisional.\n\n") + md
+        (out / f"main_results_{tag}.md").write_text(md)
         print(f"wrote {tag}: {', '.join(contrast.model)}")
 
 
@@ -217,6 +268,8 @@ def main() -> None:
     ap.add_argument("--contrast", action="append", default=[], metavar="LEFT:RIGHT")
     ap.add_argument("--results-dir", default=str(ROOT / "results"))
     ap.add_argument("--out", default=str(ROOT / "results" / "final_analysis_v6"))
+    ap.add_argument("--allow-mixed-env", action="store_true",
+                    help="compare runs from different GPUs/backends/packages (flagged in the outputs)")
     args = ap.parse_args()
 
     spec_runs = {c: list(ids) for c, ids in PRESETS[args.preset]["runs"].items()} if args.preset else {}
@@ -233,7 +286,8 @@ def main() -> None:
     partial = [r["run_id"] for rs in runs.values() for r in rs if not r["complete"]]
     if partial:
         print(f"warning: partial cohorts (not comparable to N=2,058 tables): {partial}")
-    write_tables(runs, contrasts, pathlib.Path(args.out))
+    allow = args.allow_mixed_env or bool(args.preset and PRESETS[args.preset].get("allow_mixed_env"))
+    write_tables(runs, contrasts, pathlib.Path(args.out), allow_mixed_env=allow)
 
 
 if __name__ == "__main__":
