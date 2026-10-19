@@ -10,7 +10,7 @@ which generation each participant saw by re-rendering his Empty prompts
     python scripts/fetch_v6_fixture.py      # reads the notebooks from git
 
 Writes data/fixtures/v6_empty_qwen3_8b/
-    replies_by_question.csv.gz        pid, request_order, qid, question_type, raw
+    replies_by_question.csv.gz        pid, request_order, qid, question_type, request_id, raw
     reference_participant_summary.csv his per-participant results
 
 tests/test_score_v6.py replays the fixture through src/v6_core.py and
@@ -37,8 +37,10 @@ sys.path.insert(0, str(ROOT))
 from src import score_v6  # noqa: E402
 
 OUT = ROOT / "data" / "fixtures" / "v6_empty_qwen3_8b"
-SCORER_NB = ("origin/vector-steering", "notebooks/twin2k_qwen3_8b_block17_condition_aware_rescorer_v6.ipynb")
-EMPTY_NB = ("origin/main", "notebooks/empty_text_production/empty-persona-baseline.ipynb")
+# Pinned commits on farhanishmam/slmPersona (Jay later moved the scorer into
+# notebooks/qwen3_8b_alpha1/ with identical bytes, sha256 453fc49c...).
+SCORER_NB = ("30c3198", "notebooks/qwen3_8b_alpha1/twin2k_qwen3_8b_block17_condition_aware_rescorer_v6.ipynb")
+EMPTY_NB = ("d6094b7", "notebooks/empty_text_production/empty-persona-baseline.ipynb")
 # Frozen in Jay's notebook (HISTORICAL_GENERATIONS_SHA256 / HISTORICAL_PARTICIPANT_SUMMARY_SHA256).
 GENERATIONS_SHA256 = "a3e6259a41a02dcea9816062c027b6b6a8f23964d67ade7631dd3c06e1391c6a"
 SUMMARY_SHA256 = "d7af504926c819c3bd0685971966ff71961b2399015b1ea90c58cf831857f790"
@@ -106,7 +108,8 @@ def main() -> None:
                 misses += 1
                 continue
             rows.append({"pid": pid, "request_order": order, "qid": q.get("QuestionID"),
-                         "question_type": q.get("QuestionType"), "raw": generations[rid]["raw"]})
+                         "question_type": q.get("QuestionType"), "request_id": rid,
+                         "raw": generations[rid]["raw"]})
     if misses:
         raise RuntimeError(f"{misses} participant questions have no fixture generation")
 

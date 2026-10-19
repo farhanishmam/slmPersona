@@ -16,7 +16,23 @@ backend: auto               # vllm on the GPU box; transformers fallback; mock f
 
 vllm:
   max_model_len: 49152      # text personas ~35K tok + question + headroom
-  gpu_memory_utilization: 0.90
+  # Jay's team-standard engine (baseline notebooks, vLLM 0.27.1 on AWS g6e L40S):
+  gpu_memory_utilization: 0.92
+  dtype: float16
+  enforce_eager: true
+  enable_chunked_prefill: true
+  enable_prefix_caching: true
+  max_num_batched_tokens: 8192
+  max_num_seqs: {default: 16, Qwen/Qwen3-0.6B: 32, Qwen/Qwen3-1.7B: 32}
+  seed: 0
+
+transformers:               # PSII hooks; Jay's HF steering path is float16 as well
+  dtype: float16
+
+# HF commits pinned by the team. Jay pins Qwen3-8B in every steering notebook;
+# other models record the revision they ran with in run_config.json.
+model_revisions:
+  Qwen/Qwen3-8B: b968826d9c46dd6066d109eabc6255188de91218
 
 pilot:
   n_personas: 100
@@ -57,5 +73,6 @@ cost:
 psii:
   coef: 2.0
   seed: 1042
+  shuffle_seed: 42          # donor derangement for psii_demographic_shuffled (Jay: seed 42)
   noise_std:
     default: 0.3

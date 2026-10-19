@@ -53,11 +53,53 @@ Empty fixture: all 2,058 participant scores match his to 1e-12, through his
 question-level path and through our per-column adapter. The bootstrap
 reproduces his published human CI [81.42057, 82.03202] digit for digit.
 
-The scoring is identical. The elicitation is not: his runs ask one call per
-question (MC answered with option text, matrix as a numbered list), and ours
-ask one call per scored column (option numbers). `src/score_v6.py` documents
-how each of our replies is passed to his parser. That adapter is the only
-non-verbatim scoring code.
+### Team-standard generation (Jay's environment)
+
+New runs also generate the way Jay's do:
+
+| Setting | Jay (baselines, vector steering) | This pipeline now | Before 2026-10 |
+|---|---|---|---|
+| Persona input | `wave1_3_persona_text`; `full_persona` forbidden | same (`full_text_persona`); `persona_text` blocked | `persona_text` from `full_persona` (pilot) |
+| Prompt | his `question_to_text`, one call per question | `src/prompts_v6.py`, copied verbatim | one call per scored column |
+| Token budget | TE 16, MC 64, slider 16/128, matrix 256 | same | 64 for every item |
+| Decoding | temperature 0, Qwen3 thinking off | same | same |
+| Engine | baselines: vLLM 0.27.1, float16, seed 0, eager, chunked prefill (steering: EasySteer vLLM 0.26.0, float16) | baseline settings (`config.yaml`, `sagemaker_submit.py`) | vLLM 0.28.0, bfloat16 |
+| Model revision | Qwen3-8B `b968826d` | pinned in `config.yaml` | unpinned |
+| Steering controls | Correct vs Shuffled donor (seed-42 derangement) vs Zero, same prompt | `psii_demographic` vs `psii_demographic_shuffled` vs `demographic_zero_shot` | PSII compared with summary zero-shot only |
+
+`full_persona` text gives the model each participant's Wave-4 answer to the
+question being scored (it does for all 1,627 anchoring estimates where the
+waves differ). `src/conditions.py` therefore refuses `persona_text`, and
+`full_text_persona` reads `wave1_3_persona_text`. `persona_summary` holds only
+waves 1–3 trait scores, so the summary runs stay valid. Their persona input is
+still not Jay's.
+
+`--elicitation auto` (the default) gives Jay's per-question requests to every
+direct-answer condition. The grounded conditions keep per-column calls,
+because their Park et al. CoT prompts are the method itself. `src/score_v6.py`
+sends per-question replies through Jay's own conversion path. Per-column
+replies go through the small adapter that it documents.
+`tests/test_prompts_v6.py` rebuilds all 129,654 of Jay's Empty requests and
+matches every request_id.
+
+To compare PSII the way Jay compares vectors, run all three PSII conditions.
+Then use Correct − Shuffled (identity) and Correct − Zero (injection):
+
+```bash
+python -m src.data                  # after fetch_data: adds wave1_3_persona_text + v6_requests.parquet
+python -m src.run --condition psii_demographic          --backend transformers --personas all
+python -m src.run --condition psii_demographic_shuffled --backend transformers --personas all
+python -m src.run --condition demographic_zero_shot     --backend vllm --personas all
+python scripts/v6_tables.py --run psii=RUN_A --run psii_shuffled=RUN_B --run psii_zero=RUN_C \
+    --contrast psii:psii_shuffled --contrast psii:psii_zero
+```
+
+The table `psii_minus_zero_shot` in `results/final_analysis_v6/` compares PSII
+with the summary zero-shot runs. These use a different prompt and a different
+backend, so that contrast measures the whole method, not the injection.
+Re-sync `data/processed/` to S3 before the next SageMaker job (it now holds
+`v6_requests.parquet` and a larger `personas.parquet`). Run a smoke test
+first, because the container now pins vLLM 0.27.1.
 
 Replicates Toubia et al.'s persona-prompt protocol ([Twin-2K-500](https://huggingface.co/datasets/LLM-Digital-Twin/Twin-2K-500), [paper](https://arxiv.org/abs/2505.17479)) with `meta-llama/Llama-3.2-3B-Instruct`, zero-shot — the first person-level accuracy numbers below 7B.
 

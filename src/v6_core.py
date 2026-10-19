@@ -1,8 +1,8 @@
 """Frozen v6 scorer core — `corrected_official_anchor_pooling_parser_v6`.
 
 VENDORED VERBATIM from Jay Timbol's notebook
-`notebooks/twin2k_qwen3_8b_block17_condition_aware_rescorer_v6.ipynb`
-(branch `vector-steering` of farhanishmam/slmPersona), code cells
+`notebooks/qwen3_8b_alpha1/twin2k_qwen3_8b_block17_condition_aware_rescorer_v6.ipynb`
+(branch `vector-steering` of farhanishmam/slmPersona, commit 30c3198), code cells
 [8, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24]. The same cells appear, whitespace aside, in every v6 notebook on
 `main` (baselines). Do not edit the functions below: any change makes our
 numbers stop matching the team's. `tests/test_score_v6.py` replays Jay's

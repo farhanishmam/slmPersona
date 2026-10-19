@@ -19,8 +19,11 @@ scores, pooled anchor deciles and equal-weight aggregation all come from
     relative      cohort model mean / cohort human mean
     95% CI        participant bootstrap, 10,000 replicates, seed 42, percentile
 
-The ONLY new code is the adapter from our elicitation to Jay's parser inputs.
-His runs ask one call per question. Ours ask one call per scored column:
+Runs made with `--elicitation v6_per_question` (src/prompts_v6.py, the
+default for direct-answer conditions) ask one call per question exactly like
+Jay's, so their replies go through his own conversion path unchanged
+(convert_person_questions). Older and grounded runs ask one call per scored
+column; for those, a small adapter feeds each reply to his parsers:
 
     MC              our reply -> parse_mc (unchanged)
     Matrix          each row's reply -> parse_matrix on a one-row copy of the question
@@ -300,12 +303,23 @@ def convert_person_columns(person: Person, replies: dict[str, str], condition: s
     return predictions, invalid_cols, records
 
 
-def convert_person_questions(person: Person, replies: list[str], condition: str):
-    """Jay's own path: one reply per scorable question (his request_order).
-    Used to replay his regression fixture; mirrors his score adapter exactly."""
+def convert_person_questions(person: Person, replies, condition: str, qids: dict | None = None):
+    """Jay's own path: one reply per scorable question, keyed by his
+    request_order (a list is read as request_order 0..n-1). Mirrors his score
+    adapter exactly; questions with no reply count as missing. `qids`
+    (request_order -> QuestionID from the run) is checked against the dataset."""
+    if not isinstance(replies, dict):
+        replies = dict(enumerate(replies))
     predictions, invalid_cols, records = {}, set(), []
     for order, item in enumerate(person.items):
         q = item["question"]
+        if order not in replies:
+            continue
+        if qids is not None and qids.get(order) != q.get("QuestionID"):
+            raise RuntimeError(
+                f"PID {person.pid} request_order {order}: run has {qids.get(order)!r}, "
+                f"dataset has {q.get('QuestionID')!r}"
+            )
         converted = core.prediction_to_columns(replies[order], q)
         if converted["valid"]:
             predictions.update(converted["columns"])
@@ -494,8 +508,13 @@ def bootstrap_ci_row(model_label: str, participant_summary: pd.DataFrame) -> tup
 # ---------------------------------------------------------------------------
 
 
-def _sha256(path: pathlib.Path) -> str:
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+def vendored_core_sha256() -> str:
+    """Hash of the vendored block of src/v6_core.py only, so editing its
+    docstring cannot look like a scoring change."""
+    text = pathlib.Path(core.__file__).read_text(encoding="utf-8")
+    start = text.index("# BEGIN VENDORED CELLS")
+    end = text.index("# END VENDORED CELLS")
+    return hashlib.sha256(text[start:end].encode("utf-8")).hexdigest()
 
 
 def load_replies(raw_path: pathlib.Path) -> tuple[dict[str, dict[str, str]], int]:
@@ -517,6 +536,27 @@ def load_replies(raw_path: pathlib.Path) -> tuple[dict[str, dict[str, str]], int
     return replies, n_dup
 
 
+def load_replies_v6(raw_path: pathlib.Path) -> tuple[dict, dict, int]:
+    """v6_per_question runs -> ({pid: {request_order: raw}}, {pid: {request_order: qid}}, n_dup)."""
+    replies: dict[str, dict[int, str]] = {}
+    qids: dict[str, dict[int, str]] = {}
+    n_dup = 0
+    with open(raw_path, encoding="utf-8") as f:
+        for line in f:
+            if not line.strip():
+                continue
+            try:
+                r = json.loads(line)
+            except json.JSONDecodeError:
+                continue
+            pid, order = str(r["pid"]), int(r["request_order"])
+            per = replies.setdefault(pid, {})
+            n_dup += order in per
+            per[order] = r.get("raw_output") or ""
+            qids.setdefault(pid, {})[order] = r.get("qid")
+    return replies, qids, n_dup
+
+
 def model_label_for(run_cfg: dict) -> str:
     return str(run_cfg.get("model", "?")).split("/")[-1]
 
@@ -527,18 +567,20 @@ def score_run(run_id: str, runs_dir: pathlib.Path = ROOT / "runs", results_dir: 
     run_cfg = json.loads((run_dir / "run_config.json").read_text())
     condition = run_cfg.get("condition") or run_cfg.get("variant") or "?"
     cot = bool(run_cfg.get("cot", False))
+    per_question = str(run_cfg.get("elicitation", "")).startswith("v6")
     model_label = model_label_for(run_cfg)
 
     out = pathlib.Path(results_dir) / run_id / "scoring_v6"
     protocol = {
         "protocol": "twin2k_v6_per_column_adapter",
         "scoring_version": SCORING_VERSION,
-        "vendored_core_sha256": _sha256(pathlib.Path(core.__file__)),
+        "vendored_core_sha256": vendored_core_sha256(),
         "dataset_repo": DATASET_REPO,
         "dataset_revision": DATASET_REVISION,
         "participant_aggregation": "equal-weight mean of 17 task means",
         "cohort_aggregation": "equal-weight mean across participants",
         "cot_final_response": cot,
+        **({"elicitation": "v6_per_question"} if per_question else {}),
         "bootstrap": {"method": "participant bootstrap percentile CI", "n_boot": N_BOOT, "seed": BOOTSTRAP_SEED},
     }
     protocol_path = out / "scoring_protocol_frozen.json"
@@ -548,18 +590,18 @@ def score_run(run_id: str, runs_dir: pathlib.Path = ROOT / "runs", results_dir: 
         )
 
     cohort = cohort or load_cohort()
-    replies, n_dup = load_replies(run_dir / "raw.jsonl")
+    if per_question:
+        replies, qids, n_dup = load_replies_v6(run_dir / "raw.jsonl")
+        convert = lambda person: convert_person_questions(person, replies[person.pid], condition, qids[person.pid])
+    else:
+        replies, n_dup = load_replies(run_dir / "raw.jsonl")
+        convert = lambda person: convert_person_columns(person, replies[person.pid], condition, cot)
     unknown = sorted(set(replies) - set(cohort.people))
     if unknown:
         raise RuntimeError(f"{len(unknown)} pids in raw.jsonl are not in the dataset, e.g. {unknown[:3]}")
 
     summary_df, fields_df, tasks_df, invalid_df = score_people(
-        cohort,
-        lambda person: convert_person_columns(person, replies[person.pid], condition, cot),
-        replies.keys(),
-        condition,
-        strict=strict,
-        allow_missing=allow_missing,
+        cohort, convert, replies.keys(), condition, strict=strict, allow_missing=allow_missing,
     )
     tasks_tbl = task_summary(tasks_df)
     ci_row, ci_block = bootstrap_ci_row(model_label, summary_df)
@@ -577,10 +619,14 @@ def score_run(run_id: str, runs_dir: pathlib.Path = ROOT / "runs", results_dir: 
     scored = fields_df["model_accuracy"].notna()
     bad = pd.MultiIndex.from_frame(invalid_df[["pid", "column"]].dropna())
     zero_credit = int(pd.MultiIndex.from_frame(fields_df[["pid", "column"]]).isin(bad).sum())
-    asked = {(pid, c) for pid in replies for c in replies[pid]}
-    used = {(p.pid, ANCHOR_MC_SOURCE.get(e["QuestionID"], e["formatted_column"]))
-            for p in (cohort.people[pid] for pid in replies)
-            for item in p.items for e in core.mapping_by_qid.get(item["question"].get("QuestionID"), [])}
+    if per_question:
+        outside = sum(o >= len(cohort.people[pid].items) for pid in replies for o in replies[pid])
+    else:
+        asked = {(pid, c) for pid in replies for c in replies[pid]}
+        used = {(p.pid, ANCHOR_MC_SOURCE.get(e["QuestionID"], e["formatted_column"]))
+                for p in (cohort.people[pid] for pid in replies)
+                for item in p.items for e in core.mapping_by_qid.get(item["question"].get("QuestionID"), [])}
+        outside = len(asked - used)
     mean_model = float(summary_df["model_accuracy"].mean())
     mean_human = float(summary_df["human_accuracy"].mean())
     metadata = {
@@ -615,11 +661,12 @@ def score_run(run_id: str, runs_dir: pathlib.Path = ROOT / "runs", results_dir: 
             "invalid_question_objects": int(summary_df["invalid_question_objects"].sum()),
             "participants_with_missing_fields": int((summary_df["missing_fields"] > 0).sum()),
             "duplicate_replies_in_raw_jsonl": int(n_dup),
-            "replies_outside_participant_questions": len(asked - used),
+            "replies_outside_participant_questions": int(outside),
         },
         "adaptation": {
             "elicitation": run_cfg.get("elicitation", "per_column"),
-            "parser_input": "one reply per scored column (Jay: one reply per question)",
+            "parser_input": ("one reply per question, Jay's conversion path unchanged" if per_question
+                             else "one reply per scored column (Jay: one reply per question)"),
             "cot_final_response": cot,
             "unparseable_rule": "error (--strict)" if strict else "zero credit",
         },

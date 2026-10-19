@@ -35,7 +35,7 @@ huggingface_hub
 tqdm
 matplotlib
 tabulate
-vllm==0.28.0
+vllm==0.27.1
 """
 
 # Source upload whitelist — code + prompt assets + cached reflections/routing,

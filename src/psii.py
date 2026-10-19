@@ -251,3 +251,20 @@ def sum_per_layer(vectors: list[tuple[int, "object"]]) -> dict[int, "object"]:
     for li, v in vectors:
         per[li] = v if li not in per else per[li] + v
     return per
+
+
+def derangement(pids: list[int], seed: int = 42) -> dict[int, int]:
+    """recipient pid -> donor pid for the Shuffled control: a seeded bijection
+    with no fixed points (Sattolo's algorithm draws a single random cycle).
+    Mirrors Jay's frozen seed-42 derangement; his exact mapping lives on his
+    Drive, so the donors themselves differ. The mapping depends only on the
+    sorted pid list and the seed, never on outcomes."""
+    import numpy as np
+
+    order = sorted(int(p) for p in pids)
+    perm = list(range(len(order)))
+    rng = np.random.default_rng(seed)
+    for i in range(len(perm) - 1, 0, -1):
+        j = int(rng.integers(0, i))  # j < i: Sattolo, not Fisher-Yates
+        perm[i], perm[j] = perm[j], perm[i]
+    return {order[i]: order[perm[i]] for i in range(len(order))}

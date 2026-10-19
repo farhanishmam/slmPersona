@@ -48,6 +48,9 @@ PRESETS = {
                          for s in ("0.6b", "1.7b", "4b")],
             "psii": [f"qwen3-{s}_psii_demographic_{_MF}-psii-20260909_merged122" for s in ("0.6b", "1.7b", "4b", "8b")],
         },
+        # psii - zero_shot is a whole-method contrast (profile prompt + injection on the
+        # transformers backend vs summary prompt on vLLM). Jay's design isolates the
+        # vector with psii_demographic_shuffled and demographic_zero_shot (README).
         "contrasts": [("grounded", "zero_shot"), ("psii", "zero_shot")],
     },
 }

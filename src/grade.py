@@ -115,6 +115,14 @@ def load_run(run_id: str) -> pd.DataFrame:
 
 
 def grade_run(run_id: str) -> dict:
+    run_cfg = json.loads((ROOT / "runs" / run_id / "run_config.json").read_text())
+    if str(run_cfg.get("elicitation", "")).startswith("v6"):
+        # Jay's per-question elicitation has no per-column legacy score; v6 only.
+        summary = {"run_id": run_id, "elicitation": run_cfg["elicitation"], "v6": _v6_headline(run_id)}
+        out = ROOT / "results" / run_id
+        out.mkdir(parents=True, exist_ok=True)
+        (out / "summary.json").write_text(json.dumps(summary, indent=2))
+        return summary
     items = pd.read_parquet(ROOT / "data" / "processed" / "items.parquet").set_index("item_id", drop=False)
     raw = load_run(run_id)
 

@@ -83,7 +83,7 @@ def ensure(pids, personas: pd.DataFrame, model_short: str, source: str, backend,
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--source", default="persona_summary", choices=["persona_summary", "persona_text"])
+    ap.add_argument("--source", default="persona_summary", choices=["persona_summary", "wave1_3_persona_text"])
     ap.add_argument("--backend", default="mock")
     ap.add_argument("--model", default=None)
     ap.add_argument("--pids", default=None)
