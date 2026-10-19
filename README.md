@@ -82,14 +82,15 @@ replies go through the small adapter that it documents.
 `tests/test_prompts_v6.py` rebuilds all 129,654 of Jay's Empty requests and
 matches every request_id.
 
-To compare PSII the way Jay compares vectors, run all three PSII conditions.
+To compare PSII the way Jay compares vectors, run all three PSII conditions on
+the same backend and the same GPU type, as he does (`same_engine_and_configuration_for_all_conditions`).
 Then use Correct − Shuffled (identity) and Correct − Zero (injection):
 
 ```bash
 python -m src.data                  # after fetch_data: adds wave1_3_persona_text + v6_requests.parquet
 python -m src.run --condition psii_demographic          --backend transformers --personas all
 python -m src.run --condition psii_demographic_shuffled --backend transformers --personas all
-python -m src.run --condition demographic_zero_shot     --backend vllm --personas all
+python -m src.run --condition demographic_zero_shot     --backend transformers --personas all
 python scripts/v6_tables.py --run psii=RUN_A --run psii_shuffled=RUN_B --run psii_zero=RUN_C \
     --contrast psii:psii_shuffled --contrast psii:psii_zero
 ```
