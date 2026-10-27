@@ -103,3 +103,18 @@ def test_lock_file_pins_the_team_environment():
     for pin in ("vllm==0.27.1", "pandas==2.3.3", "pyarrow==24.0.0", "transformers==5.16.1"):
         assert pin in lock
     assert "--hash=sha256:" in lock
+
+
+def test_caches_are_tied_to_their_environment(tmp_path):
+    cache = tmp_path / "reflections" / "qwen3-4b__persona_summary"
+    # a fresh cache: the first run records its environment
+    provenance.check_cache(cache, _record(), contents_exist=False)
+    assert (tmp_path / "reflections" / "qwen3-4b__persona_summary.provenance.json").exists()
+    provenance.check_cache(cache, _record(), contents_exist=True)  # same environment: reuse
+    with pytest.raises(provenance.EnvironmentMismatch, match="different environment"):
+        provenance.check_cache(cache, _record(gpu="NVIDIA A10G"), contents_exist=True)
+    # an old cache with files but no record (the caches tracked in git) is refused
+    old = tmp_path / "routing" / "qwen3-4b.json"
+    with pytest.raises(provenance.EnvironmentMismatch, match="no provenance record"):
+        provenance.check_cache(old, _record(), contents_exist=True)
+    provenance.check_cache(old, _record(), contents_exist=True, allow_change=True)

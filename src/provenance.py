@@ -201,3 +201,29 @@ def check_gpu(expected: str | None, gpus: list[dict]) -> None:
             "comparison must use one GPU type (config.yaml hardware.expected_gpu). Pass "
             "--expected-gpu any only for a run that is never compared."
         )
+
+
+def check_cache(path: pathlib.Path, record: dict, contents_exist: bool, allow_change: bool = False) -> None:
+    """Tie a reflection or routing cache to the environment that made it.
+
+    The first real run writes `<path>.provenance.json` next to the cache. A
+    later run must match its fingerprint. A cache that already has contents but
+    no record (the 2026-08/09 caches tracked in git) was made in an unknown
+    environment and is refused, so a recompute cannot reuse it by accident."""
+    marker = path.parent / f"{path.name}.provenance.json"
+    if marker.exists():
+        diff = differences(json.loads(marker.read_text()), record)
+        if diff and not allow_change:
+            raise EnvironmentMismatch(
+                f"cache {path} was made in a different environment: {diff}. Use a fresh cache "
+                "(--reflection-cache-dir / --fresh-routing) or pass --allow-env-change."
+            )
+        return
+    if contents_exist and not allow_change:
+        raise EnvironmentMismatch(
+            f"cache {path} has contents but no provenance record (made before provenance existed). "
+            "Use a fresh cache (--reflection-cache-dir DIR / --fresh-routing), or pass "
+            "--allow-env-change to reuse it on purpose."
+        )
+    marker.parent.mkdir(parents=True, exist_ok=True)
+    marker.write_text(json.dumps({k: v for k, v in record.items() if k != "_freeze"}, indent=2) + "\n")

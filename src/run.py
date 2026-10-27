@@ -204,9 +204,19 @@ def main() -> None:
         note = f" ({n_bad} malformed line(s) skipped; their calls will be re-run)" if n_bad else ""
         print(f"resuming: {len(done)} calls already in {raw_path.name}{note}")
 
+    current = provenance.collect(ROOT, PROCESSED)
     try:
-        prov = provenance.record_session(run_dir, provenance.collect(ROOT, PROCESSED),
-                                         allow_change=args.allow_env_change)
+        prov = provenance.record_session(run_dir, dict(current), allow_change=args.allow_env_change)
+        if cond.reflections and backend_name != "mock":
+            # reflections and routing are part of the method: they must come from
+            # the same environment as the predictions
+            if args.fresh_routing:
+                route.ROUTING = run_dir / "routing"
+            rdir = reflect.cache_dir(model_short, cond.persona_source)
+            provenance.check_cache(rdir, current, rdir.is_dir() and any(rdir.glob("*.json")),
+                                   args.allow_env_change)
+            rpath = route.routing_path(model_short)
+            provenance.check_cache(rpath, current, rpath.exists(), args.allow_env_change)
     except provenance.EnvironmentMismatch as e:
         raise SystemExit(str(e))
 
