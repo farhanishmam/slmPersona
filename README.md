@@ -133,6 +133,15 @@ Every run can now be tied to its code, packages, GPU and data:
 
 L40S costs more than L4 or A10G. Use `--spot` where the job can resume.
 
+### Colab A100 recompute
+
+`notebooks/colab/twin2k_persona_enrichment_a100.ipynb` runs the persona-enrichment
+method and its zero-shot baseline on one Colab A100. It clones this branch at a
+pinned commit, builds a Python 3.11 venv from `container/requirements.lock`, writes
+every run, cache and result to Google Drive, resumes after a disconnect, and
+scores with v6. Colab runs set `EXPECTED_GPU=A100`, so compare them only with
+other A100 runs.
+
 Replicates Toubia et al.'s persona-prompt protocol ([Twin-2K-500](https://huggingface.co/datasets/LLM-Digital-Twin/Twin-2K-500), [paper](https://arxiv.org/abs/2505.17479)) with `meta-llama/Llama-3.2-3B-Instruct`, zero-shot — the first person-level accuracy numbers below 7B.
 
 **Anchors:** random 59.17% · frontier best 71.72% (GPT-4.1-mini, text persona) · human test-retest 81.72%.
