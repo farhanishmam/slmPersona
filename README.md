@@ -1,5 +1,14 @@
 # twin2k-slm — Zero-Shot SLM Replication on Twin-2K-500
 
+## LoRA experiments (shared and personal adapters)
+
+The `lora-shared-personal` branch adds both supervised adaptation pipelines,
+matched empty/profile/shuffled controls, and the existing frozen v6 scorer.
+Start with the [LoRA protocol and commands](docs/LORA.md) and the
+[Colab notebook](notebooks/colab/twin2k_lora_shared_personal.ipynb).
+This is pipeline setup; no real Qwen LoRA experiment results are included.
+Colab training and evaluation are disabled by default until explicitly enabled.
+
 ## Pipeline update: corrected matrix questions and completed reruns
 
 This branch brings the current zero-shot, rich self-report grounding, and PSII
