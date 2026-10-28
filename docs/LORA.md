@@ -44,11 +44,11 @@ A participant subset has its own human retest mean. Do not present the full-coho
 1. On your Mac, package the current source; no GitHub push is needed:
 
    ```bash
-   python3 scripts/package_lora_colab.py --out /tmp/slmPersona-lora-source.zip
+   python3 scripts/package_lora_colab.py --out /tmp/slmPersona-lora-colab.zip
    ```
 
 2. Upload `notebooks/colab/twin2k_lora_shared_personal.ipynb` to Colab. Set a GPU runtime. The notebook initially uses Qwen3-0.6B, four evaluation participants, at most 512 shared training examples, 64 shared validation examples, and two optimizer steps per adapter.
-3. Run setup cells, upload the source zip when prompted, and review the generated manifest. Code, data, bundles, adapters, checkpoints, and outputs are persisted under one Google Drive campaign directory. The exact source archive is hashed; replacing its code requires a new campaign.
+3. Before running cell 2, open Colab’s Files sidebar (folder icon), click Upload, and select `slmPersona-lora-colab.zip`. Wait for the upload to finish, then run cell 2. If Colab renamed the file, set `LOCAL_SOURCE_ZIP` to its exact path. The cell reports each setup stage and reuses Drive’s saved `source.zip` when present. Continue setup and review the generated manifest. Code, data, bundles, adapters, checkpoints, and outputs are persisted under one Google Drive campaign directory. The exact source archive is hashed; replacing its code requires a new campaign.
 4. Set `TRAIN_ENABLED=True` to execute the two training cells. The notebook validates the selected GPU before training. Follow the active Colab Resources panel for consumption; runtime availability and compute-unit rates are not fixed by this pipeline.
 5. After fixing the configuration, set `EVAL_ENABLED=True` and execute evaluation. The five conditions are generated and scored together. Training and evaluation enable switches default to false so Run All does not begin model work unexpectedly. The separate `RESUME_TRAINING` and `RESUME_EVALUATION` switches also default to false. A connected GPU runtime may still consume units while idle; disconnect it when finished.
 
