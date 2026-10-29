@@ -119,12 +119,17 @@ Every run can now be tied to its code, packages, GPU and data:
   It refuses an instance with another GPU, refuses a dirty checkout, and sends
   the commit to the job, because the source upload has no `.git`.
 - The container installs `container/requirements.lock` (exact versions with
-  hashes, resolved for Python 3.11 x86_64 Linux: vLLM 0.27.1, torch 2.13.0,
+  hashes, resolved for Python 3.12 x86_64 Linux: vLLM 0.27.1, torch 2.13.0,
   transformers 5.16.1, pandas 2.3.3, pyarrow 24.0.0). `sagemaker_entry.py`
   checks every pin before GPU work. To change a dependency, edit
   `container/requirements.in` and regenerate the lock with the command at its
-  top. Run one smoke test after each regeneration, because the lock is
-  resolved, not yet installed in a job.
+  top. Run one smoke test after each regeneration.
+- The lock needs Python 3.12, the version Jay's baseline notebooks record
+  (3.12.13). On Python 3.11, vLLM 0.27.1 cannot start: its kernel warmup always
+  imports `flashinfer.comm`, and flashinfer 0.6.16.post3 uses `array.array[int]`,
+  which Python 3.11 rejects. The SageMaker image in `sagemaker_submit.py` is
+  still py311, so the install fails there before GPU work. Change the image
+  before the next SageMaker job.
 - `scripts/v6_tables.py` compares two runs only if they share GPU type,
   backend, dtype, model revision and torch/transformers/vLLM versions. It
   writes `environment_check.csv`. The September 2026 runs have no provenance
@@ -137,7 +142,7 @@ L40S costs more than L4 or A10G. Use `--spot` where the job can resume.
 
 `notebooks/colab/twin2k_persona_enrichment_a100.ipynb` runs the persona-enrichment
 method and its zero-shot baseline on one Colab A100. It clones this branch at a
-pinned commit, builds a Python 3.11 venv from `container/requirements.lock`, writes
+pinned commit, builds a Python 3.12.13 venv from `container/requirements.lock`, writes
 every run, cache and result to Google Drive, resumes after a disconnect, and
 scores with v6. Colab runs set `EXPECTED_GPU=A100`, so compare them only with
 other A100 runs.

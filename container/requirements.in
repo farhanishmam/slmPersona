@@ -1,6 +1,8 @@
-# Container dependencies for SageMaker jobs (python 3.11, x86_64 Linux, CUDA GPU).
+# Container dependencies for GPU jobs (python 3.12, x86_64 Linux, CUDA GPU).
+# Python 3.12 = Jay's baseline notebooks (3.12.13). vLLM 0.27.1 cannot start on 3.11:
+# flashinfer 0.6.16.post3 uses array.array[int], which needs Python 3.12+.
 # Edit this file, then regenerate the lock:
-#   uv pip compile container/requirements.in --python-version 3.11 \
+#   uv pip compile container/requirements.in --python-version 3.12 \
 #     --python-platform x86_64-manylinux_2_28 --generate-hashes -o container/requirements.lock
 # vllm 0.27.1 matches Jay's baseline environment (AWS g6e.xlarge, L40S).
 vllm==0.27.1

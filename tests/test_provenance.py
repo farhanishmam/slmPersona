@@ -103,6 +103,8 @@ def test_lock_file_pins_the_team_environment():
     for pin in ("vllm==0.27.1", "pandas==2.3.3", "pyarrow==24.0.0", "transformers==5.16.1"):
         assert pin in lock
     assert "--hash=sha256:" in lock
+    # vLLM 0.27.1 cannot start on 3.11 (flashinfer 0.6.16.post3 uses array.array[int])
+    assert "--python-version 3.12" in lock
 
 
 def test_caches_are_tied_to_their_environment(tmp_path):
