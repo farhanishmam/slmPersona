@@ -147,6 +147,21 @@ every run, cache and result to Google Drive, resumes after a disconnect, and
 scores with v6. Colab runs set `EXPECTED_GPU=A100`, so compare them only with
 other A100 runs.
 
+`notebooks/colab/cli/` runs the same steps from a terminal with Google's Colab CLI
+(`uv tool install google-colab-cli`). This is how the `colab-a100-v1` campaign ran
+on 2026-10-28:
+
+1. `colab new -s twin2k-a100 --gpu A100`, then upload a `git bundle` of this
+   branch and the four scripts to `/content`. No GitHub token is needed.
+2. `prebuild.sh` checks out the pinned commit and builds the locked venv.
+3. `sync.sh` (in the background) archives each finished run in
+   `/content/campaign/archive/`. It copies the campaign to
+   `MyDrive/twin2k-slm-colab-a100` after `colab drivemount`.
+4. `colab exec -f keeper.py --timeout 172800` starts `colab_campaign.py`
+   (setup, all four models, tables) as a detached process. The keeper keeps the
+   kernel busy, because Colab keeps a CLI session alive only while its kernel is
+   active.
+
 Replicates Toubia et al.'s persona-prompt protocol ([Twin-2K-500](https://huggingface.co/datasets/LLM-Digital-Twin/Twin-2K-500), [paper](https://arxiv.org/abs/2505.17479)) with `meta-llama/Llama-3.2-3B-Instruct`, zero-shot — the first person-level accuracy numbers below 7B.
 
 **Anchors:** random 59.17% · frontier best 71.72% (GPT-4.1-mini, text persona) · human test-retest 81.72%.
