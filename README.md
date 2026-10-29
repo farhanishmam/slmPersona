@@ -158,15 +158,20 @@ L40S costs more than L4 or A10G. Use `--spot` where the job can resume.
 ### Colab A100 recompute
 
 `notebooks/colab/twin2k_persona_enrichment_a100.ipynb` runs the persona-enrichment
-method and its zero-shot baseline on one Colab A100. It clones this branch at a
-pinned commit, builds a Python 3.12.13 venv from `container/requirements.lock`, writes
-every run, cache and result to Google Drive, resumes after a disconnect, and
-scores with v6. Colab runs set `EXPECTED_GPU=A100`, so compare them only with
-other A100 runs.
+method and its zero-shot baseline on one Colab A100. It checks out this branch at a
+pinned commit from a git bundle on Drive (or GitHub), builds a Python 3.12.13 venv
+from `container/requirements.lock`, writes every run, cache, log and result to
+Google Drive, resumes after a disconnect, and scores with v6. Colab runs set
+`EXPECTED_GPU=A100`, so compare them only with other A100 runs. With Colab Pro+
+background execution, the notebook keeps running for up to 24 hours after the tab
+is closed. This is the route for long unattended campaigns (`colab-a100-v2`).
 
 `notebooks/colab/cli/` runs the same steps from a terminal with Google's Colab CLI
-(`uv tool install google-colab-cli`). This is how the `colab-a100-v1` campaign ran
-on 2026-10-28:
+(`uv tool install google-colab-cli`). The `colab-a100-v1` campaign ran this way on
+2026-10-28 and was lost. Its outputs were on the VM's local disk because Drive
+was not mounted yet. The client laptop slept, the CLI connection dropped, and the
+VM stopped about 30 minutes later, after about 10.5 hours. Use the CLI only with
+Drive mounted first and a client that stays connected. The steps were:
 
 1. `colab new -s twin2k-a100 --gpu A100`, then upload a `git bundle` of this
    branch and the four scripts to `/content`. No GitHub token is needed.
