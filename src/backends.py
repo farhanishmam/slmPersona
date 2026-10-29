@@ -11,11 +11,17 @@
 
 Every backend reports the prompt and completion token counts it actually saw,
 so src/cost.py can price a run rather than guess at it.
+
+Engine settings come from config.yaml (`vllm:`, `transformers:`,
+`model_revisions:`) and default to Jay's team-standard environment: float16,
+seed 0, chunked prefill + prefix caching, eager mode, 8,192 batched tokens,
+max_num_seqs 32 (<=1.7B) / 16 (4B, 8B), 0.92 GPU memory, temperature 0,
+Qwen3 thinking disabled.
 """
 
 from __future__ import annotations
 
-
+import re
 
 from src.cost import Gen
 
@@ -27,13 +33,19 @@ def _sdpa_priority():
     and cuDNN ranks below math) — measured ~100x slower per decode token at 35K
     context on the RTX 5070 Ti. Priority order fixes it; no-op where unavailable."""
     try:
+        import os
+
         from torch.nn.attention import SDPBackend, sdpa_kernel
 
-        return sdpa_kernel(
-            [SDPBackend.CUDNN_ATTENTION, SDPBackend.FLASH_ATTENTION,
-             SDPBackend.EFFICIENT_ATTENTION, SDPBackend.MATH],
-            set_priority=True,
-        )
+        order = [SDPBackend.CUDNN_ATTENTION, SDPBackend.FLASH_ATTENTION,
+                 SDPBackend.EFFICIENT_ATTENTION, SDPBackend.MATH]
+        if os.environ.get("SDPA_NO_CUDNN"):
+            # SageMaker DLCs: system libcudnn is ABI-incompatible with the
+            # pip-installed torch — invoking cuDNN attention hard-aborts the
+            # process (no traceback). Linux pip wheels ship flash kernels, so
+            # dropping cuDNN costs nothing there.
+            order = order[1:]
+        return sdpa_kernel(order, set_priority=True)
     except Exception:
         import contextlib
 
@@ -48,7 +60,29 @@ class MockBackend:
         pass
 
     @staticmethod
+    def _reply_v6(user: str) -> str | None:
+        """Jay's per-question contract (src/prompts_v6.py), or None."""
+        rows = re.search(r"There are (\d+) rows above\.", user)
+        if rows:
+            first = re.search(r"Allowed Response Options:\n1\. ([^\n]+)", user)
+            return "\n".join(f"{i}. {first.group(1)}" for i in range(1, int(rows.group(1)) + 1))
+        many = re.search(r"Return exactly (\d+) numeric values", user)
+        if many:
+            return "\n".join(["50"] * int(many.group(1)))
+        if "Return exactly one numeric value" in user:
+            return "50"
+        if "Return only the exact text of the selected option" in user:
+            return re.findall(r"\nOptions:\n1\. ([^\n]+)", user)[-1]
+        return None
+
+    def set_steering(self, *_a, **_kw):
+        pass  # PSII plumbing no-op for smoke tests
+
+    @staticmethod
     def _reply(user: str) -> str:
+        v6 = MockBackend._reply_v6(user)
+        if v6 is not None:
+            return v6
         if "Write one observation per line" in user:
             return "- Mock observation one.\n- Mock observation two.\n- Mock observation three."
         if "Reply with exactly one of these words" in user:
@@ -70,17 +104,33 @@ class MockBackend:
         return out
 
 
+def _max_num_seqs(model: str, setting) -> int:
+    if isinstance(setting, dict):
+        return int(setting.get(model, setting.get("default", 16)))
+    return int(setting)
+
+
 class VllmBackend:
-    def __init__(self, model: str, max_model_len: int, gpu_memory_utilization: float):
+    def __init__(self, model: str, max_model_len: int, gpu_memory_utilization: float, revision=None, **engine):
         from vllm import LLM, SamplingParams
 
+        kwargs = dict(
+            model=model,
+            tokenizer=model,
+            revision=revision,
+            tokenizer_revision=revision,
+            dtype=engine.get("dtype", "float16"),
+            enable_chunked_prefill=engine.get("enable_chunked_prefill", True),
+            enable_prefix_caching=engine.get("enable_prefix_caching", True),
+            max_num_batched_tokens=engine.get("max_num_batched_tokens", 8192),
+            max_num_seqs=_max_num_seqs(model, engine.get("max_num_seqs", {"default": 16})),
+            gpu_memory_utilization=gpu_memory_utilization,
+            enforce_eager=engine.get("enforce_eager", True),
+            seed=engine.get("seed", 0),
+        )
+        self.settings = {k: v for k, v in kwargs.items() if k not in ("model", "tokenizer")}
         try:
-            self.llm = LLM(
-                model=model,
-                enable_prefix_caching=True,
-                max_model_len=max_model_len,
-                gpu_memory_utilization=gpu_memory_utilization,
-            )
+            self.llm = LLM(max_model_len=max_model_len, **kwargs)
         except ValueError as e:
             # config's max_model_len is sized for Llama (128K native); models
             # with a smaller native window (Qwen3: 40960) make vLLM refuse.
@@ -90,11 +140,7 @@ class VllmBackend:
                 raise
             print(f"vllm: requested max_model_len={max_model_len} exceeds the model's "
                   f"native window; retrying with the model default ({e})", flush=True)
-            self.llm = LLM(
-                model=model,
-                enable_prefix_caching=True,
-                gpu_memory_utilization=gpu_memory_utilization,
-            )
+            self.llm = LLM(**kwargs)
         self.SamplingParams = SamplingParams
 
     def generate(self, batch: list[tuple[str, str]], max_tokens: int) -> list[Gen]:
@@ -117,16 +163,33 @@ class VllmBackend:
 
 
 class TransformersBackend:
-    def __init__(self, model: str, max_model_len: int, _gpu_mem: float):
+    def __init__(self, model: str, max_model_len: int, _gpu_mem: float, revision=None, dtype="float16", **_engine):
         import torch
         from transformers import AutoModelForCausalLM, AutoTokenizer
 
         self.torch = torch
         self.device = "cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu"
-        self.tok = AutoTokenizer.from_pretrained(model)
-        dtype = torch.bfloat16 if self.device == "cuda" else torch.float16
-        self.model = AutoModelForCausalLM.from_pretrained(model, dtype=dtype).to(self.device)
+        self.tok = AutoTokenizer.from_pretrained(model, revision=revision)
+        torch_dtype = getattr(torch, dtype)  # Jay's HF hook path is float16 too
+        self.settings = {"dtype": dtype, "revision": revision}
+        self.model = AutoModelForCausalLM.from_pretrained(model, dtype=torch_dtype, revision=revision).to(self.device)
         self.model.eval()
+        self._steer = None  # (per_layer, coef, noise_std, seed) set per persona
+
+    def set_steering(self, per_layer, coef: float, noise_std: float, seed: int) -> None:
+        """Arm PSII hidden-state injection for subsequent generate() calls
+        (per_layer=None disarms). See src/psii.py."""
+        self._steer = None if per_layer is None else (per_layer, coef, noise_std, seed)
+
+    def _steer_ctx(self):
+        if self._steer is None:
+            import contextlib
+
+            return contextlib.nullcontext()
+        from src.psii import Steerer
+
+        per_layer, coef, noise_std, seed = self._steer
+        return Steerer(self.model, per_layer, coef, noise_std, seed)
 
     def generate(self, batch: list[tuple[str, str]], max_tokens: int) -> list[Gen]:
         out = []
@@ -139,7 +202,7 @@ class TransformersBackend:
             )
             # transformers 4.x returns a tensor; 5.x returns a BatchEncoding
             ids = (enc if hasattr(enc, "shape") else enc["input_ids"]).to(self.device)
-            with self.torch.no_grad(), _sdpa_priority():
+            with self.torch.no_grad(), _sdpa_priority(), self._steer_ctx():
                 gen = self.model.generate(
                     ids, max_new_tokens=max_tokens, do_sample=False,
                     pad_token_id=self.tok.eos_token_id,
@@ -169,15 +232,16 @@ class CachedTransformersBackend:
 
     PREFILL_CHUNK = 1024
 
-    def __init__(self, model: str, max_model_len: int, _gpu_mem: float):
+    def __init__(self, model: str, max_model_len: int, _gpu_mem: float, revision=None, dtype="float16", **_engine):
         import torch
         from transformers import AutoModelForCausalLM, AutoTokenizer
 
         self.torch = torch
         self.device = "cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu"
-        self.tok = AutoTokenizer.from_pretrained(model)
-        dtype = torch.bfloat16 if self.device == "cuda" else torch.float16
-        self.model = AutoModelForCausalLM.from_pretrained(model, dtype=dtype).to(self.device)
+        self.tok = AutoTokenizer.from_pretrained(model, revision=revision)
+        torch_dtype = getattr(torch, dtype)  # Jay's HF hook path is float16 too
+        self.settings = {"dtype": dtype, "revision": revision}
+        self.model = AutoModelForCausalLM.from_pretrained(model, dtype=torch_dtype, revision=revision).to(self.device)
         self.model.eval()
         self._cache = None
         self._cache_ids: list[int] = []
@@ -273,7 +337,8 @@ BACKENDS = {
 }
 
 
-def build(name: str, model: str, max_model_len: int, gpu_mem: float):
+def build(name: str, model: str, max_model_len: int, gpu_mem: float, **engine):
+    """`engine`: revision plus the backend's settings from config.yaml."""
     if name not in BACKENDS:
         raise KeyError(f"unknown backend {name!r}; known: {sorted(BACKENDS)}")
-    return BACKENDS[name](model, max_model_len, gpu_mem)
+    return BACKENDS[name](model, max_model_len, gpu_mem, **engine)

@@ -12,6 +12,9 @@ import shutil
 from huggingface_hub import hf_hub_download, list_repo_files
 
 REPO = "LLM-Digital-Twin/Twin-2K-500"
+# wave_split feeds the team-standard v6 scorer (src/score_v6.py); pinned to the
+# revision in Jay's notebooks so truth and question objects are identical.
+V6_REVISION = "f883165a3026fde855dfd448e0cd16443ab257b6"
 RAW = pathlib.Path(__file__).resolve().parents[1] / "data" / "raw"
 
 STATIC_FILES = [
@@ -31,12 +34,12 @@ STATIC_FILES = [
 ]
 
 
-def fetch(repo_file: str) -> pathlib.Path:
+def fetch(repo_file: str, revision: str | None = None) -> pathlib.Path:
     dest = RAW / repo_file
     if dest.exists():
         print(f"skip (exists): {repo_file}")
         return dest
-    cached = hf_hub_download(REPO, repo_file, repo_type="dataset")
+    cached = hf_hub_download(REPO, repo_file, repo_type="dataset", revision=revision)
     dest.parent.mkdir(parents=True, exist_ok=True)
     shutil.copy(cached, dest)
     print(f"fetched: {repo_file}")
@@ -53,6 +56,13 @@ def main() -> None:
     ]
     for f in sorted(chunks):
         fetch(f)
+    wave_chunks = [
+        f
+        for f in list_repo_files(REPO, repo_type="dataset", revision=V6_REVISION)
+        if f.startswith("wave_split/chunks/") and f.endswith(".parquet")
+    ]
+    for f in sorted(wave_chunks):
+        fetch(f, revision=V6_REVISION)
     print("done.")
 
 

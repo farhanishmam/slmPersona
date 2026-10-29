@@ -1,0 +1,7 @@
+method,model,original_accuracy,corrected_accuracy,delta_pp,corrected_worstcase_accuracy,parse_rate,merged_run_id
+persona_summary_zero_shot,0.6b,56.47985296278066,56.357886765587494,-0.12196619719316715,56.210855294498764,0.9975034114874085,qwen3-0.6b_persona_summary_zero_shot_twin2k-matrixfix-zero-20260908_merged122
+persona_summary_zero_shot,1.7b,62.02997423003185,61.989317597480856,-0.04065663255099139,61.98639836887136,0.9998966215936815,qwen3-1.7b_persona_summary_zero_shot_twin2k-matrixfix-zero-20260908_merged122
+persona_summary_zero_shot,4b,68.4588279756347,68.00950538945737,-0.4493225861773311,68.00950538945737,1.0,qwen3-4b_persona_summary_zero_shot_twin2k-matrixfix-zero-20260908_merged122
+rich_self_report_grounding_summary,0.6b,61.798667612965666,60.7208460719343,-1.0778215410313692,60.575551459155086,0.9979737832361576,qwen3-0.6b_rich_self_report_grounding_summary_twin2k-matrixfix-ground-20260908_merged122
+rich_self_report_grounding_summary,1.7b,60.72861380872314,61.72534225492022,0.996728446197082,61.692180999383886,0.9998345945498904,qwen3-1.7b_rich_self_report_grounding_summary_twin2k-matrixfix-ground-20260908_merged122
+rich_self_report_grounding_summary,4b,63.79183139525652,64.79330192394418,1.001470528687662,64.7908657113639,0.9999844932390523,qwen3-4b_rich_self_report_grounding_summary_twin2k-matrixfix-ground-20260908_merged122

@@ -40,11 +40,27 @@ models/
 # macOS
 .DS_Store
 
-# Twin-2K SLM pipeline (twin2k-slm): local data, raw runs and outputs
+# Twin-2K SLM pipeline (twin2k-slm, pipeline/matrix-fix-reruns)
 .pytest_cache/
+!.env.example
+*.key
+
+# Participant data, raw runs and generated caches stay outside new commits.
 /data
 /runs/
 /results/*
-# Keep the committed baseline tables trackable.
+# Committed aggregate tables: baselines (final_analysis) and pipeline v6 (final_analysis_v6).
 !/results/final_analysis/
+!/results/final_analysis_v6/
 /outputs/
+/reflections/
+/routing/
+/psii_vectors/
+
+# Publish only the repair protocol, item selection, vector digests and aggregates.
+/repair/*
+!/repair/README.md
+!/repair/item_ids.json
+!/repair/psii_vector_manifest.json
+!/repair/comparison.csv
+!/repair/psii_comparison.csv

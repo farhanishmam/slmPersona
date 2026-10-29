@@ -7,6 +7,11 @@ two are 'unparseable' and NEVER silently collapsed into wrong. Two headlines:
                   their published numbers condition on LLM answers present)
     acc_worstcase unparseable cells scored as maximally wrong (deviation 1.0)
 
+These are the LEGACY numbers. The team-standard score is Jay's frozen v6
+protocol (src/score_v6.py); grade_run computes it too and stores it under
+summary["v6"] plus results/{run_id}/scoring_v6/. Report v6 numbers in any
+table that sits next to the team's results.
+
 Usage: python -m src.grade --run-id <run_id>
 """
 
@@ -110,6 +115,14 @@ def load_run(run_id: str) -> pd.DataFrame:
 
 
 def grade_run(run_id: str) -> dict:
+    run_cfg = json.loads((ROOT / "runs" / run_id / "run_config.json").read_text())
+    if str(run_cfg.get("elicitation", "")).startswith("v6"):
+        # Jay's per-question elicitation has no per-column legacy score; v6 only.
+        summary = {"run_id": run_id, "elicitation": run_cfg["elicitation"], "v6": _v6_headline(run_id)}
+        out = ROOT / "results" / run_id
+        out.mkdir(parents=True, exist_ok=True)
+        (out / "summary.json").write_text(json.dumps(summary, indent=2))
+        return summary
     items = pd.read_parquet(ROOT / "data" / "processed" / "items.parquet").set_index("item_id", drop=False)
     raw = load_run(run_id)
 
@@ -200,6 +213,8 @@ def grade_run(run_id: str) -> dict:
         },
     }
 
+    summary["v6"] = _v6_headline(run_id)
+
     out = ROOT / "results" / run_id
     out.mkdir(parents=True, exist_ok=True)
     per_item.to_csv(out / "per_item.csv")
@@ -207,6 +222,30 @@ def grade_run(run_id: str) -> dict:
     parsed.to_csv(out / "parsed.csv", index=False)
     (out / "summary.json").write_text(json.dumps(summary, indent=2))
     return summary
+
+
+def _v6_headline(run_id: str) -> dict:
+    """Team-standard v6 score (writes results/{run_id}/scoring_v6/). A partial
+    run or missing wave_split data skips it with a reason instead of failing
+    the legacy grade."""
+    from src import score_v6
+
+    try:
+        meta = score_v6.score_run(run_id)
+    except FileNotFoundError as e:
+        return {"skipped": str(e)}
+    except score_v6.CoverageError as e:
+        return {"skipped": f"{e}. Score explicitly: python -m src.score_v6 --run-id {run_id} --allow-missing"}
+    ci = meta["bootstrap_ci"]
+    return {
+        "scoring_version": meta["scoring_version"],
+        "model_accuracy": 100 * meta["mean_model_accuracy"],
+        "model_ci95": [100 * x for x in ci["model_accuracy_ci95"]],
+        "human_accuracy": 100 * meta["mean_human_accuracy"],
+        "human_relative": 100 * meta["human_relative_accuracy"],
+        "zero_credit_fields": meta["coverage"]["zero_credit_unconvertible_fields"],
+        "n_participants": meta["n_participants"],
+    }
 
 
 def main() -> None:

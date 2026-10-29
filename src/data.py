@@ -1,19 +1,27 @@
 """Build processed tables from data/raw into data/processed.
 
-    personas.parquet  pid, persona_text, persona_summary, tok_text, tok_summary
+    personas.parquet  pid, persona_text, persona_summary, tok_text, tok_summary,
+                      wave1_3_persona_text, tok_w13 (the last two need wave_split)
     items.parquet     one row per scored evaluation column (126)
     truth.parquet     pid x item_id -> wave1_3 answer (ground truth), wave4 answer (retest)
     pilot_pids.json   seeded random sample of pilot personas
+    v6_requests.parquet  Jay's per-question requests: one row per (pid, request_order),
+                      63 per participant, answers stripped (needs wave_split)
+
+`persona_text` (full_persona) carries each participant's WAVE-4 answers to the
+evaluated questions, so conditions must not read it (src/conditions.py blocks
+it). `wave1_3_persona_text` is the team-standard persona input (Jay's Full).
 
 Answer coding in the formatted CSVs (verified empirically against the catalog):
 MC options and Matrix scale columns are 1-based positions; TE and Slider
 answers are literal numeric values.
 
-Usage: python -m src.data   (from the repo root)
+Usage: python -m src.data [--only v6]   (from the repo root)
 """
 
 from __future__ import annotations
 
+import argparse
 import json
 import pathlib
 import sys
@@ -39,6 +47,9 @@ CSV_DIR = RAW / "LLM_simulation_results" / "GPT4.1-mini-simulation-llm-vs-human"
 ENC = tiktoken.get_encoding("cl100k_base")
 
 
+WAVE_SPLIT = RAW / "wave_split" / "chunks"
+
+
 def build_personas() -> pd.DataFrame:
     chunks = sorted((RAW / "full_persona" / "chunks").glob("*.parquet"))
     df = pd.concat([pd.read_parquet(c) for c in chunks], ignore_index=True)
@@ -46,7 +57,42 @@ def build_personas() -> pd.DataFrame:
     df["pid"] = df["pid"].astype(int)
     df["tok_text"] = [len(t) for t in ENC.encode_batch(df["persona_text"].tolist())]
     df["tok_summary"] = [len(t) for t in ENC.encode_batch(df["persona_summary"].tolist())]
+    w13 = sorted(WAVE_SPLIT.glob("*.parquet"))
+    if w13:
+        ws = pd.concat([pd.read_parquet(c, columns=["pid", "wave1_3_persona_text"]) for c in w13], ignore_index=True)
+        ws["pid"] = ws["pid"].astype(int)
+        df = df.merge(ws, on="pid", how="left", validate="one_to_one")
+        df["tok_w13"] = [len(t) for t in ENC.encode_batch(df["wave1_3_persona_text"].fillna("").tolist())]
+    else:
+        print("wave_split not fetched: personas.parquet has no wave1_3_persona_text")
     return df.sort_values("pid").reset_index(drop=True)
+
+
+def build_v6_requests() -> pd.DataFrame:
+    """Jay's request plan: each participant's scorable questions in his
+    request_order (src/v6_core.flatten_scorable_questions over
+    wave4_Q_wave1_3_A). Answers are stripped, so no truth reaches the model
+    container; src/score_v6.py re-derives truth from wave_split."""
+    from src import prompts_v6, score_v6, v6_core
+
+    cohort = score_v6.load_cohort(str(WAVE_SPLIT))
+    rows = []
+    for pid in cohort.order:
+        for order, item in enumerate(cohort.people[pid].items):
+            q = item["question"]
+            rows.append({
+                "pid": int(pid),
+                "request_order": order,
+                "qid": q.get("QuestionID"),
+                "question_type": q.get("QuestionType"),
+                "task_id": v6_core.twin2k_task_for_item(item),
+                "block_index": int(item["block_index"]),
+                "question_index": int(item["question_index"]),
+                "context_text": item.get("context_text", ""),
+                "question_json": json.dumps(prompts_v6.remove_answers(q), ensure_ascii=False),
+                "max_tokens": prompts_v6.max_tokens_for(q),
+            })
+    return pd.DataFrame(rows)
 
 
 def _catalog_entry(catalog: list[dict], qid: str, csv_col: str) -> dict:
@@ -84,9 +130,18 @@ def build_items() -> pd.DataFrame:
             options = q["Columns"]
             kind = "matrix"
             suffix = csv_col[len(qid) + 1 :]  # e.g. QID287_10 -> "10"
+            row_labels = q.get("Rows") or []   # NB: not `rows` — that is the output accumulator
             rows_id = q.get("RowsID") or []
             if suffix in rows_id:
-                sub_text = q["Rows"][rows_id.index(suffix)]
+                sub_text = row_labels[rows_id.index(suffix)]
+            elif suffix.isdigit() and 1 <= int(suffix) <= len(row_labels):
+                # Some catalog entries carry Rows but no RowsID (Linda,
+                # non-separability, prob-matching). The CSV suffix is then the
+                # 1-based row position — verified against the authors' own
+                # persona_text rendering, which numbers rows in Rows order.
+                # Without this fallback the row label is dropped and every
+                # sub-item of the question is asked identically.
+                sub_text = row_labels[int(suffix) - 1]
         elif qtype == "Slider":
             kind = "numeric"
             rng = q.get("Range") or {}
@@ -169,7 +224,20 @@ def build_pilot(personas: pd.DataFrame, n: int = 100, seed: int = 42) -> list[in
 
 
 def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--only", choices=["all", "v6"], default="all",
+                    help="v6 = rebuild only v6_requests.parquet")
+    args = ap.parse_args()
     PROCESSED.mkdir(parents=True, exist_ok=True)
+
+    if sorted(WAVE_SPLIT.glob("*.parquet")):
+        v6 = build_v6_requests()
+        v6.to_parquet(PROCESSED / "v6_requests.parquet", index=False)
+        print(f"v6 requests: {len(v6)} rows, {v6.pid.nunique()} pids -> v6_requests.parquet")
+    else:
+        print("wave_split not fetched: skipping v6_requests.parquet (run scripts/fetch_data.py)")
+    if args.only == "v6":
+        return
 
     personas = build_personas()
     personas.to_parquet(PROCESSED / "personas.parquet", index=False)

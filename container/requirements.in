@@ -1,0 +1,19 @@
+# Container dependencies for SageMaker jobs (python 3.11, x86_64 Linux, CUDA GPU).
+# Edit this file, then regenerate the lock:
+#   uv pip compile container/requirements.in --python-version 3.11 \
+#     --python-platform x86_64-manylinux_2_28 --generate-hashes -o container/requirements.lock
+# vllm 0.27.1 matches Jay's baseline environment (AWS g6e.xlarge, L40S).
+vllm==0.27.1
+# Data libraries pinned to the versions the team already runs:
+# pandas 2.3.3 and pyarrow 24.0.0 = Jay's scoring env (pandas 3 changes semantics);
+# transformers 5.16.1 = what the PSII runs recorded in this container.
+pandas==2.3.3
+pyarrow==24.0.0
+transformers==5.16.1
+huggingface_hub<2
+datasets
+pyyaml
+tiktoken
+tqdm
+matplotlib
+tabulate

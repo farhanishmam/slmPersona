@@ -65,6 +65,8 @@ def render_question_block(item) -> str:
         block = "Question Type: Single Choice\n" + _options_block(options, "-") + "Answer: [Masked]\n"
     elif item.kind == "matrix":
         row_label = strip_html(_opt(item.sub_text) or "")
+        if not row_label:
+            raise ValueError(f"Matrix item {getattr(item, 'item_id', '?')} has no row statement")
         block = (
             "Question Type: Matrix\n"
             + _options_block(options, "=")
@@ -222,9 +224,31 @@ def render_predict(persona: str | None, item, reflections: str | None, expert: s
     return PREDICT_SYSTEM, "".join(parts)
 
 
+PROFILE_SYSTEM = (
+    "You are an AI assistant. Your task is to answer the 'New Survey Question' as if you are "
+    "the person described in the 'Respondent Profile'.\n"
+    "Adhere to the profile by answering the way such a person plausibly would.\n"
+    "Follow all instructions provided for the new question carefully regarding the format of your answer."
+)
+
+PROFILE_HEADER = "## Respondent Profile:\n"
+
+
+def render_profile_prompt(profile: str, item) -> tuple[str, str]:
+    """PSII-style prompt: short demographic profile + the Toubia question block
+    and minimal answer contract (identical elicitation to the zero-shot runs)."""
+    user = (PROFILE_HEADER + profile + SEPARATOR + INSTRUCTION
+            + question_payload(item) + "\n" + _format_instruction(item))
+    return PROFILE_SYSTEM, user
+
+
 def render_for_condition(cond, persona: str | None, item, reflections: str | None = None,
-                         expert: str | None = None) -> tuple[str, str]:
+                         expert: str | None = None, profile: str | None = None) -> tuple[str, str]:
     """Dispatch on a Condition from src.conditions."""
+    if getattr(cond, "profile", False):
+        if profile is None:
+            raise ValueError(f"condition {cond.name} needs a demographic profile")
+        return render_profile_prompt(profile, item)
     if not cond.reflections and not cond.cot:
         if persona is None:  # empty-persona floor baseline
             user = INSTRUCTION + question_payload(item) + "\n" + _format_instruction(item)
