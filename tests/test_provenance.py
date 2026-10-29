@@ -3,7 +3,9 @@
 import importlib.metadata
 import importlib.util
 import json
+import os
 import pathlib
+import shutil
 import sys
 
 import pytest
@@ -96,6 +98,34 @@ def test_lock_check(tmp_path, capsys):
     with pytest.raises(SystemExit):
         entry.verify_lock(bad)
     assert "not-a-real-package-xyz: want 1.0, have None" in capsys.readouterr().out
+
+
+def test_container_runs_the_lock_in_a_python_312_venv(monkeypatch):
+    entry = _load_script("sagemaker_entry.py")
+    prebuild = (ROOT / "notebooks" / "colab" / "cli" / "prebuild.sh").read_text()
+    assert entry.UV in prebuild and f"--python {entry.PYTHON}" in prebuild  # same as the Colab campaign
+    sync = " ".join(entry.venv_commands(locked=True)[-1])
+    assert "pip sync --require-hashes" in sync and sync.endswith("container/requirements.lock")
+    assert " ".join(entry.venv_commands(locked=False)[-1]).endswith("-r container/requirements.in")
+    monkeypatch.delenv("REQUIREMENTS_LOCKED", raising=False)
+    assert entry.requirements_locked()  # a job that does not say otherwise gets the lock
+    monkeypatch.setenv("REQUIREMENTS_LOCKED", "0")
+    assert not entry.requirements_locked()
+    # the toolkit's PYTHONPATH names the image's 3.11 stdlib; it must not reach Python 3.12
+    env = entry.venv_environment({"PYTHONPATH": "/opt/conda/lib/python3.11", "PATH": "/opt/conda/bin", "HF_TOKEN": "t"})
+    assert "PYTHONPATH" not in env and env["HF_TOKEN"] == "t"
+    assert env["PATH"].split(os.pathsep) == [str(entry.VENV / "bin"), "/opt/conda/bin"]
+
+
+def test_staged_source_has_no_requirements_txt():
+    submit = _load_script("sagemaker_submit.py")
+    staging = pathlib.Path(submit.stage_source_dir(str(ROOT), condition="persona_summary_zero_shot"))
+    try:
+        # the toolkit would install a requirements.txt with the image's Python 3.11
+        assert not (staging / "requirements.txt").exists()
+        assert (staging / "container" / "requirements.lock").exists() and (staging / "sagemaker_entry.py").exists()
+    finally:
+        shutil.rmtree(staging)
 
 
 def test_lock_file_pins_the_team_environment():

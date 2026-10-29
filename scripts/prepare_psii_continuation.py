@@ -12,7 +12,7 @@ import time
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from sagemaker_submit import load_env_file, stage_source_dir
+from sagemaker_submit import image_uri, load_env_file, stage_source_dir
 
 JOB = "twin2k-matrixfix-psii-20260909"
 SIZES = ("4B", "0.6B", "1.7B", "8B")
@@ -40,7 +40,7 @@ def main():
     request = {
         "TrainingJobName": JOB,
         "AlgorithmSpecification": {
-            "TrainingImage": f"763104351884.dkr.ecr.{region}.amazonaws.com/pytorch-training:2.4.0-gpu-py311-cu124-ubuntu22.04-sagemaker",
+            "TrainingImage": image_uri(region),
             "TrainingInputMode": "File",
         },
         "RoleArn": os.environ["SM_ROLE_ARN"],

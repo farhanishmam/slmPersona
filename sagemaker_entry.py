@@ -1,7 +1,10 @@
 """SageMaker entry point for twin2k-slm.
 
-Runs inside the training container. Wires SageMaker's mount points into the
-repo layout the pipeline expects, then runs src.run + src.grade for one
+Runs inside the training container. The image's Python (3.11) only starts this
+script: main() first builds a Python 3.12.13 venv from container/requirements.lock
+with uv and runs this script again in that venv (the lock needs 3.12, see
+container/requirements.in). Then it wires SageMaker's mount points into the
+repo layout the pipeline expects, and runs src.run + src.grade for one
 condition:
 
   /opt/ml/input/data/processed  ->  data/processed          (input channel)
@@ -9,7 +12,8 @@ condition:
   /opt/ml/model                 <-  runs/{run_id}, results/  (uploaded to S3)
 
 Configured via environment variables set by sagemaker_submit.py:
-  CONDITION (required), BACKEND, LIMIT_PERSONAS, LIMIT_ITEMS, HF_TOKEN
+  CONDITION (required), BACKEND, LIMIT_PERSONAS, LIMIT_ITEMS, HF_TOKEN,
+  REQUIREMENTS_LOCKED (0 installs container/requirements.in, otherwise the lock)
 """
 import os
 import shutil
@@ -19,11 +23,59 @@ import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
+# The venv uses the same versions as the Colab campaign (notebooks/colab/cli/prebuild.sh).
+VENV = Path("/opt/twin2k-venv")
+PYTHON = "3.12.13"  # Jay's baseline notebooks
+UV = "uv==0.11.19"
+# The toolkit's PYTHONPATH lists the image's 3.11 stdlib and site-packages.
+LEAKY_ENV = ("PYTHONPATH", "PYTHONHOME", "PYTHONSTARTUP", "MPLBACKEND")
 
 
 def sh(cmd):
     print("+", " ".join(cmd), flush=True)
     subprocess.run(cmd, check=True, cwd=ROOT)
+
+
+def requirements_locked() -> bool:
+    """The exact lock, unless the job sets REQUIREMENTS_LOCKED=0 (smoke tests only)."""
+    return os.environ.get("REQUIREMENTS_LOCKED", "1") != "0"
+
+
+def venv_commands(locked: bool) -> list[list[str]]:
+    """Build the venv with the image's Python: the same commands as the Colab prebuild.sh."""
+    uv, py = [sys.executable, "-m", "uv"], str(VENV / "bin" / "python")
+    if locked:
+        install = ["pip", "sync", "--require-hashes", "--python", py, "container/requirements.lock"]
+    else:
+        install = ["pip", "install", "--python", py, "-r", "container/requirements.in"]
+    return [[sys.executable, "-m", "pip", "install", "--quiet", UV],
+            uv + ["venv", str(VENV), "--python", PYTHON],
+            uv + install]
+
+
+def venv_environment(environ) -> dict:
+    """The job's environment without the image's Python paths. venv/bin comes first on
+    PATH, because flashinfer's JIT warmup calls `ninja`, which the lock installs there."""
+    env = {k: v for k, v in environ.items() if k not in LEAKY_ENV}
+    env.update(VIRTUAL_ENV=str(VENV), PATH=f"{VENV / 'bin'}{os.pathsep}{environ.get('PATH', '')}")
+    return env
+
+
+def enter_venv() -> None:
+    """Return in the venv. Otherwise build it and run this script again in it.
+
+    The venv holds only the lock. It does not see the image's packages, such as
+    the flash-attn that the image built for its own torch 2.4.
+    """
+    if Path(sys.prefix).resolve() == VENV.resolve():
+        return
+    if os.environ.get("VIRTUAL_ENV") == str(VENV):  # the second run did not start in the venv
+        raise SystemExit(f"expected to run in {VENV}, but sys.prefix is {sys.prefix}")
+    for cmd in venv_commands(requirements_locked()):
+        sh(cmd)
+    py = str(VENV / "bin" / "python")
+    sys.stdout.flush()
+    os.execve(py, [py, str(Path(__file__).resolve()), *sys.argv[1:]], venv_environment(os.environ))
 
 
 def verify_lock(lock: Path) -> None:
@@ -51,19 +103,12 @@ def verify_lock(lock: Path) -> None:
 
 
 def main():
+    enter_venv()
     os.environ.setdefault("SDPA_NO_CUDNN", "1")  # see src/backends._sdpa_priority
     condition = os.environ["CONDITION"]
     backend = os.environ.get("BACKEND", "vllm")
 
-    # The DLC base image ships flash-attn compiled against ITS torch (2.4);
-    # installing vllm upgrades torch (2.13), leaving that .so ABI-broken —
-    # vLLM imports it if present and dies on `undefined symbol`. Remove the
-    # stale binaries; vLLM falls back to its own freshly-installed backend.
-    subprocess.run(
-        [sys.executable, "-m", "pip", "uninstall", "-y", "flash-attn", "transformer-engine"],
-        check=False,
-    )
-    if os.environ.get("REQUIREMENTS_LOCKED") == "1":
+    if requirements_locked():
         verify_lock(ROOT / "container" / "requirements.lock")
 
     channel = Path("/opt/ml/input/data/processed")

@@ -100,7 +100,7 @@ with the summary zero-shot runs. These use a different prompt and a different
 backend, so that contrast measures the whole method, not the injection.
 Re-sync `data/processed/` to S3 before the next SageMaker job (it now holds
 `v6_requests.parquet` and a larger `personas.parquet`). Run a smoke test
-first, because the container now pins vLLM 0.27.1.
+first, because the container now runs vLLM 0.27.1 in a new Python 3.12.13 venv.
 
 ### Run provenance and one environment per comparison
 
@@ -127,9 +127,26 @@ Every run can now be tied to its code, packages, GPU and data:
 - The lock needs Python 3.12, the version Jay's baseline notebooks record
   (3.12.13). On Python 3.11, vLLM 0.27.1 cannot start: its kernel warmup always
   imports `flashinfer.comm`, and flashinfer 0.6.16.post3 uses `array.array[int]`,
-  which Python 3.11 rejects. The SageMaker image in `sagemaker_submit.py` is
-  still py311, so the install fails there before GPU work. Change the image
-  before the next SageMaker job.
+  which Python 3.11 rejects.
+- The SageMaker image (`IMAGE` in `sagemaker_submit.py`, the PyTorch 2.4 DLC)
+  has Python 3.11. Its Python only starts `sagemaker_entry.py`. The entry script
+  builds a Python 3.12.13 venv with the Colab campaign's commands
+  (`uv venv --python 3.12.13`, `uv pip sync --require-hashes`). Then it runs
+  itself again in the venv, without the image's `PYTHONPATH` and with
+  `venv/bin` first on `PATH`. The staged source has no `requirements.txt`, so
+  the SageMaker toolkit installs nothing with Python 3.11. The venv build needs
+  internet access to PyPI and GitHub (for CPython).
+- torch 2.13.0 is a CUDA 13.0 build, so it needs NVIDIA driver 580 or later.
+  Every job log from 2026-08-27 to 2026-09-09 (19 jobs on g5, g6 and g6e) shows
+  host driver 595.91.07. A g6e job on 2026-08-27 ran torch 2.13.0 with vLLM on
+  that driver. AWS controls the host driver, so check it in each new job. The
+  first lines of each job log show `Current installed NVIDIA driver version is ...`,
+  and `provenance.jsonl` records the driver.
+- The venv holds only the lock, and the lock has no `boto3`. A job that sets
+  `DURABLE_RESULTS_S3_URI` therefore stops before it loads a model. Only
+  `scripts/prepare_psii_continuation.py` sets it. Add `boto3` to
+  `container/requirements.in` before such a job. That script also requests
+  ml.g5.xlarge (A10G), which the L40S GPU check refuses.
 - `scripts/v6_tables.py` compares two runs only if they share GPU type,
   backend, dtype, model revision and torch/transformers/vLLM versions. It
   writes `environment_check.csv`. The September 2026 runs have no provenance
