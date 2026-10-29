@@ -39,3 +39,12 @@ models/
 
 # macOS
 .DS_Store
+
+# Twin-2K SLM pipeline (twin2k-slm): local data, raw runs and outputs
+.pytest_cache/
+/data
+/runs/
+/results/*
+# Keep the committed baseline tables trackable.
+!/results/final_analysis/
+/outputs/

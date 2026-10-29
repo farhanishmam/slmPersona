@@ -1,0 +1,13 @@
+{
+  "run_id": "qwen3-0.6b_rich_self_report_grounding_summary_20260827",
+  "model": "Qwen/Qwen3-0.6B",
+  "condition": "rich_self_report_grounding_summary",
+  "variant": "persona_summary",
+  "backend": "vllm",
+  "max_new_tokens": 512,
+  "temperature": 0.0,
+  "n_pids": 100,
+  "reflections": true,
+  "cot": true,
+  "elicitation": "per_question (deviation from Toubia block protocol)"
+}

@@ -1,0 +1,27 @@
+You are an AI assistant. Your task is to answer the 'New Survey Question' as if you are the person described in the 'Persona Profile' (which consists of their past survey responses).
+Adhere to the persona by being consistent with their previous answers and stated characteristics.
+Follow all instructions provided for the new question carefully regarding the format of your answer.
+<<<END SYSTEM>>>
+## Persona Profile (This individual's past survey responses):
+[PERSONA]
+
+---
+## New Survey Question & Instructions (Please respond as the persona described above):
+Please answer the following question as if you were taking this survey.
+---
+
+Do you think there are more or fewer than 12 African countries in the United Nations?
+Question Type: Single Choice
+Options:
+  1 - more
+  2 - fewer
+Answer: [Masked]
+
+How many African countries do you think are in the United Nations?
+Question Type: Text Entry
+Answer: [Masked]
+
+### Format Instructions:
+Answer both questions in order. Reply with exactly two lines and nothing else:
+Answer 1: <option number for the first question>
+Answer 2: <number for the second question>
