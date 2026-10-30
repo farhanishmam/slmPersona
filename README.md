@@ -158,7 +158,9 @@ L40S costs more than L4 or A10G. Use `--spot` where the job can resume.
 ### Colab A100 recompute
 
 `notebooks/colab/twin2k_persona_enrichment_a100.ipynb` runs the persona-enrichment
-method and its zero-shot baseline on one Colab A100. It checks out this branch at a
+method on one Colab A100, and with `RUN_BASELINE = True` also its zero-shot baseline.
+Since 2026-10-30, `colab-a100-v2` runs only the method. Another team member ran the
+baselines, and only the Qwen3-0.6B baseline ran on the A100. The notebook checks out this branch at a
 pinned commit from a git bundle on Drive (or GitHub), builds a Python 3.12.13 venv
 from `container/requirements.lock`, writes every run, cache, log and result to
 Google Drive, resumes after a disconnect, and scores with v6. Colab runs set
