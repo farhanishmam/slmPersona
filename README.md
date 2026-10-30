@@ -165,6 +165,11 @@ Google Drive, resumes after a disconnect, and scores with v6. Colab runs set
 `EXPECTED_GPU=A100`, so compare them only with other A100 runs. With Colab Pro+
 background execution, the notebook keeps running for up to 24 hours after the tab
 is closed. This is the route for long unattended campaigns (`colab-a100-v2`).
+Drive uploads a file only after it is closed, and `raw.jsonl` stays open for a
+whole answer stage. So while `run.py` runs, the notebook writes a closed copy
+(`raw.jsonl.snapshot`) every 5 minutes, and the next session restores it before
+it resumes. In the first `colab-a100-v2` session, the 1.7B method's `raw.jsonl`
+was still missing from Drive 3.6 hours into its answer stage.
 
 `notebooks/colab/cli/` runs the same steps from a terminal with Google's Colab CLI
 (`uv tool install google-colab-cli`). The `colab-a100-v1` campaign ran this way on
