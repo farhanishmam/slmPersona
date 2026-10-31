@@ -171,7 +171,9 @@ Drive uploads a file only after it is closed, and `raw.jsonl` stays open for a
 whole answer stage. So while `run.py` runs, the notebook writes a closed copy
 (`raw.jsonl.snapshot`) every 5 minutes, and the next session restores it before
 it resumes. In the first `colab-a100-v2` session, the 1.7B method's `raw.jsonl`
-was still missing from Drive 3.6 hours into its answer stage.
+was still missing from Drive 3.6 hours into its answer stage. A runtime that stops
+during a write can leave part of a row at the end of `raw.jsonl`. Before a resume,
+the notebook removes that part, because `run.py` appends to the file.
 
 `notebooks/colab/cli/` runs the same steps from a terminal with Google's Colab CLI
 (`uv tool install google-colab-cli`). The `colab-a100-v1` campaign ran this way on
