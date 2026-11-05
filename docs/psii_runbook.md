@@ -35,11 +35,15 @@ the second contrast.
 
 Requirements: Linux, one NVIDIA GPU (the smoke test used an A100-SXM4-40GB),
 `git`, and `uv`. You need read access to the private repo
-`farhanishmam/slmPersona`. You also need `psii_vectors.tar.gz` (2.7 MB, 300 files).
-The vector banks are not in git. Ask the project owner for the file.
+`farhanishmam/slmPersona`.
+
+The vector banks (2.7 MB, 300 files) are in `repair/psii_vectors.tar.gz` on the branch
+head, not in the pinned commit. Extract them before the checkout. `psii_vectors/` is
+ignored by git, so the files stay after the checkout, and the checkout stays clean.
 
 ```bash
-git clone https://github.com/farhanishmam/slmPersona.git && cd slmPersona
+git clone --branch pipeline/matrix-fix-reruns https://github.com/farhanishmam/slmPersona.git && cd slmPersona
+tar -xzf repair/psii_vectors.tar.gz    # creates psii_vectors/qwen3-*/
 git checkout 8127259ac6adf508f15e0848012b789a7ebd6d7f
 uv venv .venv --python 3.12.13
 uv pip sync --require-hashes --python .venv/bin/python container/requirements.lock
@@ -47,7 +51,6 @@ source .venv/bin/activate
 python -c "import pathlib, sagemaker_entry; sagemaker_entry.verify_lock(pathlib.Path('container/requirements.lock'))"
 python scripts/fetch_data.py
 python -m src.data
-tar -xzf /path/to/psii_vectors.tar.gz    # creates psii_vectors/qwen3-*/
 ```
 
 Check the vector banks against the manifest, and check that the checkout is clean:

@@ -27,5 +27,7 @@ __pycache__/
 !/repair/README.md
 !/repair/item_ids.json
 !/repair/psii_vector_manifest.json
+# the PSII vector banks (2.7 MB), checked against the manifest after extraction
+!/repair/psii_vectors.tar.gz
 !/repair/comparison.csv
 !/repair/psii_comparison.csv
