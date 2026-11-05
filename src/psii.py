@@ -14,12 +14,16 @@ Adaptations for Twin-2K-500, each logged in every report:
   - The multilingual "value vector" branch is dropped (monolingual US sample);
     this equals the authors' own `demographic_vectors,prompt_engineering`
     ablation, which they report.
-  - Noise is SEEDED per (persona, call) for reproducibility (theirs is not).
+  - Noise is SEEDED per persona for reproducibility (theirs is not): the seed
+    is psii.seed + pid, and run.py arms a fresh Steerer for every call, so
+    each question of one persona replays the same noise sequence. Correct and
+    Shuffled use the recipient's seed, so their noise is paired.
   - Tier layers are depth fractions (50%/64%/79%) matching their per-model
     `vector_q_codes` (e.g. qwen2.5-7b: 14/18/22 of 28 layers).
 
 Hyperparameters (their run.sh): coef=2.0, positions="all" (whole prompt once,
-then each newly generated token), per-model noise_std.
+then each newly generated token), per-model noise_std. config.yaml uses their
+qwen2.5-7b value (0.3) for every model until the noise is calibrated.
 """
 
 from __future__ import annotations
@@ -171,6 +175,30 @@ def vectors_dir(model_short: str) -> pathlib.Path:
 
 def vector_path(model_short: str, attr: str, value: int) -> pathlib.Path:
     return vectors_dir(model_short) / f"{attr}_{value}.pt"
+
+
+def bank_digest(model_short: str) -> str:
+    """SHA-256 over (file name, file SHA-256) of one model's vector bank, so a
+    run records exactly which vectors it injected."""
+    import hashlib
+
+    h = hashlib.sha256()
+    for p in sorted(vectors_dir(model_short).iterdir()):
+        if p.is_file():
+            h.update(f"{p.name}\0{hashlib.sha256(p.read_bytes()).hexdigest()}\n".encode())
+    return h.hexdigest()
+
+
+def dev_cohort(pids: list[int], n: int = 200, seed: int = 42) -> list[int]:
+    """The development cohort for PSII smoke tests and any tuning, as in Jay's
+    N=200 / N=1,858 split: a seeded draw from the sorted pids, in draw order.
+    Its complement is the holdout; choose settings on this cohort only. His
+    exact cohort lives on his Drive, so the members differ."""
+    import numpy as np
+
+    order = sorted(int(p) for p in pids)
+    rng = np.random.default_rng(seed)
+    return [order[i] for i in rng.choice(len(order), size=n, replace=False)]
 
 
 def load_persona_steering(model_short: str, demo_row: pd.Series) -> list[tuple[int, "object"]]:

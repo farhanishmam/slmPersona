@@ -19,7 +19,8 @@ __pycache__/
 /outputs/
 /reflections/
 /routing/
-/psii_vectors/
+# no trailing slash: on Colab psii_vectors is a symlink to Drive, and git treats a symlink as a file
+/psii_vectors
 
 # Publish only the repair protocol, item selection, vector digests and aggregates.
 /repair/*
