@@ -205,19 +205,6 @@ Replicates Toubia et al.'s persona-prompt protocol ([Twin-2K-500](https://huggin
 
 The grader is a faithful port of the authors' evaluation code and is **gate-validated**: run on their own released CSVs it reproduces 81.73 / 71.71 / 59.27 (paper: 81.72 / 71.72 / 59.17-with-unseeded-RNG).
 
-### Setup (GPU box, RTX 5070 Ti)
-
-```bash
-git clone <this repo> && cd twin2k-slm
-uv venv --python 3.12 .venv && source .venv/bin/activate
-uv pip install -r requirements.txt
-# vLLM with Blackwell (sm_120) support needs recent wheels + CUDA 12.8 torch:
-uv pip install vllm --torch-backend=cu128
-
-# gated Llama access (accept license at hf.co/meta-llama/Llama-3.2-3B-Instruct first)
-export HF_TOKEN=hf_...
-```
-
 ### Pipeline (run in order)
 
 ```bash
