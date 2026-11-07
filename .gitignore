@@ -64,3 +64,9 @@ models/
 !/repair/psii_vector_manifest.json
 !/repair/comparison.csv
 !/repair/psii_comparison.csv
+# --- add these lines to the repo's existing .gitignore ---
+# A9 rectification raw inputs (large field-scores CSVs stay out of git, per repo convention)
+all_field_scores*.csv
+persona_generations*.json
+!/results/a9_rectification/
+!/results/a9_rectification/**
