@@ -1,217 +1,80 @@
-# slmPersona (vector steering method)
+# slmPersona
 
-## notebook sequence
+Participant-specific vector steering for Qwen3-0.6B, 1.7B, 4B, and 8B on the Twin-2K benchmark.
 
-1. twin2k_readout_split_layer_selection_v2_rawmax_with_bootstrap_diagnostics_8b.ipynb
+The experiment compares three ways of supplying participant information:
 
-- this notebook was used to find which layer was most suitable for injection (ended up using layer 17)
+- **Full text:** the participant's Waves 1–3 persona text is included in the prompt.
+- **Correct vector:** a vector extracted from that participant's persona is injected into the model.
+- **Shuffled vector:** a vector from another participant is injected as the identity control.
 
-<img width="839" alt="image" src="https://github.com/user-attachments/assets/96e4a252-e2d0-407c-a2bb-d0aef1f0440e" />
-<img width="839" alt="image" src="https://github.com/user-attachments/assets/97c51d3d-0a3b-42b2-9c3b-4f7800e4e290" />
+The no-information controls are **Empty**, the matched A100 empty-persona baseline, and **Zero**, the exact same steering path with a zero vector. All conditions use the frozen `corrected_official_anchor_pooling_parser_v6` scorer and equal-weight aggregation across 17 tasks.
 
-2. twin2k_qwen3_8b_block17_full_population_vector_extraction_a100.ipynb
+## Main result
 
-- this notebook extracts the per-participant vectors from the entire 2058 person population
+The primary causal contrast is **Correct vector − Shuffled vector** on the untouched N=1,858 confirmatory complement. None of the four model sizes established a reliable participant-matching advantage: every 95% participant-paired bootstrap interval includes zero.
 
-3. twin2k_qwen3_8b_block17_correct_shuffled_zero_generation_a100_v3.ipynb
+| Model | Selected block | Alpha | Correct − Shuffled (pp) | 95% CI (pp) | Result role |
+|---|---:|---:|---:|---:|---|
+| Qwen3-0.6B | 12 | 1 | +0.129 | [-0.010, +0.262] | Post-hoc technical sensitivity |
+| Qwen3-1.7B | 11 | 1 | -0.019 | [-0.233, +0.197] | Confirmatory |
+| Qwen3-4B | 8 | 4 | -0.016 | [-0.162, +0.132] | Confirmatory |
+| Qwen3-8B | 17 | 4 | +0.008 | [-0.229, +0.241] | Confirmatory |
 
-- this notebook actually generates model responses after vector steering at the specified layer
+The 0.6B strict confirmatory analysis failed its frozen zero-invalid-output quality gate because Correct and Shuffled each had one incomplete slider response, affecting different participants. Its displayed estimate scores missing fields as incorrect and must not be described as a successful preregistered confirmatory result. The paired N=1,856 complete-case sensitivity is nearly identical at +0.128 pp.
 
-4. twin2k_qwen3_8b_block17_condition_aware_rescorer_v6.ipynb
+## Comparison with baselines
 
-- this notebook scores the model responses with the standardized scorer used across all tests (including baselines)
+Full and Empty are matched A100 baselines over all 2,058 participants. Correct, Shuffled, and Zero are the pooled N=2,058 vector results after the N=200 development cohort was used to select alpha, so those vector accuracies and contrasts are **post-selection descriptive**. Accuracy and differences are percentage points.
 
-5. twin2k_qwen3_8b_full_vector_comparison_rescorer_v6.ipynb
+| Model | Empty | Full text | Zero | Correct vector | Shuffled vector | Full − Empty | Correct − Zero |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Qwen3-0.6B | 56.878% | 59.226% | 56.877% | 57.235% | 57.109% | +2.348 pp | +0.357 pp |
+| Qwen3-1.7B | 60.197% | 63.190% | 60.199% | 61.246% | 61.275% | +2.993 pp | +1.047 pp |
+| Qwen3-4B | 66.039% | 64.059% | 66.039% | 66.379% | 66.353% | -1.980 pp | +0.340 pp |
+| Qwen3-8B | 65.361% | 66.181% | 65.363% | 64.447% | 64.387% | +0.820 pp | -0.916 pp |
 
-- this notebook compares results from vector steering with regenerated full-text results (i reran full-text on 8b because i am now using an a100)
+The paired-bootstrap Full − Empty baseline effects were:
 
-## results
+| Model | Full − Empty (pp) | 95% CI (pp) |
+|---|---:|---:|
+| Qwen3-0.6B | +2.348 | [+2.195, +2.498] |
+| Qwen3-1.7B | +2.993 | [+2.689, +3.289] |
+| Qwen3-4B | -1.980 | [-2.194, -1.762] |
+| Qwen3-8B | +0.820 | [+0.555, +1.090] |
 
-<img width="764" height="138" alt="Screenshot 2026-09-26 at 6 23 50 PM" src="https://github.com/user-attachments/assets/c1e343dd-f089-416d-a55a-c567fc8582b0" />
+The common human Wave-4 test–retest benchmark is **81.732%**.
 
-### PRESERVED PRIMARY: Correct - Shuffled
+These results show that the vector intervention was not uniformly inert—Correct and Shuffled vectors can both move accuracy relative to Zero—but the matched participant vector did not reliably outperform a shuffled participant vector. Full-text prompting outperformed Empty at 0.6B, 1.7B, and 8B, while the 4B Full-text result was lower than Empty.
 
-Estimate: +0.004412 percentage points
+## Model-specific diagnostics
 
-95% paired-bootstrap CI: [-0.121289, +0.131982] pp
+| Model | Selected block | Alpha | Semantic control | Strict holdout quality gate |
+|---|---:|---:|---|---|
+| Qwen3-0.6B | 12 | 1 | Failed | Failed |
+| Qwen3-1.7B | 11 | 1 | Failed | Passed |
+| Qwen3-4B | 8 | 4 | Passed | Passed |
+| Qwen3-8B | 17 | 4 | Passed | Passed |
 
-### PRESERVED SECONDARY: Correct - Zero
+The semantic controls are diagnostic. Their failures at 0.6B and 1.7B do not turn the near-zero Correct − Shuffled estimates into evidence of equivalence; they limit how confidently the injected directions can be interpreted.
 
-Estimate: -0.562209 percentage points
+## Notebook organization
 
-95% paired-bootstrap CI: [-0.659288, -0.466669] pp
+- [`notebooks/baselines/empty`](notebooks/baselines/empty): matched A100 Empty generation plus the historical runner and reusable V6 rescorer.
+- [`notebooks/baselines/full`](notebooks/baselines/full): matched A100 Full-text generation.
+- [`notebooks/baselines/scoring`](notebooks/baselines/scoring): four-model frozen-V6 baseline scoring and Full-versus-Empty comparison.
+- [`notebooks/vector_steering/qwen3_06b`](notebooks/vector_steering/qwen3_06b): 0.6B layer selection, diagnostics, alpha selection, and rescue analysis.
+- [`notebooks/vector_steering/qwen3_17b`](notebooks/vector_steering/qwen3_17b): 1.7B amended layer/vector pipeline and confirmatory analysis.
+- [`notebooks/vector_steering/qwen3_4b`](notebooks/vector_steering/qwen3_4b): 4B layer selection, diagnostics, alpha selection, and confirmatory analysis.
+- [`notebooks/vector_steering/qwen3_8b`](notebooks/vector_steering/qwen3_8b): 8B validation, layer selection, vector generation, alpha selection, and confirmatory analysis.
+- [`notebooks/final_analysis/23_twin2k_qwen3_vector_steering_final_paper_results_cpu.ipynb`](notebooks/final_analysis/23_twin2k_qwen3_vector_steering_final_paper_results_cpu.ipynb): cross-model paper-facing synthesis used for the tables above.
+- [`notebooks/protocol_amendments`](notebooks/protocol_amendments): interrupted runs, failed gates, and documented protocol amendments retained for provenance.
+- [`notebooks/optional_diagnostics`](notebooks/optional_diagnostics): supporting analyses that are not part of the primary pipeline.
+- [`notebooks/superseded`](notebooks/superseded): replaced or unsuccessful notebook versions.
 
-### FULL-TEXT EFFECT: Full - Zero
+## Reporting notes
 
-Estimate: +0.819273 percentage points
-
-95% paired-bootstrap CI: [+0.555742, +1.085611] pp
-
-### VECTOR VS FULL: Correct - Full
-
-Estimate: -1.381482 percentage points
-
-95% paired-bootstrap CI: [-1.655014, -1.109114] pp
-
-Human Wave-4 retest benchmark: 81.731664%
-
-Task-level results below are descriptive only.
-
-<img width="1224" height="426" alt="Screenshot 2026-09-26 at 6 22 49 PM" src="https://github.com/user-attachments/assets/6e89ec35-a7d5-4e79-8bfe-db79f606627b" />
-
-## alpha selection
-
-alpha = 4 had highest correct - shuffled value at n = 200
-see notebooks/qwen3_8b_alphasweep/05_twin2k_qwen3_8b_participant_vector_alpha_sweep_n200_a100.ipynb
-
-<div>
-<table border="1" class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th></th>
-      <th>alpha</th>
-      <th>quality_eligible</th>
-      <th>correct_accuracy</th>
-      <th>shuffled_accuracy</th>
-      <th>zero_accuracy</th>
-      <th>correct_minus_shuffled</th>
-      <th>correct_minus_zero</th>
-      <th>selected</th>
-      <th>correct_percent</th>
-      <th>shuffled_percent</th>
-      <th>correct_minus_shuffled_pp</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <th>0</th>
-      <td>1.0</td>
-      <td>True</td>
-      <td>0.645703</td>
-      <td>0.644380</td>
-      <td>0.64839</td>
-      <td>0.001323</td>
-      <td>-0.002687</td>
-      <td>False</td>
-      <td>64.570299</td>
-      <td>64.438010</td>
-      <td>0.132289</td>
-    </tr>
-    <tr>
-      <th>1</th>
-      <td>2.0</td>
-      <td>True</td>
-      <td>0.647675</td>
-      <td>0.644017</td>
-      <td>0.64839</td>
-      <td>0.003657</td>
-      <td>-0.000715</td>
-      <td>False</td>
-      <td>64.767480</td>
-      <td>64.401747</td>
-      <td>0.365734</td>
-    </tr>
-    <tr>
-      <th>2</th>
-      <td>4.0</td>
-      <td>True</td>
-      <td>0.646502</td>
-      <td>0.641031</td>
-      <td>0.64839</td>
-      <td>0.005471</td>
-      <td>-0.001888</td>
-      <td>True</td>
-      <td>64.650186</td>
-      <td>64.103136</td>
-      <td>0.547051</td>
-    </tr>
-    <tr>
-      <th>3</th>
-      <td>8.0</td>
-      <td>False</td>
-      <td>NaN</td>
-      <td>NaN</td>
-      <td>0.64839</td>
-      <td>NaN</td>
-      <td>NaN</td>
-      <td>False</td>
-      <td>NaN</td>
-      <td>NaN</td>
-      <td>NaN</td>
-    </tr>
-  </tbody>
-</table>
-</div>
-
-## alpha = 1 vs. alpha = 4
-
-<table id="T_e8859" class="dataframe">
-  <thead>
-    <tr>
-      <th class="blank level0" >&nbsp;</th>
-      <th id="T_e8859_level0_col0" class="col_heading level0 col0" >condition</th>
-      <th id="T_e8859_level0_col1" class="col_heading level0 col1" >participants</th>
-      <th id="T_e8859_level0_col2" class="col_heading level0 col2" >accuracy_percent</th>
-      <th id="T_e8859_level0_col3" class="col_heading level0 col3" >difference_vs_matched_zero_pp</th>
-      <th id="T_e8859_level0_col4" class="col_heading level0 col4" >role</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <th id="T_e8859_level0_row0" class="row_heading level0 row0" >0</th>
-      <td id="T_e8859_row0_col0" class="data row0 col0" >Empty / Zero</td>
-      <td id="T_e8859_row0_col1" class="data row0 col1" >2058</td>
-      <td id="T_e8859_row0_col2" class="data row0 col2" >65.3621</td>
-      <td id="T_e8859_row0_col3" class="data row0 col3" >+0.0000</td>
-      <td id="T_e8859_row0_col4" class="data row0 col4" >Canonical no-persona/no-vector baseline</td>
-    </tr>
-    <tr>
-      <th id="T_e8859_level0_row1" class="row_heading level0 row1" >1</th>
-      <td id="T_e8859_row1_col0" class="data row1 col0" >Full text</td>
-      <td id="T_e8859_row1_col1" class="data row1 col1" >2058</td>
-      <td id="T_e8859_row1_col2" class="data row1 col2" >66.1814</td>
-      <td id="T_e8859_row1_col3" class="data row1 col3" >+0.8193</td>
-      <td id="T_e8859_row1_col4" class="data row1 col4" >Full Waves 1–3 persona prompt</td>
-    </tr>
-    <tr>
-      <th id="T_e8859_level0_row2" class="row_heading level0 row2" >2</th>
-      <td id="T_e8859_row2_col0" class="data row2 col0" >Correct vector α=1</td>
-      <td id="T_e8859_row2_col1" class="data row2 col1" >2058</td>
-      <td id="T_e8859_row2_col2" class="data row2 col2" >64.7999</td>
-      <td id="T_e8859_row2_col3" class="data row2 col3" >-0.5622</td>
-      <td id="T_e8859_row2_col4" class="data row2 col4" >Original prespecified participant vector</td>
-    </tr>
-    <tr>
-      <th id="T_e8859_level0_row3" class="row_heading level0 row3" >3</th>
-      <td id="T_e8859_row3_col0" class="data row3 col0" >Shuffled vector α=1</td>
-      <td id="T_e8859_row3_col1" class="data row3 col1" >2058</td>
-      <td id="T_e8859_row3_col2" class="data row3 col2" >64.7955</td>
-      <td id="T_e8859_row3_col3" class="data row3 col3" >-0.5666</td>
-      <td id="T_e8859_row3_col4" class="data row3 col4" >Original shuffled-donor control</td>
-    </tr>
-    <tr>
-      <th id="T_e8859_level0_row4" class="row_heading level0 row4" >4</th>
-      <td id="T_e8859_row4_col0" class="data row4 col0" >Correct vector α=4</td>
-      <td id="T_e8859_row4_col1" class="data row4 col1" >2058</td>
-      <td id="T_e8859_row4_col2" class="data row4 col2" >64.4471</td>
-      <td id="T_e8859_row4_col3" class="data row4 col3" >-0.9156</td>
-      <td id="T_e8859_row4_col4" class="data row4 col4" >Pooled post-selection participant vector</td>
-    </tr>
-    <tr>
-      <th id="T_e8859_level0_row5" class="row_heading level0 row5" >5</th>
-      <td id="T_e8859_row5_col0" class="data row5 col0" >Shuffled vector α=4</td>
-      <td id="T_e8859_row5_col1" class="data row5 col1" >2058</td>
-      <td id="T_e8859_row5_col2" class="data row5 col2" >64.3866</td>
-      <td id="T_e8859_row5_col3" class="data row5 col3" >-0.9761</td>
-      <td id="T_e8859_row5_col4" class="data row5 col4" >Pooled post-selection shuffled control</td>
-    </tr>
-    <tr>
-      <th id="T_e8859_level0_row6" class="row_heading level0 row6" >6</th>
-      <td id="T_e8859_row6_col0" class="data row6 col0" >Human retest</td>
-      <td id="T_e8859_row6_col1" class="data row6 col1" >2058</td>
-      <td id="T_e8859_row6_col2" class="data row6 col2" >81.7317</td>
-      <td id="T_e8859_row6_col3" class="data row6 col3" >—</td>
-      <td id="T_e8859_row6_col4" class="data row6 col4" >Wave-4 human test–retest benchmark</td>
-    </tr>
-  </tbody>
-</table>
+- The primary causal comparison is the N=1,858 Correct − Shuffled holdout result.
+- Pooled N=2,058 vector and task-level results are descriptive because N=200 contributed to alpha selection.
+- The 0.6B result is a post-hoc technical sensitivity following failure of the strict quality gate.
+- Task-level effects are exploratory/descriptive and should not be presented as confirmatory.
