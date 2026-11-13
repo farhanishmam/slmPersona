@@ -1,0 +1,13 @@
+run_id,model,condition,backend,people,replies,seconds_per_call,full_run_hours,full_run_units,format_gate,invalid_questions,zero_credit_fields,unmatched_choice_fields,accuracy_pct,cut_off,empty,range,comma_number,markdown,describes_self,repeated_lines,overflow_bangs,think_text
+qwen3-8b_psii_demographic_holdout-mentor-psii-v1,Qwen/Qwen3-8B,psii_demographic,transformers,1858,117054,0.5987,21.6,145,failed,311,0,31709,54.65,12599,8,1,0,1165,236,132,0,0
+qwen3-8b_psii_demographic_shuffled_holdout-mentor-psii-v1,Qwen/Qwen3-8B,psii_demographic_shuffled,transformers,1858,117054,0.5995,21.6,145,failed,298,0,31312,54.66,12420,0,5,2,1827,191,136,0,0
+qwen3-8b_demographic_zero_shot_holdout-mentor-psii-v1,Qwen/Qwen3-8B,demographic_zero_shot,transformers,1858,117054,0.365,13.1,88,failed,239,0,77,64.07,0,0,0,0,0,0,0,0,0
+qwen3-4b_psii_demographic_holdout-mentor-psii-v1,Qwen/Qwen3-4B,psii_demographic,transformers,1858,117054,0.4376,15.8,106,failed,583,0,19238,56.26,9989,0,71,10,231,306,54,0,0
+qwen3-4b_psii_demographic_shuffled_holdout-mentor-psii-v1,Qwen/Qwen3-4B,psii_demographic_shuffled,transformers,1858,117054,0.4152,15.0,101,failed,564,0,18791,56.92,9633,0,47,12,147,269,62,0,0
+qwen3-4b_demographic_zero_shot_holdout-mentor-psii-v1,Qwen/Qwen3-4B,demographic_zero_shot,transformers,1858,117054,0.2696,9.7,65,failed,1,0,519,65.59,0,0,0,0,0,0,0,0,0
+qwen3-1.7b_psii_demographic_holdout-mentor-psii-v1,Qwen/Qwen3-1.7B,psii_demographic,transformers,1858,117054,0.2209,8.0,54,failed,938,0,3073,57.55,1619,0,1,0,58,0,25,0,0
+qwen3-1.7b_psii_demographic_shuffled_holdout-mentor-psii-v1,Qwen/Qwen3-1.7B,psii_demographic_shuffled,transformers,1858,117054,0.2247,8.1,54,failed,945,0,3142,57.69,1765,0,1,2,100,0,54,0,0
+qwen3-1.7b_demographic_zero_shot_holdout-mentor-psii-v1,Qwen/Qwen3-1.7B,demographic_zero_shot,transformers,1858,117054,0.1996,7.2,48,passed,0,0,1100,60.3,0,0,0,0,0,0,0,0,0
+qwen3-0.6b_psii_demographic_holdout-mentor-psii-v1,Qwen/Qwen3-0.6B,psii_demographic,transformers,1858,117054,0.2143,7.7,52,failed,1191,0,5708,53.97,370,0,17,18,24,3,0,0,0
+qwen3-0.6b_psii_demographic_shuffled_holdout-mentor-psii-v1,Qwen/Qwen3-0.6B,psii_demographic_shuffled,transformers,1858,117054,0.2052,7.4,50,failed,1130,0,5405,54.14,425,0,26,22,10,0,0,0,0
+qwen3-0.6b_demographic_zero_shot_holdout-mentor-psii-v1,Qwen/Qwen3-0.6B,demographic_zero_shot,transformers,1858,117054,0.1925,6.9,47,passed,0,0,77,56.82,0,0,0,0,0,0,0,0,0
