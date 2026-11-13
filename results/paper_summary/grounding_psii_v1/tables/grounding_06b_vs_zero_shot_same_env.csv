@@ -1,0 +1,2 @@
+model,n,zero_shot_summary_percent,grounding_percent,grounding_minus_zero_shot_pp,ci_low_pp,ci_high_pp
+Qwen3-0.6B,2058,58.5466872463271,60.508552402071935,1.9618651557448301,1.6207817885209599,2.29508299358235

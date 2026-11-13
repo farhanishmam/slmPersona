@@ -1,5 +1,53 @@
 # twin2k-slm — Zero-Shot SLM Replication on Twin-2K-500
 
+## Results: rich self-report grounding and PSII
+
+Final paper results for this branch's two methods on Qwen3-0.6B, 1.7B, 4B and
+8B, all scored with Jay's frozen `corrected_official_anchor_pooling_parser_v6`.
+The full write-up is [`docs/results_grounding_psii.md`](docs/results_grounding_psii.md).
+The notebook [`notebooks/final_analysis/grounding_psii_paper_results.ipynb`](notebooks/final_analysis/grounding_psii_paper_results.ipynb)
+builds every table and figure from committed summaries (CPU only). Its outputs
+are in [`results/paper_summary/grounding_psii_v1/`](results/paper_summary/grounding_psii_v1/).
+
+**Main result:** neither method makes the model predict individual people
+better than a prompt without that person's information.
+
+| Model | Empty | Full text | Grounding [95% CI] | PSII Correct | PSII Shuffled | PSII Zero | Grounding − Empty |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Qwen3-0.6B | 56.88 | 59.23 | 60.51 [60.19, 60.82] | 53.97 | 54.14 | 56.82 | +3.63 |
+| Qwen3-1.7B | 60.20 | 63.19 | 59.48 [59.17, 59.79] | 57.55 | 57.69 | 60.30 | −0.72 |
+| Qwen3-4B | 66.04 | 64.06 | 65.35 [65.04, 65.66] | 56.26 | 56.92 | 65.59 | −0.69 |
+| Qwen3-8B | 65.36 | 66.18 | 62.95 [62.63, 63.27] | 54.65 | 54.66 | 64.07 | −2.42 |
+
+Accuracy in %. Empty and Full text are Jay's matched A100 baselines
+(`vector-steering` branch). Grounding is N=2,058 (Colab A100, campaign
+`colab-a100-v2`). PSII is the N=1,858 holdout. Grounding − Empty is an unpaired
+point difference, because only cohort means of Empty are public. Human retest
+accuracy is 81.73%.
+
+**PSII contrasts** (holdout N=1,858, paired bootstrap, pp):
+
+| Model | Correct − Shuffled [95% CI] | Correct − Zero [95% CI] |
+|---|---:|---:|
+| Qwen3-0.6B | −0.17 [−0.49, +0.16] | −2.85 [−3.14, −2.55] |
+| Qwen3-1.7B | −0.13 [−0.46, +0.22] | −2.75 [−3.12, −2.37] |
+| Qwen3-4B | −0.66 [−1.35, +0.03] | −9.33 [−9.87, −8.79] |
+| Qwen3-8B | −0.01 [−0.77, +0.76] | −9.42 [−10.06, −8.80] |
+
+- **Grounding** is above Empty only at 0.6B. On the same A100, 0.6B grounding −
+  persona-summary zero-shot is +1.96 pp [+1.62, +2.30] (paired).
+- **PSII:** the person's own vectors do no better than another person's
+  (every Correct − Shuffled interval includes 0). Injection costs 2.7–9.4 pp
+  against the same prompt without injection, and all 8 PSII runs fail the
+  format gate. Details: [`docs/psii_findings.md`](docs/psii_findings.md).
+- **8B grounding < 4B:** about 1.5 of the 2.4 pp gap comes from reply format
+  (Markdown `**` in 953 replies, 533 replies at the 512-token cap).
+
+Notebooks: [`notebooks/colab/twin2k_persona_enrichment_a100.ipynb`](notebooks/colab/twin2k_persona_enrichment_a100.ipynb)
+(grounding generation + scoring), [`notebooks/colab/twin2k_psii_a100.ipynb`](notebooks/colab/twin2k_psii_a100.ipynb)
+(PSII smoke test; full runs followed [`docs/psii_runbook.md`](docs/psii_runbook.md)),
+and the final-analysis notebook above.
+
 ## Pipeline update: corrected matrix questions and completed reruns
 
 This branch brings the current zero-shot, rich self-report grounding, and PSII
