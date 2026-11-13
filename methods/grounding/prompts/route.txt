@@ -1,0 +1,8 @@
+Four domain experts have written notes about a survey respondent: a psychologist, a behavioral economist, a political scientist, and a demographer.
+
+Which single expert's notes would best help predict how this respondent answers the survey question below?
+
+Question:
+{question}
+
+Reply with exactly one of these words and nothing else: psychologist, behavioral_economist, political_scientist, demographer

@@ -220,6 +220,17 @@ def main() -> None:
     except provenance.EnvironmentMismatch as e:
         raise SystemExit(str(e))
 
+    bank_sha = None
+    if cond.psii and backend_name != "mock":
+        from src import psii as psii_mod
+
+        bank_sha = psii_mod.bank_digest(model_short)
+        old_cfg = run_dir / "run_config.json"
+        old_sha = json.loads(old_cfg.read_text()).get("psii_vector_bank_sha256") if old_cfg.exists() else None
+        if old_sha and old_sha != bank_sha and not args.allow_env_change:
+            raise SystemExit(f"{run_id} started with another PSII vector bank ({old_sha[:12]}, now "
+                             f"{bank_sha[:12]}); start a new run_id instead of mixing vectors")
+
     (run_dir / "run_config.json").write_text(
         json.dumps(
             {"run_id": run_id, "model": model, "condition": cond.name,
@@ -238,6 +249,7 @@ def main() -> None:
                             "details": "provenance.jsonl, environment.txt"},
              "selected_item_ids": selected, "fresh_routing": args.fresh_routing,
              "psii": cfg.get("psii") if cond.psii else None,
+             "psii_vector_bank_sha256": bank_sha,
              "durable_results_s3_uri": os.environ.get("DURABLE_RESULTS_S3_URI"),
              "deadline_epoch": deadline,
              "package_versions": {name: importlib.metadata.version(name) for name in

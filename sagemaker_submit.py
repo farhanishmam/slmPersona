@@ -15,8 +15,8 @@ Environment discipline (each refusal has an explicit override flag):
   - instance type comes from config.yaml hardware.sagemaker_instance, and its
     GPU must equal hardware.expected_gpu (--allow-gpu-mismatch)
   - the checkout must be clean, and the job records its commit (--allow-dirty)
-  - the container installs container/requirements.lock (exact versions with
-    hashes); sagemaker_entry.py verifies them before any GPU work (--unlocked)
+  - sagemaker_entry.py installs container/requirements.lock (exact versions with
+    hashes) in a Python 3.12.13 venv and verifies it before any GPU work (--unlocked)
 
 Usage:
     python sagemaker_submit.py --condition persona_summary_zero_shot --dry-run
@@ -34,9 +34,11 @@ from pathlib import Path
 import yaml
 
 REPO = Path(__file__).resolve().parent
-# SageMaker installs the staged requirements.txt before sagemaker_entry.py runs.
 LOCK = REPO / "container" / "requirements.lock"
-LOOSE = REPO / "container" / "requirements.in"
+# The image's Python (3.11) only starts sagemaker_entry.py, which installs LOCK in
+# its own Python 3.12.13 venv. torch 2.13.0 (CUDA 13.0) needs an NVIDIA driver >= 580:
+# every job log from 2026-08-27 to 2026-09-09 (g5, g6, g6e) shows host driver 595.91.07.
+IMAGE = "pytorch-training:2.4.0-gpu-py311-cu124-ubuntu22.04-sagemaker"
 
 # GPU of each SageMaker instance family (longest prefix wins).
 INSTANCE_GPU = {"ml.g6e": "L40S", "ml.g6": "L4", "ml.g5": "A10G", "ml.g4dn": "T4",
@@ -46,6 +48,10 @@ INSTANCE_GPU = {"ml.g6e": "L40S", "ml.g6": "L4", "ml.g5": "A10G", "ml.g4dn": "T4
 def instance_gpu(instance: str) -> str | None:
     family = ".".join(instance.split(".")[:2])
     return INSTANCE_GPU.get(family)
+
+
+def image_uri(region: str) -> str:
+    return f"763104351884.dkr.ecr.{region}.amazonaws.com/{IMAGE}"
 
 
 def git_state(root: Path) -> dict:
@@ -89,9 +95,12 @@ def load_env_file():
         os.environ.setdefault(key.strip(), val.strip())
 
 
-def stage_source_dir(repo_root: str, *, condition: str = "", reflection_cache_dir: str | None = None,
-                     locked: bool = True) -> str:
-    """Copy only whitelisted paths to a temp dir; write container requirements."""
+def stage_source_dir(repo_root: str, *, condition: str = "", reflection_cache_dir: str | None = None) -> str:
+    """Copy only whitelisted paths to a temp dir.
+
+    No requirements.txt: the SageMaker toolkit would install it with the image's
+    Python 3.11. sagemaker_entry.py installs the lock in its own venv.
+    """
     staging = tempfile.mkdtemp(prefix="sm-twin2k-source-")
     for name in SOURCE_WHITELIST:
         if condition:
@@ -111,7 +120,6 @@ def stage_source_dir(repo_root: str, *, condition: str = "", reflection_cache_di
             shutil.copytree(src, dst, ignore=shutil.ignore_patterns(*excluded))
         else:
             shutil.copy2(src, dst)
-    Path(staging, "requirements.txt").write_text((LOCK if locked else LOOSE).read_text())
     return staging
 
 
@@ -178,14 +186,9 @@ def main():
     tag = f"-ladder{len(args.models.split(','))}" if args.models else ""
     job_name = args.job_name or f"twin2k-{args.condition.replace('_', '-')}{tag}-{int(time.time())}"
 
-    image_uri = (
-        f"763104351884.dkr.ecr.{region}.amazonaws.com/"
-        f"pytorch-training:2.4.0-gpu-py311-cu124-ubuntu22.04-sagemaker"
-    )
-
     repo_root = os.path.dirname(os.path.abspath(__file__))
     staging_dir = stage_source_dir(repo_root, condition=args.condition,
-                                   reflection_cache_dir=args.reflection_cache_dir, locked=not args.unlocked)
+                                   reflection_cache_dir=args.reflection_cache_dir)
 
     gpu_usd = args.gpu_usd if args.gpu_usd is not None else (0.40 if args.spot else 1.10)
     environment = {
@@ -230,6 +233,7 @@ def main():
     print(f"  Model(s):  {args.models or args.model or 'config.yaml default'}   Ledger rate: ${gpu_usd}/hr")
     print(f"  Instance:  {instance} ({gpu}){' (spot)' if args.spot else ' (on-demand)'}")
     print(f"  Code:      {git['branch']} @ {git['commit'][:12]}{' (DIRTY)' if git['dirty'] else ''}")
+    print(f"  Image:     {IMAGE}")
     print(f"  Packages:  {'UNLOCKED container/requirements.in' if args.unlocked else 'container/requirements.lock'}")
     print(f"  Max run:   {args.max_hours}h")
     print(f"  Source:    {staging_dir}")
@@ -249,7 +253,7 @@ def main():
     sess = sagemaker.Session(boto_session=boto3.Session(region_name=region))
 
     estimator = Estimator(
-        image_uri=image_uri,
+        image_uri=image_uri(region),
         role=role_arn,
         instance_type=instance,
         instance_count=1,

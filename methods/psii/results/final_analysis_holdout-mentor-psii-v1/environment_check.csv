@@ -1,0 +1,9 @@
+contrast,model,left_run,right_run,status,details
+correct_minus_shuffled,Qwen3-8B,qwen3-8b_psii_demographic_holdout-mentor-psii-v1,qwen3-8b_psii_demographic_shuffled_holdout-mentor-psii-v1,same,
+correct_minus_shuffled,Qwen3-4B,qwen3-4b_psii_demographic_holdout-mentor-psii-v1,qwen3-4b_psii_demographic_shuffled_holdout-mentor-psii-v1,same,
+correct_minus_shuffled,Qwen3-1.7B,qwen3-1.7b_psii_demographic_holdout-mentor-psii-v1,qwen3-1.7b_psii_demographic_shuffled_holdout-mentor-psii-v1,same,
+correct_minus_shuffled,Qwen3-0.6B,qwen3-0.6b_psii_demographic_holdout-mentor-psii-v1,qwen3-0.6b_psii_demographic_shuffled_holdout-mentor-psii-v1,same,
+correct_minus_zero,Qwen3-8B,qwen3-8b_psii_demographic_holdout-mentor-psii-v1,qwen3-8b_demographic_zero_shot_holdout-mentor-psii-v1,same,
+correct_minus_zero,Qwen3-4B,qwen3-4b_psii_demographic_holdout-mentor-psii-v1,qwen3-4b_demographic_zero_shot_holdout-mentor-psii-v1,same,
+correct_minus_zero,Qwen3-1.7B,qwen3-1.7b_psii_demographic_holdout-mentor-psii-v1,qwen3-1.7b_demographic_zero_shot_holdout-mentor-psii-v1,same,
+correct_minus_zero,Qwen3-0.6B,qwen3-0.6b_psii_demographic_holdout-mentor-psii-v1,qwen3-0.6b_demographic_zero_shot_holdout-mentor-psii-v1,same,

@@ -1,0 +1,17 @@
+# Paper evidence map
+
+| Paper component | Source | Status |
+|---|---|---|
+| Full / Empty baselines | `methods/text_persona` | Matched A100 scoring notebooks imported; external outputs needed |
+| Grounding replication | `methods/grounding` | Four sizes imported; identity controls and elicitation alignment remain |
+| Participant-vector identity contrasts | `methods/participant_vectors` | Four sizes imported; 0.6B sensitivity exception |
+| PSII identity contrasts | `methods/psii` | Four sizes imported; format failures and environment differences |
+| Population-prior floor / person skill | `evaluation/pending_metrics.md` | Implementation/recompute pending |
+| Decodability and positive controls | Participant-vector diagnostics and amendments | Preserve model-specific scope and failed controls |
+| Population estimation | `analysis/population_estimation` | A9 imported; older input campaign |
+| Heterogeneity | No implementation folder yet | Dedicated analysis pending |
+| Pipeline audit | `archive/matrix_repair`, method diagnostics, evaluation tests | Evidence imported; unified audit/checklist pending |
+
+Build final tables and figures only from explicitly selected run artifacts. A confidence interval containing zero supports no detected advantage, not automatic equivalence. Keep provisional population-floor numbers out of canonical results until recomputed.
+
+For heterogeneity, task-level method summaries alone do not establish preservation of between-person or subgroup variation. Define estimands, input run IDs, cohorts, and uncertainty before adding the implementation under `analysis/`.

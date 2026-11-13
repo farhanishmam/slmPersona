@@ -1,0 +1,85 @@
+# Phase 0 decisions — recorded before any code was run.
+
+model:
+  hf_id: meta-llama/Llama-3.2-3B-Instruct   # 128K native context; full text personas (~32K tok) fit without RoPE tricks
+  short: llama32-3b
+
+persona_variants: [persona_text, persona_summary]   # run BOTH on the pilot
+
+decoding:
+  temperature: 0.0        # greedy, matches Toubia default; deterministic
+  max_new_tokens: 64      # one question per call, short answers
+
+elicitation: per_question   # DEVIATION from Toubia's block-per-call protocol — must be listed in every report
+
+backend: auto               # vllm on the GPU box; transformers fallback; mock for plumbing tests
+
+# One GPU type for every run that will be compared (src/provenance.py checks it
+# before loading a model; sagemaker_submit.py refuses other instance types).
+# L40S on AWS g6e.xlarge is the GPU of Jay's baseline runs.
+hardware:
+  expected_gpu: L40S
+  sagemaker_instance: ml.g6e.xlarge
+
+vllm:
+  max_model_len: 49152      # text personas ~35K tok + question + headroom
+  # Jay's team-standard engine (baseline notebooks, vLLM 0.27.1 on AWS g6e L40S):
+  gpu_memory_utilization: 0.92
+  dtype: float16
+  enforce_eager: true
+  enable_chunked_prefill: true
+  enable_prefix_caching: true
+  max_num_batched_tokens: 8192
+  max_num_seqs: {default: 16, Qwen/Qwen3-0.6B: 32, Qwen/Qwen3-1.7B: 32}
+  seed: 0
+
+transformers:               # PSII hooks; Jay's HF steering path is float16 as well
+  dtype: float16
+
+# HF commits pinned by the team. Jay pins Qwen3-8B in every steering notebook;
+# other models record the revision they ran with in run_config.json.
+model_revisions:
+  Qwen/Qwen3-8B: b968826d9c46dd6066d109eabc6255188de91218
+
+pilot:
+  n_personas: 100
+  sampling: stratified_random
+  seed: 42
+
+dataset:
+  hf_id: LLM-Digital-Twin/Twin-2K-500
+
+# Anchors from Toubia et al. — do not edit; used by audit + report
+anchors:
+  random_baseline: 59.17
+  frontier_best: 71.72      # GPT-4.1-mini, text persona
+  human_ceiling: 81.72      # wave-4 test-retest
+
+# Decision rule (written down BEFORE the pilot run):
+#   text-variant accuracy >= 63%  -> signal above random; proceed to full 2,058 + ladder
+#   59-63%                        -> inspect parse failures + item-type breakdown before concluding
+#   ~59% with clean parsing       -> real null at 3B; document as a finding
+
+# --- Rich self-report grounding (Park et al. 2024, arXiv:2411.10109) ---------
+grounding:
+  reflect_max_new_tokens: 640   # up to 20 one-line observations per expert
+  route_max_new_tokens: 8       # single-word expert label
+
+# --- Cost accounting ---------------------------------------------------------
+# gpu_hourly_usd: what the rented GPU costs per hour (wall-clock billing).
+# Set the api_* pair instead when running a hosted API model (token billing).
+cost:
+  gpu_hourly_usd: null          # e.g. 0.40 for a rented 4090; set on the GPU box
+  api_usd_per_mtok_in: null
+  api_usd_per_mtok_out: null
+
+# --- PSII (Wang et al., arXiv:2603.16142) ------------------------------------
+# coef and positions='all' follow their run.sh; noise_std should be calibrated
+# per model via their sensitivity metric (sigma = max(0, 0.4 - sensitivity)) —
+# 0.3 is their qwen2.5-7b value, used as the default pending calibration.
+psii:
+  coef: 2.0
+  seed: 1042
+  shuffle_seed: 42          # donor derangement for psii_demographic_shuffled (Jay: seed 42)
+  noise_std:
+    default: 0.3

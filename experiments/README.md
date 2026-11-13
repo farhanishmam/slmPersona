@@ -1,0 +1,15 @@
+# Experiments and provenance
+
+[registry.csv](registry.csv) inventories imported campaign/model/cohort combinations, not newly executed or newly validated experiments. All entries start as `imported`; their notes distinguish limitations from missing evidence. `validated` means artifacts and scoring have passed documented checks. `comparison_ready` is specific to a named comparison, with compatible cohorts and controls. A quality failure can be retained as a sensitivity result without being promoted to a strict confirmatory result.
+
+[import_manifest.csv](import_manifest.csv) records each imported file's source ref, exact commit, original path, destination, and original SHA-256. Identical sources can share one destination. Earlier differing versions are retained under `archive/source_snapshots/`. Four relocated runtime modules have repository-root path adjustments; their source hashes therefore differ from working files. Notebook bytes and the frozen V6 core are preserved.
+
+The root `.gitignore` was extended for aggregate compatibility links and relocated generated-output exclusions. Its manifest hash records the original imported version, not this integration edit.
+
+Keep actual run IDs from metadata; campaign IDs in the registry are not invented replacement run IDs. Raw/private outputs remain at existing locations. Populate their external locations and checksums before reproducing comparisons.
+
+See [cohorts](cohorts.md) and [environments](environments.md) for unresolved alignment requirements.
+
+[script_moves.csv](script_moves.csv) records the subsequent subdivision of the shared scripts. The import manifest now points to their canonical files. The audit reverses only the mechanical repository-root discovery and script-path substitutions before checking source hashes; it does not exempt script algorithm changes from verification.
+
+[layout_moves.csv](layout_moves.csv) records the later simplification: flattened documentation, method-owned PSII scripts, nested Colab runtime support, grouped tests, and method-local protocol amendments. Original notebook hashes are unchanged. Test-file hashes are checked after reversing their mechanical repository-root adjustment.
