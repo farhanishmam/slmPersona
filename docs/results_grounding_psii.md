@@ -72,6 +72,8 @@ Correct − Shuffled is the main contrast. It asks: do the person's own vectors 
 
 Holdout, N=1,858, pp. Figure B shows both cohorts. The development cohort (N=200) gave the same answer with wider intervals. For 8B, 4B, 1.7B and 0.6B, Correct − Shuffled was +0.84, +0.93, −0.47, −0.17 (all include 0). Correct − Zero was −7.85, −8.77, −3.76, −3.48 (all exclude 0).
 
+**Pooled N=2,058 (used in the paper's Table 1 and Figure 3a).** PSII settings were fixed before both cohorts, so the two cohorts pool without selection. The participant mean is a plain mean, so the pooled value is (200 × development + 1,858 × holdout) / 2,058. Correct: 53.86, 57.52, 56.36, 54.81. Shuffled: 54.03, 57.68, 56.86, 54.74. Zero: 56.77, 60.37, 65.63, 64.08 (0.6B, 1.7B, 4B, 8B). Correct − Zero: −2.91, −2.85, −9.28, −9.27. Correct − Shuffled: −0.17, −0.16, −0.51, +0.07. The pooled values have no bootstrap CIs. Quote the holdout CIs above.
+
 **Why injection hurts.** The injection is large compared with the hidden state. At the deepest tier the median injection/hidden-norm ratio is 0.33 (0.6B), 0.37 (1.7B), 0.57 (4B) and 0.59 (8B). For comparison, Jay's 8B steering passed his format gate at a ratio of about 0.12 and failed at 0.23. In the 4B and 8B PSII runs, 8–11% of replies are cut off. The scorer finds no matching option in 19,238 (4B) and 31,709 (8B) choice fields, against 519 and 77 in the Zero runs. All 8 PSII runs fail the format gate. 1.7B Zero and 0.6B Zero pass it. 8B Zero and 4B Zero fail it only on the slider question QID290, which has nothing to do with injection.
 
 **What we did not test.** We did not tune the coefficient or the noise on the development cohort. Any later setting change must be chosen on the development cohort only, not on these holdout numbers.
