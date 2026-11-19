@@ -1,0 +1,2 @@
+model,n,zero_shot_accuracy,grounded_accuracy,grounded_minus_zero_shot,effect_ci_low,effect_ci_high,zero_shot_human_relative,grounded_human_relative,relative_effect,relative_effect_ci_low,relative_effect_ci_high
+Qwen3-8B,2058,0.6247200070504392,0.6294593519947661,0.004739344944326929,0.0005694383705862617,0.008814425651212774,0.7643549309149665,0.7701535953352189,0.005798664420252392,0.0006962149061800233,0.010780910109641169

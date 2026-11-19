@@ -39,7 +39,9 @@ Figure A plots this table.
 | Qwen3-4B | 65.35 [65.04, 65.66] | 79.96 [79.52, 80.41] | 0 | 0 |
 | Qwen3-8B | 62.95 [62.63, 63.27] | 77.02 [76.57, 77.48] | 15 | 14 |
 
-**Same-environment control (0.6B only).** On the same A100, the persona-summary zero-shot prompt scores 58.55%. Grounding − zero-shot = **+1.96 pp [+1.62, +2.30]**, paired, N=2,058. Grounding gains most on dominator neglect (+26.0 pp) and omission bias (+21.1). It loses most on risk-benefit nonseparability (−31.4) and conjunction (−9.8). Zero-shot baselines for 1.7B to 8B were not run on the A100, because they exist as Jay's Empty and Full runs.
+**Same-environment control (0.6B only).** On the same A100, the persona-summary zero-shot prompt scores 58.55%. Grounding − zero-shot = **+1.96 pp [+1.62, +2.30]**, paired, N=2,058. Grounding gains most on dominator neglect (+26.0 pp) and omission bias (+21.1). It loses most on risk-benefit nonseparability (−31.4) and conjunction (−9.8). Summary baselines for 1.7B and 4B were not rerun on the A100. The September runs (A10G) give 61.99 and 68.01.
+
+**8B Summary baseline (run 2026-11-19).** The 8B Summary prompt had never run. It ran in the same per-field harness as the other Summary numbers (`--elicitation per_column`, same prompts and code `f424cee`), on a Colab RTX PRO 6000 Blackwell because no A100 was free. Run `qwen3-8b_persona_summary_zero_shot_percol-colab-a100-v2`: **62.47% [62.18, 62.78]**, N=2,058, 0 zero-credit fields, about 40 minutes and 8 compute units. Paired over all 2,058 people, 8B grounding − Summary = **+0.47 pp [+0.06, +0.88]**. This is provisional, because the two runs used different GPUs (A100 vs RTX PRO 6000). Largest task effects: probability matching +31.1, outcome bias −17.4. Tables: `results/colab-a100-v2/final_analysis_8b_grounded_vs_summary_percol/` (made with `scripts/v6_tables.py --allow-mixed-env`).
 
 **Reproducibility across GPUs.** The September SageMaker runs of the same condition (L4, L40S, A10G) scored 60.31, 59.65 and 65.23 for 0.6B, 1.7B and 4B. The A100 runs differ by less than 0.2 pp.
 
