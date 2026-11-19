@@ -68,6 +68,7 @@ models/
 **/raw.jsonl
 **/field_scores.csv
 **/all_field_scores*.csv
+persona_generations*.json
 **/participant_summary.csv
 
 # Publish only the repair protocol, item selection, vector digests and aggregates.
