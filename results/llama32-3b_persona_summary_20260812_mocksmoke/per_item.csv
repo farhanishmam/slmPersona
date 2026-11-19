@@ -1,9 +1,1 @@
-item_id,n,parse_rate,task,item_class,kind,accuracy_dropped
-10_Q295,2,1.0,pricing,discrete-choice,mc,1.0
-11_Q295,2,1.0,pricing,discrete-choice,mc,1.0
-12_Q295,2,1.0,pricing,discrete-choice,mc,1.0
-13_Q295,2,1.0,pricing,discrete-choice,mc,0.5
-14_Q295,2,1.0,pricing,discrete-choice,mc,1.0
-15_Q295,2,1.0,pricing,discrete-choice,mc,1.0
-16_Q295,2,1.0,pricing,discrete-choice,mc,0.5
-17_Q295,2,1.0,pricing,discrete-choice,mc,0.5
+../../archive/pipeline/historical_results/llama32-3b_persona_summary_20260812_mocksmoke/per_item.csv

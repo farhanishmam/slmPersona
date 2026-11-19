@@ -1,3 +1,1 @@
-,acc_dropped,acc_worstcase,retest_same_mask,random_same_mask,n_answered,parse_rate
-89,0.75,0.75,1.0,0.5,8,1.0
-128,0.875,0.875,0.625,0.375,8,1.0
+../../archive/pipeline/historical_results/llama32-3b_persona_summary_20260812_mocksmoke/per_person.csv

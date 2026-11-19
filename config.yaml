@@ -36,9 +36,14 @@ vllm:
 transformers:               # PSII hooks; Jay's HF steering path is float16 as well
   dtype: float16
 
-# HF commits pinned by the team. Jay pins Qwen3-8B in every steering notebook;
-# other models record the revision they ran with in run_config.json.
+# HF commits pinned by the team. Jay pins Qwen3-8B in every steering notebook.
+# The smaller models are pinned to the commits that were main when the PSII
+# vector banks were built (2026-08-28 to 09-01): every model repo last changed
+# on 2025-07-26 (HF API, checked 2026-11-04).
 model_revisions:
+  Qwen/Qwen3-0.6B: c1899de289a04d12100db370d81485cdf75e47ca
+  Qwen/Qwen3-1.7B: 70d244cc86ccca08cf5af4e1e306ecf908b1ad5e
+  Qwen/Qwen3-4B: 1cfa9a7208912126459214e8b04321603b3df60c
   Qwen/Qwen3-8B: b968826d9c46dd6066d109eabc6255188de91218
 
 pilot:
@@ -81,5 +86,6 @@ psii:
   coef: 2.0
   seed: 1042
   shuffle_seed: 42          # donor derangement for psii_demographic_shuffled (Jay: seed 42)
+  dev_cohort: {n: 200, seed: 42}   # smoke tests and tuning use only these people (Jay: N=200, seed 42)
   noise_std:
     default: 0.3

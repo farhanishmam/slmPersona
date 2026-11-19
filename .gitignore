@@ -52,10 +52,24 @@ models/
 # Committed aggregate tables: baselines (final_analysis) and pipeline v6 (final_analysis_v6).
 !/results/final_analysis/
 !/results/final_analysis_v6/
+# Compatibility links to committed aggregate campaigns (canonical files live
+# under methods/ and analysis/). Raw and per-person generated files stay ignored.
+!/results/colab-a100-v2/
+!/results/final_analysis_dev200-mentor-psii-v1/
+!/results/final_analysis_holdout-mentor-psii-v1/
+!/results/psii_check_dev200-mentor-psii-v1/
+!/results/psii_check_holdout-mentor-psii-v1/
+!/results/paper_summary/
+!/results/a9_rectification/
 /outputs/
 /reflections/
 /routing/
 /psii_vectors/
+**/raw.jsonl
+**/field_scores.csv
+**/all_field_scores*.csv
+persona_generations*.json
+**/participant_summary.csv
 
 # Publish only the repair protocol, item selection, vector digests and aggregates.
 /repair/*
@@ -64,9 +78,3 @@ models/
 !/repair/psii_vector_manifest.json
 !/repair/comparison.csv
 !/repair/psii_comparison.csv
-# --- add these lines to the repo's existing .gitignore ---
-# A9 rectification raw inputs (large field-scores CSVs stay out of git, per repo convention)
-all_field_scores*.csv
-persona_generations*.json
-!/results/a9_rectification/
-!/results/a9_rectification/**

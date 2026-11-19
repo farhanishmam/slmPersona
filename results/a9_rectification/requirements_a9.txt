@@ -1,2 +1,1 @@
-# Extra dependency for the A9 rectification notebook (beyond the repo's requirements.txt)
-ppi-python
+../../analysis/population_estimation/results/requirements_a9.txt

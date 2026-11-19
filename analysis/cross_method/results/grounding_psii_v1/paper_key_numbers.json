@@ -1,0 +1,111 @@
+{
+  "scorer": "corrected_official_anchor_pooling_parser_v6",
+  "human_retest_percent_all_2058": 81.731664,
+  "grounding": {
+    "Qwen3-0.6B": {
+      "percent": 60.5086,
+      "ci95": [
+        60.1947,
+        60.8152
+      ],
+      "minus_empty_pp_unpaired": 3.6306,
+      "minus_full_pp_unpaired": 1.2822
+    },
+    "Qwen3-1.7B": {
+      "percent": 59.4763,
+      "ci95": [
+        59.1663,
+        59.7911
+      ],
+      "minus_empty_pp_unpaired": -0.7206,
+      "minus_full_pp_unpaired": -3.7141
+    },
+    "Qwen3-4B": {
+      "percent": 65.3542,
+      "ci95": [
+        65.0391,
+        65.6649
+      ],
+      "minus_empty_pp_unpaired": -0.6852,
+      "minus_full_pp_unpaired": 1.2951
+    },
+    "Qwen3-8B": {
+      "percent": 62.9459,
+      "ci95": [
+        62.6305,
+        63.2667
+      ],
+      "minus_empty_pp_unpaired": -2.4154,
+      "minus_full_pp_unpaired": -3.2354
+    }
+  },
+  "grounding_06b_minus_zero_shot_same_env_pp": {
+    "estimate": 1.9619,
+    "ci95": [
+      1.6208,
+      2.2951
+    ]
+  },
+  "psii_holdout": {
+    "Qwen3-0.6B": {
+      "correct": 53.9694,
+      "shuffled": 54.137,
+      "zero": 56.8202,
+      "correct_minus_shuffled_pp": [
+        -0.1676,
+        -0.4894,
+        0.1575
+      ],
+      "correct_minus_zero_pp": [
+        -2.8508,
+        -3.1408,
+        -2.5547
+      ]
+    },
+    "Qwen3-1.7B": {
+      "correct": 57.5543,
+      "shuffled": 57.6852,
+      "zero": 60.3039,
+      "correct_minus_shuffled_pp": [
+        -0.1308,
+        -0.4645,
+        0.2154
+      ],
+      "correct_minus_zero_pp": [
+        -2.7495,
+        -3.1203,
+        -2.3728
+      ]
+    },
+    "Qwen3-4B": {
+      "correct": 56.2601,
+      "shuffled": 56.9208,
+      "zero": 65.5909,
+      "correct_minus_shuffled_pp": [
+        -0.6607,
+        -1.3461,
+        0.032
+      ],
+      "correct_minus_zero_pp": [
+        -9.3308,
+        -9.8697,
+        -8.7936
+      ]
+    },
+    "Qwen3-8B": {
+      "correct": 54.6506,
+      "shuffled": 54.6619,
+      "zero": 64.071,
+      "correct_minus_shuffled_pp": [
+        -0.0113,
+        -0.769,
+        0.7602
+      ],
+      "correct_minus_zero_pp": [
+        -9.4204,
+        -10.0552,
+        -8.7997
+      ]
+    }
+  }
+}

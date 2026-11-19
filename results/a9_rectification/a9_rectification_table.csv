@@ -1,5 +1,1 @@
-model,parameters,condition,N,n_items,model_accuracy,mean_abs_corr,naive_bias_pct,naive_ci_low,naive_ci_high,ppi_bias_pct,ppi_ci_low,ppi_ci_high,ess_gain,ess_ci_low,ess_ci_high,n_pilot,n_trials,bootstrap_B
-Qwen3-0.6B,0.6B,persona_text_8k_truncated,2058,118,0.5739,0.0278,45.726,40.769,51.776,2.66,2.551,2.777,1.0012,1.0007,1.0018,100,50,2000
-Qwen3-1.7B,1.7B,persona_text_8k_truncated,2058,118,0.5968,0.0273,36.465,32.042,41.074,2.675,2.56,2.801,1.0023,1.0017,1.003,100,50,2000
-Qwen3-4B,4B,persona_text_8k_truncated,2058,118,0.6418,0.0459,32.209,28.823,36.108,2.666,2.554,2.792,1.0047,1.003,1.0066,100,50,2000
-Qwen3-8B,8B,persona_text_8k_truncated,2058,118,0.6735,0.1199,31.065,27.125,35.642,2.641,2.526,2.765,1.0212,1.0167,1.0263,100,50,2000
+../../analysis/population_estimation/results/a9_rectification_table.csv

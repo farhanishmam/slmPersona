@@ -1,4 +1,1 @@
-
-
----
-## Expert Notes on this person, written by a {expert_label}:
+../../methods/grounding/prompts/reflections_header.txt

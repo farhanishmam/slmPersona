@@ -1,0 +1,123 @@
+item_id,n,parse_rate,task,item_class,kind,accuracy_dropped
+10_Q295,100,1.0,pricing,discrete-choice,mc,0.43
+11_Q295,100,1.0,pricing,discrete-choice,mc,0.42
+12_Q295,100,1.0,pricing,discrete-choice,mc,0.39
+13_Q295,100,1.0,pricing,discrete-choice,mc,0.42
+14_Q295,100,1.0,pricing,discrete-choice,mc,0.38
+15_Q295,100,1.0,pricing,discrete-choice,mc,0.53
+16_Q295,100,1.0,pricing,discrete-choice,mc,0.51
+17_Q295,100,1.0,pricing,discrete-choice,mc,0.57
+18_Q295,100,1.0,pricing,discrete-choice,mc,0.48
+19_Q295,100,1.0,pricing,discrete-choice,mc,0.41
+1_Q295,100,1.0,pricing,discrete-choice,mc,0.51
+20_Q295,100,1.0,pricing,discrete-choice,mc,0.55
+21_Q295,100,1.0,pricing,discrete-choice,mc,0.45
+22_Q295,100,1.0,pricing,discrete-choice,mc,0.5
+23_Q295,100,1.0,pricing,discrete-choice,mc,0.41
+24_Q295,100,1.0,pricing,discrete-choice,mc,0.46
+25_Q295,100,1.0,pricing,discrete-choice,mc,0.36
+26_Q295,100,1.0,pricing,discrete-choice,mc,0.52
+27_Q295,100,1.0,pricing,discrete-choice,mc,0.42
+28_Q295,100,1.0,pricing,discrete-choice,mc,0.37
+29_Q295,100,1.0,pricing,discrete-choice,mc,0.48
+2_Q295,100,1.0,pricing,discrete-choice,mc,0.35
+30_Q295,100,1.0,pricing,discrete-choice,mc,0.44
+31_Q295,100,1.0,pricing,discrete-choice,mc,0.46
+32_Q295,100,1.0,pricing,discrete-choice,mc,0.44
+33_Q295,100,1.0,pricing,discrete-choice,mc,0.46
+34_Q295,100,1.0,pricing,discrete-choice,mc,0.45
+35_Q295,100,1.0,pricing,discrete-choice,mc,0.45
+36_Q295,100,1.0,pricing,discrete-choice,mc,0.51
+37_Q295,100,1.0,pricing,discrete-choice,mc,0.47
+38_Q295,100,1.0,pricing,discrete-choice,mc,0.59
+39_Q295,100,1.0,pricing,discrete-choice,mc,0.5
+3_Q295,100,1.0,pricing,discrete-choice,mc,0.38
+40_Q295,100,1.0,pricing,discrete-choice,mc,0.42
+4_Q295,100,1.0,pricing,discrete-choice,mc,0.53
+5_Q295,100,1.0,pricing,discrete-choice,mc,0.52
+6_Q295,100,1.0,pricing,discrete-choice,mc,0.39
+7_Q295,100,1.0,pricing,discrete-choice,mc,0.37
+8_Q295,100,1.0,pricing,discrete-choice,mc,0.34
+9_Q295,100,1.0,pricing,discrete-choice,mc,0.56
+Denominator neglect ,100,1.0,denominator neglect,discrete-choice,mc,0.45
+False Cons. self _1,100,1.0,false consensus,rating-scale,matrix,0.485
+False Cons. self _10,100,1.0,false consensus,rating-scale,matrix,0.515
+False Cons. self _2,100,1.0,false consensus,rating-scale,matrix,0.595
+False Cons. self _3,100,1.0,false consensus,rating-scale,matrix,0.45
+False Cons. self _4,100,1.0,false consensus,rating-scale,matrix,0.5825
+False Cons. self _5,100,1.0,false consensus,rating-scale,matrix,0.635
+False Cons. self _6,100,1.0,false consensus,rating-scale,matrix,0.5
+False Cons. self _7,100,1.0,false consensus,rating-scale,matrix,0.325
+False Cons. self _8,100,1.0,false consensus,rating-scale,matrix,0.3575
+False Cons. self _9,100,1.0,false consensus,rating-scale,matrix,0.51
+False cons. others _1,100,1.0,false consensus,numeric-estimate,numeric,0.8053000000000001
+False cons. others _10,100,1.0,false consensus,numeric-estimate,numeric,0.7941999999999999
+False cons. others _11,100,1.0,false consensus,numeric-estimate,numeric,0.7946000000000001
+False cons. others _12,100,1.0,false consensus,numeric-estimate,numeric,0.745
+False cons. others _2,100,1.0,false consensus,numeric-estimate,numeric,0.7379999999999999
+False cons. others _3,100,1.0,false consensus,numeric-estimate,numeric,0.7521000000000001
+False cons. others _4,100,1.0,false consensus,numeric-estimate,numeric,0.8018000000000001
+False cons. others _5,100,1.0,false consensus,numeric-estimate,numeric,0.8112
+False cons. others _6,100,1.0,false consensus,numeric-estimate,numeric,0.7556999999999999
+False cons. others _7,100,1.0,false consensus,numeric-estimate,numeric,0.7986999999999999
+Form A _1,46,1.0,base rate,numeric-estimate,numeric,0.6326086956521739
+Omission bias ,100,1.0,omission,rating-scale,mc,0.5466666666666667
+Q156_1,54,1.0,base rate,numeric-estimate,numeric,0.6872222222222222
+Q157,53,1.0,framing problem,rating-scale,mc,0.6264150943396227
+Q158,47,0.9787234042553191,framing problem,rating-scale,mc,0.5217391304347827
+Q159_1,48,1.0,conjunction problem (Linda),rating-scale,matrix,0.6416666666666666
+Q159_2,48,1.0,conjunction problem (Linda),rating-scale,matrix,0.6874999999999999
+Q159_3,48,1.0,conjunction problem (Linda),rating-scale,matrix,0.5458333333333333
+Q160_1,52,1.0,conjunction problem (Linda),rating-scale,matrix,0.5846153846153845
+Q160_2,52,1.0,conjunction problem (Linda),rating-scale,matrix,0.5769230769230769
+Q160_3,52,1.0,conjunction problem (Linda),rating-scale,matrix,0.6192307692307693
+Q161,43,1.0,outcome bias,rating-scale,mc,0.8527131782945737
+Q162,57,1.0,outcome bias,rating-scale,mc,0.7426900584795322
+Q164,51,1.0,anchoring and adjustment,numeric-estimate,numeric,0.7320261437908494
+Q166,49,1.0,anchoring and adjustment,numeric-estimate,numeric,0.6009070294784581
+Q168,44,1.0,anchoring and adjustment,numeric-estimate,numeric,0.7323232323232325
+Q170,56,1.0,anchoring and adjustment,numeric-estimate,numeric,0.8392857142857142
+Q171,39,1.0,less is more,rating-scale,mc,0.5705128205128205
+Q172,38,1.0,less is more,rating-scale,mc,0.47368421052631576
+Q173,23,1.0,less is more,rating-scale,mc,0.5652173913043478
+Q174,39,1.0,less is more,rating-scale,mc,0.6923076923076923
+Q175,38,1.0,less is more,rating-scale,mc,0.5986842105263158
+Q176,23,1.0,less is more,rating-scale,mc,0.6630434782608695
+Q177,39,1.0,less is more,rating-scale,mc,0.7538461538461539
+Q178,38,1.0,less is more,rating-scale,mc,0.7578947368421053
+Q179,23,1.0,less is more,rating-scale,mc,0.8608695652173913
+Q181,56,1.0,sunk cost fallacy,numeric-estimate,numeric,0.6580357142857143
+Q182,44,1.0,sunk cost fallacy,numeric-estimate,numeric,0.6579545454545455
+Q183,47,1.0,absolute vs. relative savings,discrete-choice,mc,0.6382978723404256
+Q184,53,1.0,absolute vs. relative savings,discrete-choice,mc,0.3584905660377358
+Q189,31,1.0,WTA/WTP-Thaler,rating-scale,mc,0.6129032258064516
+Q190,39,1.0,WTA/WTP-Thaler,rating-scale,mc,0.37321937321937326
+Q191,30,1.0,WTA/WTP-Thaler,rating-scale,mc,0.5962962962962963
+Q192,48,1.0,Allais,discrete-choice,mc,0.7291666666666666
+Q193,52,1.0,Allais,discrete-choice,mc,0.4230769230769231
+Q194,49,1.0,myside,rating-scale,mc,0.6897959183673469
+Q195,51,1.0,myside,rating-scale,mc,0.5098039215686275
+Q198_1,48,1.0,prob matching vs. max,discrete-choice,matrix,0.9375
+Q198_10,48,1.0,prob matching vs. max,discrete-choice,matrix,0.5833333333333334
+Q198_2,48,1.0,prob matching vs. max,discrete-choice,matrix,0.9166666666666666
+Q198_3,48,1.0,prob matching vs. max,discrete-choice,matrix,0.8541666666666666
+Q198_4,48,1.0,prob matching vs. max,discrete-choice,matrix,0.625
+Q198_5,48,1.0,prob matching vs. max,discrete-choice,matrix,0.8125
+Q198_6,48,1.0,prob matching vs. max,discrete-choice,matrix,0.7708333333333334
+Q198_7,48,1.0,prob matching vs. max,discrete-choice,matrix,0.625
+Q198_8,48,1.0,prob matching vs. max,discrete-choice,matrix,0.625
+Q198_9,48,1.0,prob matching vs. max,discrete-choice,matrix,0.6666666666666666
+Q203_1,52,1.0,prob matching vs. max,discrete-choice,matrix,0.9615384615384616
+Q203_2,52,1.0,prob matching vs. max,discrete-choice,matrix,0.8461538461538461
+Q203_3,52,1.0,prob matching vs. max,discrete-choice,matrix,0.6923076923076923
+Q203_4,52,1.0,prob matching vs. max,discrete-choice,matrix,0.9038461538461539
+Q203_5,52,1.0,prob matching vs. max,discrete-choice,matrix,0.7307692307692307
+Q203_6,52,1.0,prob matching vs. max,discrete-choice,matrix,0.7307692307692307
+nonseparability ris _1,100,1.0,non-separability of risks and benefits,rating-scale,matrix,0.6883333333333332
+nonseparability ris _2,100,1.0,non-separability of risks and benefits,rating-scale,matrix,0.54
+nonseparability ris _3,100,1.0,non-separability of risks and benefits,rating-scale,matrix,0.5133333333333333
+nonseparability ris _4,100,1.0,non-separability of risks and benefits,rating-scale,matrix,0.5433333333333333
+nonseparabilty bene _1,100,1.0,non-separability of risks and benefits,rating-scale,matrix,0.8066666666666668
+nonseparabilty bene _2,100,1.0,non-separability of risks and benefits,rating-scale,matrix,0.38833333333333336
+nonseparabilty bene _3,100,1.0,non-separability of risks and benefits,rating-scale,matrix,0.585
+nonseparabilty bene _4,100,1.0,non-separability of risks and benefits,rating-scale,matrix,0.6183333333333333
