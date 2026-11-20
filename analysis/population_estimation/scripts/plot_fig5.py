@@ -11,7 +11,7 @@ Usage (from the repository root):
   python analysis/population_estimation/scripts/plot_fig5.py --condition empty --model 4b
 
 The default output is results/full_empty_a100_v6/fig5_paper_<condition>_<model>.pdf,
-sized for one AAAI column (3.3 x 2.6 in), with TrueType (Type 42) fonts.
+sized for one AAAI column (3.3 x 3.4 in) with 9pt text, with TrueType (Type 42) fonts.
 """
 from __future__ import annotations
 
@@ -37,7 +37,7 @@ SHORT_LABELS = {
     "Probability matching": "Prob. matching",
 }
 
-WIDTH_IN, HEIGHT_IN = 3.3, 2.6
+WIDTH_IN, HEIGHT_IN = 3.3, 3.4
 TWIN_COLOR = "#1a1a1a"
 LINE_COLOR = "#b3b3b3"
 HUMAN_COLOR = "#7f7f7f"
@@ -76,7 +76,7 @@ def plot(condition: str, model: str, out: Path) -> None:
         "ps.fonttype": 42,
         "font.family": "sans-serif",
         "font.sans-serif": ["Arial", "Helvetica", "Liberation Sans", "DejaVu Sans"],
-        "font.size": 7,
+        "font.size": 9,
         "axes.linewidth": 0.6,
     })
     fig, ax = plt.subplots(figsize=(WIDTH_IN, HEIGHT_IN))
