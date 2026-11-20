@@ -3,6 +3,7 @@
 | Paper component | Source | Status |
 |---|---|---|
 | Full / Empty baselines | `methods/text_persona` | Matched A100 scoring notebooks imported; external outputs needed |
+| Released GPT-4.1-mini / random / human benchmarks | [Notebook 24](../evaluation/notebooks/24_twin2k_gpt41mini_and_random_frozen_v6_rescore_cpu.ipynb) | Saved completed N=2,058 V6 field-level rescore; GPT raw text unavailable; exact random expectation primary; external exports needed |
 | Grounding replication | `methods/grounding` | Four sizes imported; identity controls and elicitation alignment remain |
 | Participant-vector identity contrasts | `methods/participant_vectors` | Four sizes imported; 0.6B sensitivity exception |
 | PSII identity contrasts | `methods/psii` | Four sizes imported; format failures and environment differences |

@@ -1,5 +1,7 @@
 # Experiments and provenance
 
+Notebook 24 was supplied at the repository root and moved unchanged to `evaluation/notebooks/`. Its manifest entry records `user_added_worktree` / `uncommitted_at_import` because no original committed source was supplied. Four benchmark-replication registry entries refer to its saved completed output; they remain `imported` until the required artifact/comparison checks are performed.
+
 [registry.csv](registry.csv) inventories imported campaign/model/cohort combinations, not newly executed or newly validated experiments. All entries start as `imported`; their notes distinguish limitations from missing evidence. `validated` means artifacts and scoring have passed documented checks. `comparison_ready` is specific to a named comparison, with compatible cohorts and controls. A quality failure can be retained as a sensitivity result without being promoted to a strict confirmatory result.
 
 [import_manifest.csv](import_manifest.csv) records each imported file's source ref, exact commit, original path, destination, and original SHA-256. Identical sources can share one destination. Earlier differing versions are retained under `archive/source_snapshots/`. Four relocated runtime modules have repository-root path adjustments; their source hashes therefore differ from working files. Notebook bytes and the frozen V6 core are preserved.
