@@ -19,3 +19,5 @@ scripts/merge_matrix_repair.py,scripts/repair/merge_matrix_repair.py
 scripts/watch_matrix_repair.py,scripts/repair/watch_matrix_repair.py
 scripts/verify_cached_backend.py,scripts/runtime/verify_cached_backend.py
 scripts/audit_organization.py,scripts/repository/audit_organization.py
+scripts/population_prior.py,evaluation/population_prior/scripts/population_prior.py
+scripts/population_prior_task_wins.py,evaluation/population_prior/scripts/population_prior_task_wins.py

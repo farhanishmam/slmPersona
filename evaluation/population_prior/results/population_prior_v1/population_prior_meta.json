@@ -1,0 +1,11 @@
+{
+  "target_fields": 126,
+  "scored_fields": 122,
+  "noninteger_medians": 0,
+  "participants": 2058,
+  "bootstrap": {
+    "replicates": 10000,
+    "seed": 42
+  },
+  "scorer": "src.score_v6 (frozen v6)"
+}

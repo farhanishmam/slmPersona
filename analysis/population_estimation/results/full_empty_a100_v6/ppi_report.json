@@ -1,0 +1,534 @@
+{
+  "completed_utc": "2026-11-20T05:49:30.557302+00:00",
+  "status": "complete",
+  "notebook_name": "25_twin2k_ppi_full_empty_a100_v6_cpu.ipynb",
+  "standalone_notebook": true,
+  "git_commit": null,
+  "repository_operations_performed": false,
+  "method": "PPI++ population-mean estimation from existing clean A100 V6 field scores",
+  "a9_source": {
+    "filename": "A9_rectification.ipynb",
+    "sha256": "6277f0e0499647752b6853fdaa8fbfd9013f1aebeafc55eb9c9b6757a5b88f8b",
+    "estimator_behavior_preserved": true,
+    "intentional_scope_change": "run separately on clean Full and Empty scalar-item artifacts"
+  },
+  "conditions": {
+    "Full": "clean wave1_3_persona_text A100 twins",
+    "Empty": "matched no-persona A100 control"
+  },
+  "settings": {
+    "labeled_set_size": 100,
+    "splits": 50,
+    "split_seed": 0,
+    "item_bootstrap_resamples": 2000,
+    "bootstrap_seed": 0,
+    "alpha": 0.1,
+    "minimum_complete_item_n": 130,
+    "expected_scalar_items": 118,
+    "excluded_score_type": "anchor_decile"
+  },
+  "ppi_python_version": "0.2.3",
+  "inputs": [
+    {
+      "condition": "Full",
+      "model_key": "06b",
+      "model_label": "Qwen3-0.6B",
+      "path": "/content/drive/MyDrive/twin2k-baselines/outputs/full_text_a100/scoring_v6/qwen3_06b/full_all_field_scores.csv",
+      "sha256": "7011c5dfe5fce06a47806522b6a4e54ee9ec191c63bfc275e36ff308b6d97eb4",
+      "rows": 193464,
+      "participants": 2058,
+      "tasks": 17,
+      "scalar_items": 118,
+      "individual_accuracy": 0.5922633656637257
+    },
+    {
+      "condition": "Full",
+      "model_key": "17b",
+      "model_label": "Qwen3-1.7B",
+      "path": "/content/drive/MyDrive/twin2k-baselines/outputs/full_text_a100/scoring_v6/qwen3_17b/full_all_field_scores.csv",
+      "sha256": "dfd5bdde1f3cb30ddb1957a8954b097571a6da990b665cd464d3de135e201d76",
+      "rows": 193464,
+      "participants": 2058,
+      "tasks": 17,
+      "scalar_items": 118,
+      "individual_accuracy": 0.631903813906515
+    },
+    {
+      "condition": "Full",
+      "model_key": "4b",
+      "model_label": "Qwen3-4B",
+      "path": "/content/drive/MyDrive/twin2k-baselines/outputs/full_text_a100/scoring_v6/qwen3_4b/full_all_field_scores.csv",
+      "sha256": "b73dc5250212cef93963da6aa03ac91873288ed66087c87e2b95a5dc98d93e9e",
+      "rows": 193464,
+      "participants": 2058,
+      "tasks": 17,
+      "scalar_items": 118,
+      "individual_accuracy": 0.6405908807967632
+    },
+    {
+      "condition": "Full",
+      "model_key": "8b",
+      "model_label": "Qwen3-8B",
+      "path": "/content/drive/MyDrive/twin2k-baselines/outputs/full_text_a100/scoring_v6/qwen3_8b/full_all_field_scores.csv",
+      "sha256": "6b0c7551773b2e47a2d8f49471d8379e93a3c9de00477b18c854ea3e6fc8b961",
+      "rows": 193464,
+      "participants": 2058,
+      "tasks": 17,
+      "scalar_items": 118,
+      "individual_accuracy": 0.6618136810279668
+    },
+    {
+      "condition": "Empty",
+      "model_key": "06b",
+      "model_label": "Qwen3-0.6B",
+      "path": "/content/drive/MyDrive/twin2k-baselines/outputs/empty_text_a100/scoring_v6/qwen3_06b/all_field_scores.csv",
+      "sha256": "0acc50229bd4e112bcd2d2b7f785ebe658fc4cad82e19b72f2bfaf4ebf1e2a8a",
+      "rows": 193464,
+      "participants": 2058,
+      "tasks": 17,
+      "scalar_items": 118,
+      "individual_accuracy": 0.5687798008092125
+    },
+    {
+      "condition": "Empty",
+      "model_key": "17b",
+      "model_label": "Qwen3-1.7B",
+      "path": "/content/drive/MyDrive/twin2k-baselines/outputs/empty_text_a100/scoring_v6/qwen3_17b/all_field_scores.csv",
+      "sha256": "02527182cf39205f60d46cdd9feb9a69b82e441c0679b1f95755c8e008aee320",
+      "rows": 193464,
+      "participants": 2058,
+      "tasks": 17,
+      "scalar_items": 118,
+      "individual_accuracy": 0.6019690384090144
+    },
+    {
+      "condition": "Empty",
+      "model_key": "4b",
+      "model_label": "Qwen3-4B",
+      "path": "/content/drive/MyDrive/twin2k-baselines/outputs/empty_text_a100/scoring_v6/qwen3_4b/all_field_scores.csv",
+      "sha256": "87cf39dab39e24e69499668fb0588502a7476dad0505c9a8ecec7e94610b4eac",
+      "rows": 193464,
+      "participants": 2058,
+      "tasks": 17,
+      "scalar_items": 118,
+      "individual_accuracy": 0.660393992517642
+    },
+    {
+      "condition": "Empty",
+      "model_key": "8b",
+      "model_label": "Qwen3-8B",
+      "path": "/content/drive/MyDrive/twin2k-baselines/outputs/empty_text_a100/scoring_v6/qwen3_8b/all_field_scores.csv",
+      "sha256": "96c40ef781b8ba423c00a446ec8d20a20097f7c46e4dd39abfac90722fa16388",
+      "rows": 193464,
+      "participants": 2058,
+      "tasks": 17,
+      "scalar_items": 118,
+      "individual_accuracy": 0.6536130896803166
+    }
+  ],
+  "truth_audit": [
+    {
+      "model_key": "06b",
+      "keys": 193464,
+      "mismatches": 0
+    },
+    {
+      "model_key": "17b",
+      "keys": 193464,
+      "mismatches": 0
+    },
+    {
+      "model_key": "4b",
+      "keys": 193464,
+      "mismatches": 0
+    },
+    {
+      "model_key": "8b",
+      "keys": 193464,
+      "mismatches": 0
+    }
+  ],
+  "items_used_and_skipped": [
+    {
+      "condition": "Full",
+      "model_key": "06b",
+      "items_used": 118,
+      "items_skipped": 0,
+      "seconds": 3.652612277000003
+    },
+    {
+      "condition": "Full",
+      "model_key": "17b",
+      "items_used": 118,
+      "items_skipped": 0,
+      "seconds": 3.595204722999995
+    },
+    {
+      "condition": "Full",
+      "model_key": "4b",
+      "items_used": 118,
+      "items_skipped": 0,
+      "seconds": 5.623217385000004
+    },
+    {
+      "condition": "Full",
+      "model_key": "8b",
+      "items_used": 118,
+      "items_skipped": 0,
+      "seconds": 6.748054672000023
+    },
+    {
+      "condition": "Empty",
+      "model_key": "06b",
+      "items_used": 118,
+      "items_skipped": 0,
+      "seconds": 2.088670274000009
+    },
+    {
+      "condition": "Empty",
+      "model_key": "17b",
+      "items_used": 118,
+      "items_skipped": 0,
+      "seconds": 2.0415409199999885
+    },
+    {
+      "condition": "Empty",
+      "model_key": "4b",
+      "items_used": 118,
+      "items_skipped": 0,
+      "seconds": 4.174627649000001
+    },
+    {
+      "condition": "Empty",
+      "model_key": "8b",
+      "items_used": 118,
+      "items_skipped": 0,
+      "seconds": 3.9765164870000262
+    }
+  ],
+  "skipped_items": [],
+  "summary": [
+    {
+      "condition": "Full",
+      "model_key": "06b",
+      "model_label": "Qwen3-0.6B",
+      "participants": 2058,
+      "items_used": 118,
+      "items_skipped": 0,
+      "individual_accuracy": 0.5922633656637257,
+      "individual_accuracy_percent": 59.226336566372574,
+      "mean_abs_correlation": 0.02803917428582673,
+      "correlation_items_defined": 100,
+      "naive_bias_percent": 44.13341493381043,
+      "naive_bias_percent_ci95_low": 38.38138266310616,
+      "naive_bias_percent_ci95_high": 50.5466712956651,
+      "ppi_bias_percent": 2.6517824280951423,
+      "ppi_bias_percent_ci95_low": 2.5377566133917124,
+      "ppi_bias_percent_ci95_high": 2.7747320645582625,
+      "human_bias_percent": 2.650709355033716,
+      "human_bias_percent_ci95_low": 2.536710614711583,
+      "human_bias_percent_ci95_high": 2.7750386039885386,
+      "ess_gain": 1.00139163008127,
+      "ess_gain_ci95_low": 1.0006900358800386,
+      "ess_gain_ci95_high": 1.002183660460315
+    },
+    {
+      "condition": "Full",
+      "model_key": "17b",
+      "model_label": "Qwen3-1.7B",
+      "participants": 2058,
+      "items_used": 118,
+      "items_skipped": 0,
+      "individual_accuracy": 0.631903813906515,
+      "individual_accuracy_percent": 63.190381390651496,
+      "mean_abs_correlation": 0.03859353910866322,
+      "correlation_items_defined": 51,
+      "naive_bias_percent": 35.45841840019761,
+      "naive_bias_percent_ci95_low": 31.73329598767672,
+      "naive_bias_percent_ci95_high": 39.46501700579489,
+      "ppi_bias_percent": 2.6526754144723985,
+      "ppi_bias_percent_ci95_low": 2.5397891898445124,
+      "ppi_bias_percent_ci95_high": 2.776059488134301,
+      "human_bias_percent": 2.650709355033716,
+      "human_bias_percent_ci95_low": 2.536710614711583,
+      "human_bias_percent_ci95_high": 2.7750386039885386,
+      "ess_gain": 1.002640307805839,
+      "ess_gain_ci95_low": 1.0018803910013572,
+      "ess_gain_ci95_high": 1.0034853010028195
+    },
+    {
+      "condition": "Full",
+      "model_key": "4b",
+      "model_label": "Qwen3-4B",
+      "participants": 2058,
+      "items_used": 118,
+      "items_skipped": 0,
+      "individual_accuracy": 0.6405908807967632,
+      "individual_accuracy_percent": 64.05908807967631,
+      "mean_abs_correlation": 0.05964817092506972,
+      "correlation_items_defined": 93,
+      "naive_bias_percent": 32.217890954993656,
+      "naive_bias_percent_ci95_low": 28.746739215228096,
+      "naive_bias_percent_ci95_high": 36.08453534556425,
+      "ppi_bias_percent": 2.64523990446153,
+      "ppi_bias_percent_ci95_low": 2.5334648625942107,
+      "ppi_bias_percent_ci95_high": 2.766352607545795,
+      "human_bias_percent": 2.650709355033716,
+      "human_bias_percent_ci95_low": 2.536710614711583,
+      "human_bias_percent_ci95_high": 2.7750386039885386,
+      "ess_gain": 1.0064019286938646,
+      "ess_gain_ci95_low": 1.0036018008287229,
+      "ess_gain_ci95_high": 1.0108902031420695
+    },
+    {
+      "condition": "Full",
+      "model_key": "8b",
+      "model_label": "Qwen3-8B",
+      "participants": 2058,
+      "items_used": 118,
+      "items_skipped": 0,
+      "individual_accuracy": 0.6618136810279668,
+      "individual_accuracy_percent": 66.18136810279668,
+      "mean_abs_correlation": 0.08401088793641086,
+      "correlation_items_defined": 95,
+      "naive_bias_percent": 32.20137613816697,
+      "naive_bias_percent_ci95_low": 28.436188256525867,
+      "naive_bias_percent_ci95_high": 36.579491015860995,
+      "ppi_bias_percent": 2.657228009847207,
+      "ppi_bias_percent_ci95_low": 2.5427638866803393,
+      "ppi_bias_percent_ci95_high": 2.781336772155215,
+      "human_bias_percent": 2.650709355033716,
+      "human_bias_percent_ci95_low": 2.536710614711583,
+      "human_bias_percent_ci95_high": 2.7750386039885386,
+      "ess_gain": 1.0102995750391497,
+      "ess_gain_ci95_low": 1.0083202881187856,
+      "ess_gain_ci95_high": 1.0125177501438034
+    },
+    {
+      "condition": "Empty",
+      "model_key": "06b",
+      "model_label": "Qwen3-0.6B",
+      "participants": 2058,
+      "items_used": 118,
+      "items_skipped": 0,
+      "individual_accuracy": 0.5687798008092125,
+      "individual_accuracy_percent": 56.877980080921255,
+      "mean_abs_correlation": null,
+      "correlation_items_defined": 0,
+      "naive_bias_percent": 48.744134678331655,
+      "naive_bias_percent_ci95_low": 42.99035024979173,
+      "naive_bias_percent_ci95_high": 55.255062964223704,
+      "ppi_bias_percent": 2.650709355033716,
+      "ppi_bias_percent_ci95_low": 2.536710614711583,
+      "ppi_bias_percent_ci95_high": 2.7750386039885386,
+      "human_bias_percent": 2.650709355033716,
+      "human_bias_percent_ci95_low": 2.536710614711583,
+      "human_bias_percent_ci95_high": 2.7750386039885386,
+      "ess_gain": 1.0,
+      "ess_gain_ci95_low": 1.0,
+      "ess_gain_ci95_high": 1.0
+    },
+    {
+      "condition": "Empty",
+      "model_key": "17b",
+      "model_label": "Qwen3-1.7B",
+      "participants": 2058,
+      "items_used": 118,
+      "items_skipped": 0,
+      "individual_accuracy": 0.6019690384090144,
+      "individual_accuracy_percent": 60.19690384090144,
+      "mean_abs_correlation": null,
+      "correlation_items_defined": 0,
+      "naive_bias_percent": 36.690348410463955,
+      "naive_bias_percent_ci95_low": 30.724540315698185,
+      "naive_bias_percent_ci95_high": 44.24241382016608,
+      "ppi_bias_percent": 2.650709355033716,
+      "ppi_bias_percent_ci95_low": 2.536710614711583,
+      "ppi_bias_percent_ci95_high": 2.7750386039885386,
+      "human_bias_percent": 2.650709355033716,
+      "human_bias_percent_ci95_low": 2.536710614711583,
+      "human_bias_percent_ci95_high": 2.7750386039885386,
+      "ess_gain": 1.0,
+      "ess_gain_ci95_low": 1.0,
+      "ess_gain_ci95_high": 1.0
+    },
+    {
+      "condition": "Empty",
+      "model_key": "4b",
+      "model_label": "Qwen3-4B",
+      "participants": 2058,
+      "items_used": 118,
+      "items_skipped": 0,
+      "individual_accuracy": 0.660393992517642,
+      "individual_accuracy_percent": 66.0393992517642,
+      "mean_abs_correlation": 0.09130179443953743,
+      "correlation_items_defined": 40,
+      "naive_bias_percent": 30.052082573598906,
+      "naive_bias_percent_ci95_low": 26.80361626666987,
+      "naive_bias_percent_ci95_high": 33.56194545083946,
+      "ppi_bias_percent": 2.6615717865029542,
+      "ppi_bias_percent_ci95_low": 2.5490936129678414,
+      "ppi_bias_percent_ci95_high": 2.7843991117807754,
+      "human_bias_percent": 2.650709355033716,
+      "human_bias_percent_ci95_low": 2.536710614711583,
+      "human_bias_percent_ci95_high": 2.7750386039885386,
+      "ess_gain": 1.0016288405163123,
+      "ess_gain_ci95_low": 1.0011942335721962,
+      "ess_gain_ci95_high": 1.0020918238716483
+    },
+    {
+      "condition": "Empty",
+      "model_key": "8b",
+      "model_label": "Qwen3-8B",
+      "participants": 2058,
+      "items_used": 118,
+      "items_skipped": 0,
+      "individual_accuracy": 0.6536130896803166,
+      "individual_accuracy_percent": 65.36130896803166,
+      "mean_abs_correlation": 0.03181818314364433,
+      "correlation_items_defined": 40,
+      "naive_bias_percent": 32.12473571631112,
+      "naive_bias_percent_ci95_low": 28.430353063534977,
+      "naive_bias_percent_ci95_high": 36.078901073807025,
+      "ppi_bias_percent": 2.655784434879148,
+      "ppi_bias_percent_ci95_low": 2.5427362545232235,
+      "ppi_bias_percent_ci95_high": 2.779692616952308,
+      "human_bias_percent": 2.650709355033716,
+      "human_bias_percent_ci95_low": 2.536710614711583,
+      "human_bias_percent_ci95_high": 2.7750386039885386,
+      "ess_gain": 1.0024744171730966,
+      "ess_gain_ci95_low": 1.0018308554406927,
+      "ess_gain_ci95_high": 1.0031449998221988
+    }
+  ],
+  "full_minus_empty": [
+    {
+      "model_key": "06b",
+      "model_label": "Qwen3-0.6B",
+      "paired_items": 118,
+      "full_minus_empty_ess_gain": 0.0013916300812699903,
+      "ci95_low": 0.0006900358800387565,
+      "ci95_high": 0.002183660460314798
+    },
+    {
+      "model_key": "17b",
+      "model_label": "Qwen3-1.7B",
+      "paired_items": 118,
+      "full_minus_empty_ess_gain": 0.0026403078058390077,
+      "ci95_low": 0.0018803910013573872,
+      "ci95_high": 0.0034853010028194314
+    },
+    {
+      "model_key": "4b",
+      "model_label": "Qwen3-4B",
+      "paired_items": 118,
+      "full_minus_empty_ess_gain": 0.004773088177552264,
+      "ci95_low": 0.0018066183839628917,
+      "ci95_high": 0.009320181843065796
+    },
+    {
+      "model_key": "8b",
+      "model_label": "Qwen3-8B",
+      "paired_items": 118,
+      "full_minus_empty_ess_gain": 0.007825157866053119,
+      "ci95_low": 0.005985435695722706,
+      "ci95_high": 0.009992984401100573
+    }
+  ],
+  "figure_default": {
+    "condition": "Full",
+    "model_key": "8b",
+    "model_label": "Qwen3-8B",
+    "path": "/content/drive/MyDrive/twin2k-baselines/outputs/population_estimation/full_empty_a100_v6/fig5_population.pdf"
+  },
+  "figures": [
+    {
+      "condition": "Full",
+      "model_key": "06b",
+      "path": "/content/drive/MyDrive/twin2k-baselines/outputs/population_estimation/full_empty_a100_v6/figures/fig5_full_06b.pdf",
+      "caption": "Overall item means: twins 44.1%, PPI 2.7%, humans 2.7%; ESS gain 1.001.",
+      "tasks": 16
+    },
+    {
+      "condition": "Full",
+      "model_key": "17b",
+      "path": "/content/drive/MyDrive/twin2k-baselines/outputs/population_estimation/full_empty_a100_v6/figures/fig5_full_17b.pdf",
+      "caption": "Overall item means: twins 35.5%, PPI 2.7%, humans 2.7%; ESS gain 1.003.",
+      "tasks": 16
+    },
+    {
+      "condition": "Full",
+      "model_key": "4b",
+      "path": "/content/drive/MyDrive/twin2k-baselines/outputs/population_estimation/full_empty_a100_v6/figures/fig5_full_4b.pdf",
+      "caption": "Overall item means: twins 32.2%, PPI 2.6%, humans 2.7%; ESS gain 1.006.",
+      "tasks": 16
+    },
+    {
+      "condition": "Full",
+      "model_key": "8b",
+      "path": "/content/drive/MyDrive/twin2k-baselines/outputs/population_estimation/full_empty_a100_v6/figures/fig5_full_8b.pdf",
+      "caption": "Overall item means: twins 32.2%, PPI 2.7%, humans 2.7%; ESS gain 1.010.",
+      "tasks": 16
+    },
+    {
+      "condition": "Empty",
+      "model_key": "06b",
+      "path": "/content/drive/MyDrive/twin2k-baselines/outputs/population_estimation/full_empty_a100_v6/figures/fig5_empty_06b.pdf",
+      "caption": "Overall item means: twins 48.7%, PPI 2.7%, humans 2.7%; ESS gain 1.000.",
+      "tasks": 16
+    },
+    {
+      "condition": "Empty",
+      "model_key": "17b",
+      "path": "/content/drive/MyDrive/twin2k-baselines/outputs/population_estimation/full_empty_a100_v6/figures/fig5_empty_17b.pdf",
+      "caption": "Overall item means: twins 36.7%, PPI 2.7%, humans 2.7%; ESS gain 1.000.",
+      "tasks": 16
+    },
+    {
+      "condition": "Empty",
+      "model_key": "4b",
+      "path": "/content/drive/MyDrive/twin2k-baselines/outputs/population_estimation/full_empty_a100_v6/figures/fig5_empty_4b.pdf",
+      "caption": "Overall item means: twins 30.1%, PPI 2.7%, humans 2.7%; ESS gain 1.002.",
+      "tasks": 16
+    },
+    {
+      "condition": "Empty",
+      "model_key": "8b",
+      "path": "/content/drive/MyDrive/twin2k-baselines/outputs/population_estimation/full_empty_a100_v6/figures/fig5_empty_8b.pdf",
+      "caption": "Overall item means: twins 32.1%, PPI 2.7%, humans 2.7%; ESS gain 1.002.",
+      "tasks": 16
+    }
+  ],
+  "acceptance_checks": [
+    {
+      "check": "all_eight_inputs_validated",
+      "passed": true,
+      "detail": "8/8"
+    },
+    {
+      "check": "truth_matches_full_empty",
+      "passed": true,
+      "detail": "all four sizes"
+    },
+    {
+      "check": "items_used_or_skips_recorded",
+      "passed": true,
+      "detail": "expected 118 candidates per run"
+    },
+    {
+      "check": "ppi_bias_close_to_humans_only",
+      "passed": true,
+      "detail": "PPI <= max(1.25\u00d7 human bias, human bias + 1 pp)"
+    },
+    {
+      "check": "ess_not_materially_below_one",
+      "passed": true,
+      "detail": "all mean ESS gains >= 0.90"
+    },
+    {
+      "check": "pdf_fonts_and_plot_data_valid",
+      "passed": true,
+      "detail": "embedded fonts, no Type 3, CSV equality"
+    }
+  ]
+}

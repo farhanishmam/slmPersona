@@ -17,7 +17,11 @@ These values are transcribed from the saved notebook output; the integration did
 
 PPI drops missing truths or unreadable numeric predictions per item; it does not retain V6's zero-credit handling for those predictions in the population estimator. All 118 candidate items were used in every saved analysis. The report records input hashes, truth checks, individual-accuracy checks, and successful PDF font/plot-data checks.
 
-The notebook's A9 source hash (`6277f0e0499647752b6853fdaa8fbfd9013f1aebeafc55eb9c9b6757a5b88f8b`) matches [the retained A9 notebook](notebooks/A9_rectification.ipynb). Its estimator behavior is preserved while the input campaign changes. Inputs and exports remain external under `/content/drive/MyDrive/twin2k-baselines/outputs/`, with outputs in `population_estimation/full_empty_a100_v6/`. New figures/tables were not imported as standalone files; the existing `results/` directory below still contains the historical campaign, not notebook 25's exports.
+The notebook's A9 source hash (`6277f0e0499647752b6853fdaa8fbfd9013f1aebeafc55eb9c9b6757a5b88f8b`) matches [the retained A9 notebook](notebooks/A9_rectification.ipynb). Its estimator behavior is preserved while the input campaign changes. Inputs remain external under `/content/drive/MyDrive/twin2k-baselines/outputs/`. The notebook's aggregate exports (`population_estimation/full_empty_a100_v6/` on Drive) are imported byte-for-byte in [results/full_empty_a100_v6/](results/full_empty_a100_v6/): summary, Full−Empty contrast, per-item and per-task tables, acceptance and font checks, timings, the report JSON and figures. They contain no person-level rows. The other files in `results/` belong to the historical campaign below.
+
+### Paper figure 5
+
+[scripts/plot_fig5.py](scripts/plot_fig5.py) draws the paper's Fig. 5 from the imported `per_task/` tables and `ppi_summary.csv`, without re-estimating anything. Its default (Full, Qwen3-8B) writes `results/full_empty_a100_v6/fig5_paper_full_8b.pdf`, the figure used in the paper; `--condition` and `--model` select other panels. It needs only matplotlib.
 
 ## Historical truncated-text campaign
 

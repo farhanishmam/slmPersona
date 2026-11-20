@@ -6,7 +6,7 @@ V6 scores unreadable predictions as zero and aggregates fields within tasks, the
 
 Shared scoring and prompt tests live under [tests/evaluation](../tests/evaluation), including `test_score_v6.py`, `test_prompts_v6.py`, and legacy benchmark-grader tests. The legacy `src.grade` / `src.metric` path reproduces a different missing-answer policy; its headline must not silently replace V6.
 
-[Population prior and person skill](pending_metrics.md) are pending analyses documented together until implementations exist. Their planned existence does not certify the provisional paper numbers.
+The [population-prior floor](population_prior/README.md) is implemented and scored with V6. [Person skill](pending_metrics.md) remains documented as pending.
 
 ## Released benchmark replication: notebook 24
 

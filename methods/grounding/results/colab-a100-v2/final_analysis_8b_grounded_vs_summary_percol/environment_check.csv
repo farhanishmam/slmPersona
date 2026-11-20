@@ -1,0 +1,2 @@
+contrast,model,left_run,right_run,status,details
+grounded_minus_zero_shot,Qwen3-8B,qwen3-8b_rich_self_report_grounding_summary_colab-a100-v2,qwen3-8b_persona_summary_zero_shot_percol-colab-a100-v2,differs,gpu: ['NVIDIA A100-SXM4-40GB'] vs ['NVIDIA RTX PRO 6000 Blackwell Server Edition']

@@ -1,0 +1,1 @@
+../../../methods/grounding/results/colab-a100-v2/final_analysis_8b_grounded_vs_summary_percol/main_results_grounded_minus_zero_shot.md

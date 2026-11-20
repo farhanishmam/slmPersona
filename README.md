@@ -42,7 +42,8 @@ slmPersona/
 ├── evaluation/                      # Shared scoring contract across methods
 │   ├── scoring/                     # Canonical V6 core and pipeline adapter
 │   ├── notebooks/                   # Released GPT-4.1-mini / random benchmark replication (24)
-│   └── pending_metrics.md           # Population-prior / person-skill specifications
+│   ├── population_prior/            # Population-prior floor scripts and V6 results
+│   └── pending_metrics.md           # Person-skill specification
 ├── analysis/                        # Analyses that consume method results
 │   ├── cross_method/                # Comparison notebook, report, tables, and figures
 │   └── population_estimation/       # Clean A100 Full/Empty PPI (25) and historical A9 results
@@ -95,7 +96,7 @@ Recommended integration sequence:
 
 ## Navigation
 
-- [Evaluation](evaluation/README.md): canonical V6 scoring, regression tests, and notebook 24's released GPT-4.1-mini / random benchmark replication; pending population-prior and person-skill work.
+- [Evaluation](evaluation/README.md): canonical V6 scoring, regression tests, and notebook 24's released GPT-4.1-mini / random benchmark replication, and the population-prior floor; pending person-skill work.
 - [Cross-method analysis](analysis/cross_method/README.md): imported grounding/PSII synthesis and explicit comparison limitations.
 - [Population estimation](analysis/population_estimation/README.md): notebook 25's clean A100 Full/Empty PPI analysis, plus the separate historical truncated-text A9 campaign.
 - [Paper evidence](docs/paper_evidence.md): completed evidence, pending analyses, and paper integration.
