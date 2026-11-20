@@ -2,9 +2,9 @@
 
 ## Population-prior floor
 
-The branch documentation mentions 74.39% in-sample and 74.34% on held-out halves, while the paper draft uses a provisional 75.5%. No implementation producing those numbers was found in the imported branches. No number is selected here.
+Implemented in [population_prior/](population_prior/README.md) (imported from `origin/pipeline/matrix-fix-reruns`, commit `251273e`). The item-median floor scores 75.53 [75.22, 75.83] under V6. The full-cohort median and the leave-one-out median (fitted on the other 2,057 people) give the same score, and both are reported. The earlier 74.39% figure is the mode variant.
 
-Commit a reproducible estimator with explicit training/evaluation splits, task-specific prediction rules, V6 scoring, and uncertainty before publishing the floor. Keep an oracle full-cohort estimate distinct from a floor fitted on other participants. Create implementation subfolders when there is code to place in them.
+The per-task comparison with twins mixes campaigns and reads some Summary inputs from outside the repository; see that README before citing it as a matched comparison.
 
 ## Person skill
 

@@ -39,7 +39,9 @@ Figure A plots this table.
 | Qwen3-4B | 65.35 [65.04, 65.66] | 79.96 [79.52, 80.41] | 0 | 0 |
 | Qwen3-8B | 62.95 [62.63, 63.27] | 77.02 [76.57, 77.48] | 15 | 14 |
 
-**Same-environment control (0.6B only).** On the same A100, the persona-summary zero-shot prompt scores 58.55%. Grounding − zero-shot = **+1.96 pp [+1.62, +2.30]**, paired, N=2,058. Grounding gains most on dominator neglect (+26.0 pp) and omission bias (+21.1). It loses most on risk-benefit nonseparability (−31.4) and conjunction (−9.8). Zero-shot baselines for 1.7B to 8B were not run on the A100, because they exist as Jay's Empty and Full runs.
+**Same-environment control (0.6B only).** On the same A100, the persona-summary zero-shot prompt scores 58.55%. Grounding − zero-shot = **+1.96 pp [+1.62, +2.30]**, paired, N=2,058. Grounding gains most on dominator neglect (+26.0 pp) and omission bias (+21.1). It loses most on risk-benefit nonseparability (−31.4) and conjunction (−9.8). Summary baselines for 1.7B and 4B were not rerun on the A100. The September runs (A10G) give 61.99 and 68.01.
+
+**8B Summary baseline (run 2026-11-19).** The 8B Summary prompt had never run. It ran in the same per-field harness as the other Summary numbers (`--elicitation per_column`, same prompts and code `f424cee`), on a Colab RTX PRO 6000 Blackwell because no A100 was free. Run `qwen3-8b_persona_summary_zero_shot_percol-colab-a100-v2`: **62.47% [62.18, 62.78]**, N=2,058, 0 zero-credit fields, about 40 minutes and 8 compute units. Paired over all 2,058 people, 8B grounding − Summary = **+0.47 pp [+0.06, +0.88]**. This is provisional, because the two runs used different GPUs (A100 vs RTX PRO 6000). Largest task effects: probability matching +31.1, outcome bias −17.4. Tables: `results/colab-a100-v2/final_analysis_8b_grounded_vs_summary_percol/` (made with `scripts/v6_tables.py --allow-mixed-env`).
 
 **Reproducibility across GPUs.** The September SageMaker runs of the same condition (L4, L40S, A10G) scored 60.31, 59.65 and 65.23 for 0.6B, 1.7B and 4B. The A100 runs differ by less than 0.2 pp.
 
@@ -71,6 +73,8 @@ Correct − Shuffled is the main contrast. It asks: do the person's own vectors 
 | Qwen3-8B | 54.65 | 54.66 | 64.07 | −0.01 [−0.77, +0.76] | −9.42 [−10.06, −8.80] |
 
 Holdout, N=1,858, pp. Figure B shows both cohorts. The development cohort (N=200) gave the same answer with wider intervals. For 8B, 4B, 1.7B and 0.6B, Correct − Shuffled was +0.84, +0.93, −0.47, −0.17 (all include 0). Correct − Zero was −7.85, −8.77, −3.76, −3.48 (all exclude 0).
+
+**Pooled N=2,058 (used in the paper's Table 1 and Figure 3a).** PSII settings were fixed before both cohorts, so the two cohorts pool without selection. The participant mean is a plain mean, so the pooled value is (200 × development + 1,858 × holdout) / 2,058. Correct: 53.86, 57.52, 56.36, 54.81. Shuffled: 54.03, 57.68, 56.86, 54.74. Zero: 56.77, 60.37, 65.63, 64.08 (0.6B, 1.7B, 4B, 8B). Correct − Zero: −2.91, −2.85, −9.28, −9.27. Correct − Shuffled: −0.17, −0.16, −0.51, +0.07. The pooled values have no bootstrap CIs. Quote the holdout CIs above.
 
 **Why injection hurts.** The injection is large compared with the hidden state. At the deepest tier the median injection/hidden-norm ratio is 0.33 (0.6B), 0.37 (1.7B), 0.57 (4B) and 0.59 (8B). For comparison, Jay's 8B steering passed his format gate at a ratio of about 0.12 and failed at 0.23. In the 4B and 8B PSII runs, 8–11% of replies are cut off. The scorer finds no matching option in 19,238 (4B) and 31,709 (8B) choice fields, against 519 and 77 in the Zero runs. All 8 PSII runs fail the format gate. 1.7B Zero and 0.6B Zero pass it. 8B Zero and 4B Zero fail it only on the slider question QID290, which has nothing to do with injection.
 

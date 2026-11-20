@@ -21,6 +21,9 @@ participant_summary.csv
 field_scores.csv
 task_scores.csv
 experiment_metadata.json
+# ...except the run provenance of committed grounding campaigns
+!/methods/grounding/results/**/experiment_metadata.json
+!/results/colab-a100-v2/**/experiment_metadata.json
 preflight_failures.csv
 
 # Logs / telemetry
@@ -64,7 +67,8 @@ models/
 /outputs/
 /reflections/
 /routing/
-/psii_vectors/
+# no trailing slash: on Colab psii_vectors is a symlink to Drive, and git treats a symlink as a file
+/psii_vectors
 **/raw.jsonl
 **/field_scores.csv
 **/all_field_scores*.csv
@@ -78,3 +82,6 @@ persona_generations*.json
 !/repair/psii_vector_manifest.json
 !/repair/comparison.csv
 !/repair/psii_comparison.csv
+# the PSII vector banks (2.7 MB), checked against the manifest after extraction
+!/repair/psii_vectors.tar.gz
+!/archive/matrix_repair/psii_vectors.tar.gz
