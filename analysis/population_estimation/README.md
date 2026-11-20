@@ -1,8 +1,29 @@
 # Population estimation: A9 / PPI
 
-Start with [the completed notebook](notebooks/A9_rectification.ipynb) and [original result documentation](results/README.md). Source: `origin/a9-rectification`, commit `a0989b9`.
+## Clean A100 Full / Empty analysis: notebook 25
 
-## Integration from main
+Start with [notebook 25](notebooks/25_twin2k_ppi_full_empty_a100_v6_cpu.ipynb) for population estimation using the current clean Waves 1–3 Full-text and matched Empty A100 field scores. This CPU-only notebook performs no inference or rescoring. It reads eight existing V6 field-score CSVs, validates their individual accuracies against the matched baselines, and checks identical Full/Empty truths for all 193,464 participant-field keys per model.
+
+Its saved completed report uses N=2,058, 118 scalar items (excluding anchoring), 100 labeled respondents, and 50 splits per item (seed 0), with `ppi-python==0.2.3`. ESS is the squared ratio of human-only to PPI interval widths using 90% intervals. The separate summary uncertainty uses 2,000 item-bootstrap resamples (seed 0), yielding 95% intervals; the Full−Empty contrast pairs items.
+
+| Model | Full ESS gain | Empty ESS gain | Full − Empty ESS gain |
+|---|---:|---:|---:|
+| Qwen3-0.6B | 1.001392× | 1.000000× | +0.001392 |
+| Qwen3-1.7B | 1.002640× | 1.000000× | +0.002640 |
+| Qwen3-4B | 1.006402× | 1.001629× | +0.004773 |
+| Qwen3-8B | 1.010300× | 1.002474× | +0.007825 |
+
+These values are transcribed from the saved notebook output; the integration did not rerun the analysis. All four saved paired item-bootstrap intervals for Full−Empty exclude zero, but gains are small in magnitude. PPI bias is approximately 2.65% across sizes, close to the humans-only estimate. Avoid describing the gains as exactly zero or conflating these item-level contrasts with participant-level identity swaps.
+
+PPI drops missing truths or unreadable numeric predictions per item; it does not retain V6's zero-credit handling for those predictions in the population estimator. All 118 candidate items were used in every saved analysis. The report records input hashes, truth checks, individual-accuracy checks, and successful PDF font/plot-data checks.
+
+The notebook's A9 source hash (`6277f0e0499647752b6853fdaa8fbfd9013f1aebeafc55eb9c9b6757a5b88f8b`) matches [the retained A9 notebook](notebooks/A9_rectification.ipynb). Its estimator behavior is preserved while the input campaign changes. Inputs and exports remain external under `/content/drive/MyDrive/twin2k-baselines/outputs/`, with outputs in `population_estimation/full_empty_a100_v6/`. New figures/tables were not imported as standalone files; the existing `results/` directory below still contains the historical campaign, not notebook 25's exports.
+
+## Historical truncated-text campaign
+
+[The original A9 notebook](notebooks/A9_rectification.ipynb) and [original result documentation](results/README.md) remain available for provenance. Source: `origin/a9-rectification`, commit `a0989b9`. Do not mix their estimates with the clean A100 Full/Empty campaign above.
+
+### Integration from main
 
 PR #3 merged this work into `main` at `9f2b9c6`. On 2026-11-18, all ten notebook/result/support files added by that PR were checked byte-for-byte against the files already imported here from `a0989b9`; every file matched. No second result copy or replacement campaign was needed. The import manifest retains the original source commit and hashes.
 

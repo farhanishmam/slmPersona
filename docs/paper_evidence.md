@@ -9,7 +9,7 @@
 | PSII identity contrasts | `methods/psii` | Four sizes imported; format failures and environment differences |
 | Population-prior floor / person skill | `evaluation/pending_metrics.md` | Implementation/recompute pending |
 | Decodability and positive controls | Participant-vector diagnostics and amendments | Preserve model-specific scope and failed controls |
-| Population estimation | `analysis/population_estimation` | A9 imported; older input campaign |
+| Population estimation | [Notebook 25](../analysis/population_estimation/notebooks/25_twin2k_ppi_full_empty_a100_v6_cpu.ipynb) | Saved completed clean A100 Full/Empty analysis across four sizes; external exports needed; older truncated-text A9 kept separately |
 | Heterogeneity | No implementation folder yet | Dedicated analysis pending |
 | Pipeline audit | `archive/matrix_repair`, method diagnostics, evaluation tests | Evidence imported; unified audit/checklist pending |
 

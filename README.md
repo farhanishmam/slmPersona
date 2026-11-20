@@ -45,7 +45,7 @@ slmPersona/
 │   └── pending_metrics.md           # Population-prior / person-skill specifications
 ├── analysis/                        # Analyses that consume method results
 │   ├── cross_method/                # Comparison notebook, report, tables, and figures
-│   └── population_estimation/       # A9/PPI notebook and its original result campaign
+│   └── population_estimation/       # Clean A100 Full/Empty PPI (25) and historical A9 results
 ├── experiments/                     # Run registry, source hashes, and relocation manifests
 │   ├── registry.csv                 # Imported / validated / comparison-ready status
 │   ├── cohorts.md                   # Participant-set alignment requirements
@@ -97,7 +97,7 @@ Recommended integration sequence:
 
 - [Evaluation](evaluation/README.md): canonical V6 scoring, regression tests, and notebook 24's released GPT-4.1-mini / random benchmark replication; pending population-prior and person-skill work.
 - [Cross-method analysis](analysis/cross_method/README.md): imported grounding/PSII synthesis and explicit comparison limitations.
-- [Population estimation](analysis/population_estimation/README.md): A9/PPI analysis with its original truncated-text inputs.
+- [Population estimation](analysis/population_estimation/README.md): notebook 25's clean A100 Full/Empty PPI analysis, plus the separate historical truncated-text A9 campaign.
 - [Paper evidence](docs/paper_evidence.md): completed evidence, pending analyses, and paper integration.
 - [Experiments](experiments/README.md): source commits, file checksums, cohorts, environments, and acceptance status.
 - [Archive](archive/README.md): original baseline campaigns, pilot results, amendments, repairs, and superseded notebooks.
