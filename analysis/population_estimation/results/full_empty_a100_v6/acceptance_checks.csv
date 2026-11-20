@@ -1,0 +1,7 @@
+check,passed,detail
+all_eight_inputs_validated,True,8/8
+truth_matches_full_empty,True,all four sizes
+items_used_or_skips_recorded,True,expected 118 candidates per run
+ppi_bias_close_to_humans_only,True,"PPI <= max(1.25× human bias, human bias + 1 pp)"
+ess_not_materially_below_one,True,all mean ESS gains >= 0.90
+pdf_fonts_and_plot_data_valid,True,"embedded fonts, no Type 3, CSV equality"
