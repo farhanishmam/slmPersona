@@ -43,7 +43,7 @@ SIZES = ["0.6B", "1.7B", "4B", "8B"]
 # § marks the learning-rate confound: 0.6B trained at 2e-4, the other sizes at 4e-4.
 SIZE_TICKS = ["0.6B§", "1.7B", "4B", "8B"]
 
-# Draft palette (Okabe-Ito) plus bluish-green for weights, as in make_lora_figure_mockups.py.
+# Draft palette (Okabe-Ito) plus bluish-green for the weights channel.
 TEXT, REASON, HIDDEN, WEIGHTS = "#0072B2", "#E69F00", "#CC79A7", "#009E73"
 INK, INK2, MUTED, RULE, SURFACE = "#1f1f1f", "#555555", "#8a8a8a", "#c8c8c8", "#ffffff"
 DIVERGING = LinearSegmentedColormap.from_list(

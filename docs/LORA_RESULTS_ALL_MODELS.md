@@ -4,8 +4,8 @@ Report date: November 15, 2026. Campaign: `lora-final-paper-holdout-n200-001`
 (200 people × 4 models × 3 conditions; 151,200 generated replies). Analysis:
 `lora-cross-model-analysis-001`.
 
-This report supersedes [LORA_RESULTS_0.6B_1.7B.md](LORA_RESULTS_0.6B_1.7B.md),
-which covered the first two models.
+This report supersedes the earlier interim report on the first two models
+(0.6B and 1.7B).
 
 ## Bottom line
 

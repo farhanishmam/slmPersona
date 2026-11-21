@@ -278,7 +278,7 @@ Suggested manuscript wording:
 
 The independent support-loss diagnostic is not yet an available result in the reviewed local artifacts. Its implementation was added after the 0.6B benchmark result was observed, and its design includes a 0.01 training-loss reproduction tolerance. It is a post hoc diagnostic, not an original preregistered benchmark endpoint. Its absence leaves uncertainty about support-loss learning and transfer mechanisms; it does not erase the observed 8B behavioral contrast.
 
-[Original paper supplied by the user](</Users/ashwinajai/Downloads/md_acja (1).pdf>).
+Original paper: the draft manuscript (`md_acja.pdf`, not stored in this repository).
 
 ## 14. Limitations and deviations
 
@@ -337,4 +337,4 @@ No new model training, generation, or regrading was performed to compile this Ma
 
 The two analysis scripts document their bootstrap methods and include checks against the original results. Running them writes into their recorded analysis folders; use an isolated copy when reproducing so the saved evidence remains preserved. This report reads those existing results and does not rerun either analysis.
 
-Earlier reports are retained: [first two models](LORA_RESULTS_0.6B_1.7B.md) and [earlier cross-model report](LORA_RESULTS_ALL_MODELS.md). Where wording differs, this consolidation distinguishes observed identity effects from unperformed support-loss diagnostics, treats the lookup and human retest as references rather than hard bounds, and labels both supplementary statistical workflows.
+The earlier cross-model report is retained: [LORA_RESULTS_ALL_MODELS.md](LORA_RESULTS_ALL_MODELS.md). Where wording differs, this consolidation distinguishes observed identity effects from unperformed support-loss diagnostics, treats the lookup and human retest as references rather than hard bounds, and labels both supplementary statistical workflows.
