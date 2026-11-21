@@ -1,0 +1,15 @@
+{
+  "protocol": "twin2k_v6_per_column_adapter",
+  "scoring_version": "corrected_official_anchor_pooling_parser_v6",
+  "vendored_core_sha256": "9f214d54f584ed0b3c60efe63442a45de1d89c28697d9937cdca2751e23def01",
+  "dataset_repo": "LLM-Digital-Twin/Twin-2K-500",
+  "dataset_revision": "f883165a3026fde855dfd448e0cd16443ab257b6",
+  "participant_aggregation": "equal-weight mean of 17 task means",
+  "cohort_aggregation": "equal-weight mean across participants",
+  "cot_final_response": false,
+  "bootstrap": {
+    "method": "participant bootstrap percentile CI",
+    "n_boot": 10000,
+    "seed": 42
+  }
+}

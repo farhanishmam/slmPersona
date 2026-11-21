@@ -1,0 +1,39 @@
+condition,qid,raw,parser_valid,count
+Empty,QID171,Disagree a little,True,735
+Empty,QID172,Agree a little,True,672
+Empty,QID173,Agree a little,True,651
+Empty,QID174,Agree strongly,True,735
+Empty,QID175,Agree strongly,True,672
+Empty,QID176,Agree strongly,True,651
+Empty,QID177,somewhat likely,True,735
+Empty,QID178,somewhat likely,True,672
+Empty,QID179,somewhat likely,True,651
+Full,QID171,Agree a little,True,386
+Full,QID171,Agree strongly,True,307
+Full,QID171,agree a little,True,27
+Full,QID171,agree strongly,True,13
+Full,QID171,I would find a game that had a 7/36 chance of winning $9 and a 29/36 chance of winning nothing extremely attractive.,True,2
+Full,QID172,Agree a little,True,538
+Full,QID172,Agree strongly,True,90
+Full,QID172,agree a little,True,39
+Full,QID172,I would find a game that had a 7/36 chance of winning $9 and a 29/36 chance of losing $0.05 extremely attractive.,True,3
+Full,QID172,agree strongly,True,2
+Full,QID173,Agree a little,True,504
+Full,QID173,Agree strongly,True,102
+Full,QID173,agree a little,True,36
+Full,QID173,agree strongly,True,7
+Full,QID173,I would find a game that had a 7/36 chance of winning $9 and a 29/36 chance of losing $0.25 extremely attractive.,True,2
+Full,QID174,I would be supportive of this requirement.,True,734
+Full,QID174,Agree strongly,True,1
+Full,QID175,I would be supportive of this requirement.,True,671
+Full,QID175,supportive of this requirement,True,1
+Full,QID176,I would be supportive of this requirement.,True,648
+Full,QID176,Agree strongly,True,2
+Full,QID176,Supportive of the requirement.,True,1
+Full,QID177,likely,True,722
+Full,QID177,unlikely,True,9
+Full,QID177,somewhat likely,True,4
+Full,QID178,likely,True,671
+Full,QID178,unlikely,True,1
+Full,QID179,likely,True,648
+Full,QID179,unlikely,True,3

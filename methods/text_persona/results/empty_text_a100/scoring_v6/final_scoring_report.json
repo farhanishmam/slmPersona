@@ -1,0 +1,22 @@
+{
+  "completed_utc": "2026-10-19T00:35:27.352124+00:00",
+  "status": "complete",
+  "protocol": "twin2k_four_model_empty_a100_frozen_v6_scoring_v1",
+  "scoring_version": "corrected_official_anchor_pooling_parser_v6",
+  "dataset_revision": "f883165a3026fde855dfd448e0cd16443ab257b6",
+  "models": [
+    "qwen3_06b",
+    "qwen3_17b",
+    "qwen3_4b",
+    "qwen3_8b"
+  ],
+  "n_participants_each": 2058,
+  "bootstrap_replicates": 10000,
+  "bootstrap_seed": 42,
+  "frozen_function_source_sha256": "d863015c470d07a43ae9d4f70927c08ee7fdf6826568f7d73457ac3d46a7c9f2",
+  "outputs": {
+    "overall": "/content/drive/MyDrive/twin2k-baselines/outputs/empty_text_a100/scoring_v6/all_models_empty_v6_overall.csv",
+    "tasks": "/content/drive/MyDrive/twin2k-baselines/outputs/empty_text_a100/scoring_v6/all_models_empty_v6_tasks.csv",
+    "pairwise": "/content/drive/MyDrive/twin2k-baselines/outputs/empty_text_a100/scoring_v6/all_models_empty_v6_pairwise.csv"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "protocol": "same-question stranger expectation, V6 scorer",
+  "human_retest": {
+    "accuracy_pct": 81.73166441179647,
+    "accuracy_R_pct": 81.73131617252109,
+    "stranger_R_pct": 68.4086417323283,
+    "fields_R": 192700,
+    "iota_pp": 13.322674440192785
+  },
+  "dataset_revision": "f883165a3026fde855dfd448e0cd16443ab257b6",
+  "stranger_score_check_pairs_per_run": 20000
+}

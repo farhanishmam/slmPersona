@@ -1,0 +1,46 @@
+{
+  "completed_utc": "2026-10-19T00:13:40.785663+00:00",
+  "status": "complete",
+  "model_key": "qwen3_06b",
+  "model": "Qwen/Qwen3-0.6B",
+  "model_revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+  "dataset_revision": "f883165a3026fde855dfd448e0cd16443ab257b6",
+  "condition": "Empty",
+  "scoring_version": "corrected_official_anchor_pooling_parser_v6",
+  "frozen_function_source_sha256": "d863015c470d07a43ae9d4f70927c08ee7fdf6826568f7d73457ac3d46a7c9f2",
+  "generation_file_sha256": "8a5a8a2f9f6b586a34ac1bd75fa29bdf076bfbefcea20b3161ebcf5df13c6387",
+  "n_participants": 2058,
+  "participant_request_assignments": 129654,
+  "unique_requests": 482,
+  "preflight_request_qid_pairs": 17474,
+  "mean_model_accuracy": 0.5687798008092126,
+  "mean_human_accuracy": 0.8173166441179647,
+  "human_relative_accuracy": 0.6959111929294318,
+  "bootstrap": {
+    "replicates": 10000,
+    "seed": 42,
+    "unit": "participant",
+    "model_accuracy_ci95": [
+      0.5656334766446262,
+      0.5719260747949974
+    ],
+    "human_accuracy_ci95": [
+      0.8142056578186829,
+      0.8203202416283973
+    ],
+    "human_relative_accuracy_ci95": [
+      0.6911561146267113,
+      0.7008214265561299
+    ]
+  },
+  "integrity": {
+    "participants": true,
+    "pid_set": true,
+    "tasks_per_participant": true,
+    "missing_fields": true,
+    "extra_fields": true,
+    "invalid_questions": true,
+    "invalid_rows": true
+  },
+  "elapsed_seconds": 190.00774308199993
+}

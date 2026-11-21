@@ -1,0 +1,256 @@
+{
+  "completed_utc": "2026-11-21T02:42:36.497060+00:00",
+  "status": "complete",
+  "protocol": "twin2k_summary_a100_v3_paper_analysis_v1",
+  "bootstrap": {
+    "replicates": 10000,
+    "seed": 42,
+    "unit": "participant",
+    "paired": true
+  },
+  "main_contrasts": [
+    {
+      "model_key": "06b",
+      "model_label": "Qwen3-0.6B",
+      "left": "Grounded",
+      "right": "Summary per-field",
+      "n": 2058,
+      "estimate": 0.050801029270438336,
+      "estimate_pp": 5.080102927043834,
+      "ci95_low_pp": 4.589368327469877,
+      "ci95_high_pp": 5.560783159196219,
+      "bootstrap_replicates": 10000,
+      "bootstrap_seed": 42,
+      "inference_role": "paired same-campaign contrast"
+    },
+    {
+      "model_key": "17b",
+      "model_label": "Qwen3-1.7B",
+      "left": "Grounded",
+      "right": "Summary per-field",
+      "n": 2058,
+      "estimate": -0.026043099779594386,
+      "estimate_pp": -2.6043099779594385,
+      "ci95_low_pp": -2.953802179602,
+      "ci95_high_pp": -2.260211953829151,
+      "bootstrap_replicates": 10000,
+      "bootstrap_seed": 42,
+      "inference_role": "paired same-campaign contrast"
+    },
+    {
+      "model_key": "4b",
+      "model_label": "Qwen3-4B",
+      "left": "Grounded",
+      "right": "Summary per-field",
+      "n": 2058,
+      "estimate": -0.0249042521770613,
+      "estimate_pp": -2.49042521770613,
+      "ci95_low_pp": -2.809340748204044,
+      "ci95_high_pp": -2.163090236094438,
+      "bootstrap_replicates": 10000,
+      "bootstrap_seed": 42,
+      "inference_role": "paired same-campaign contrast"
+    },
+    {
+      "model_key": "8b",
+      "model_label": "Qwen3-8B",
+      "left": "Grounded",
+      "right": "Summary per-field",
+      "n": 2058,
+      "estimate": 0.00465752967853808,
+      "estimate_pp": 0.46575296785380804,
+      "ci95_low_pp": 0.04661529294257411,
+      "ci95_high_pp": 0.875564388453794,
+      "bootstrap_replicates": 10000,
+      "bootstrap_seed": 42,
+      "inference_role": "paired same-campaign contrast"
+    }
+  ],
+  "format_contrasts": [
+    {
+      "model_key": "06b",
+      "model_label": "Qwen3-0.6B",
+      "left": "Summary per-field",
+      "right": "Summary per-question",
+      "n": 2058,
+      "estimate": -0.031182377712989956,
+      "estimate_pp": -3.1182377712989955,
+      "ci95_low_pp": -3.5836390310092288,
+      "ci95_high_pp": -2.654363638312468,
+      "bootstrap_replicates": 10000,
+      "bootstrap_seed": 42,
+      "inference_role": "paired same-campaign contrast"
+    },
+    {
+      "model_key": "17b",
+      "model_label": "Qwen3-1.7B",
+      "left": "Summary per-field",
+      "right": "Summary per-question",
+      "n": 2058,
+      "estimate": 0.045450869236583535,
+      "estimate_pp": 4.545086923658354,
+      "ci95_low_pp": 4.249411963197979,
+      "ci95_high_pp": 4.8452828512357335,
+      "bootstrap_replicates": 10000,
+      "bootstrap_seed": 42,
+      "inference_role": "paired same-campaign contrast"
+    },
+    {
+      "model_key": "4b",
+      "model_label": "Qwen3-4B",
+      "left": "Summary per-field",
+      "right": "Summary per-question",
+      "n": 2058,
+      "estimate": 0.02619847145207289,
+      "estimate_pp": 2.619847145207289,
+      "ci95_low_pp": 2.3394718085646953,
+      "ci95_high_pp": 2.895820713205917,
+      "bootstrap_replicates": 10000,
+      "bootstrap_seed": 42,
+      "inference_role": "paired same-campaign contrast"
+    },
+    {
+      "model_key": "8b",
+      "model_label": "Qwen3-8B",
+      "left": "Summary per-field",
+      "right": "Summary per-question",
+      "n": 2058,
+      "estimate": -0.03033006853535066,
+      "estimate_pp": -3.033006853535066,
+      "ci95_low_pp": -3.3741676869160373,
+      "ci95_high_pp": -2.6873009005189386,
+      "bootstrap_replicates": 10000,
+      "bootstrap_seed": 42,
+      "inference_role": "paired same-campaign contrast"
+    }
+  ],
+  "provisional_summary_empty": [
+    {
+      "model_key": "06b",
+      "model_label": "Qwen3-0.6B",
+      "left": "Summary per-question",
+      "right": "Empty",
+      "n": 2058,
+      "estimate": 0.016687071654058444,
+      "estimate_pp": 1.6687071654058445,
+      "ci95_low_pp": 1.503077941494058,
+      "ci95_high_pp": 1.836066101043592,
+      "bootstrap_replicates": 10000,
+      "bootstrap_seed": 42,
+      "inference_role": "provisional mixed-codebase contrast"
+    },
+    {
+      "model_key": "17b",
+      "model_label": "Qwen3-1.7B",
+      "left": "Summary per-question",
+      "right": "Empty",
+      "n": 2058,
+      "estimate": -0.026614201236049965,
+      "estimate_pp": -2.6614201236049966,
+      "ci95_low_pp": -2.953304131176279,
+      "ci95_high_pp": -2.3741094771241817,
+      "bootstrap_replicates": 10000,
+      "bootstrap_seed": 42,
+      "inference_role": "provisional mixed-codebase contrast"
+    },
+    {
+      "model_key": "4b",
+      "model_label": "Qwen3-4B",
+      "left": "Summary per-question",
+      "right": "Empty",
+      "n": 2058,
+      "estimate": -0.008146482402484799,
+      "estimate_pp": -0.8146482402484799,
+      "ci95_low_pp": -0.9815454316647287,
+      "ci95_high_pp": -0.6449902818270162,
+      "bootstrap_replicates": 10000,
+      "bootstrap_seed": 42,
+      "inference_role": "provisional mixed-codebase contrast"
+    },
+    {
+      "model_key": "8b",
+      "model_label": "Qwen3-8B",
+      "left": "Summary per-question",
+      "right": "Empty",
+      "n": 2058,
+      "estimate": 0.0015188011712621594,
+      "estimate_pp": 0.15188011712621594,
+      "ci95_low_pp": -0.02526624935688523,
+      "ci95_high_pp": 0.3290200604051145,
+      "bootstrap_replicates": 10000,
+      "bootstrap_seed": 42,
+      "inference_role": "provisional mixed-codebase contrast"
+    }
+  ],
+  "accuracy_table": [
+    {
+      "model_key": "06b",
+      "model_label": "Qwen3-0.6B",
+      "historical_summary_percent": 55.36,
+      "Grounded": 60.508552402071935,
+      "Summary per-field": 55.42844947502811,
+      "Summary per-question": 58.5466872463271,
+      "Empty": 56.87798008092126,
+      "new_perfield_minus_historical_pp": 0.06844947502811038
+    },
+    {
+      "model_key": "17b",
+      "model_label": "Qwen3-1.7B",
+      "historical_summary_percent": 61.99,
+      "Grounded": 59.47626066299536,
+      "Summary per-field": 62.080570640954804,
+      "Summary per-question": 57.535483717296444,
+      "Empty": 60.19690384090144,
+      "new_perfield_minus_historical_pp": 0.09057064095480172
+    },
+    {
+      "model_key": "4b",
+      "model_label": "Qwen3-4B",
+      "historical_summary_percent": 68.01,
+      "Grounded": 65.35417293901688,
+      "Summary per-field": 67.84459815672301,
+      "Summary per-question": 65.22475101151572,
+      "Empty": 66.0393992517642,
+      "new_perfield_minus_historical_pp": -0.16540184327699592
+    },
+    {
+      "model_key": "8b",
+      "model_label": "Qwen3-8B",
+      "historical_summary_percent": 62.47,
+      "Grounded": 62.94593519947661,
+      "Summary per-field": 62.480182231622805,
+      "Summary per-question": 65.51318908515786,
+      "Empty": 65.36130896803168,
+      "new_perfield_minus_historical_pp": 0.010182231622806626
+    }
+  ],
+  "task_level_role": "descriptive only",
+  "historical_comparison_role": "same-condition cross-environment noise-floor marker; unpaired",
+  "summary_empty_caution": "provisional mixed-codebase contrast unless a separate environment audit establishes compatibility",
+  "checks": [
+    {
+      "check": "all_expected_runs_loaded",
+      "passed": true
+    },
+    {
+      "check": "main_contrasts_present",
+      "passed": true
+    },
+    {
+      "check": "bootstrap_frozen",
+      "passed": true
+    },
+    {
+      "check": "task_results_descriptive_only",
+      "passed": true
+    },
+    {
+      "check": "summary_empty_marked_provisional",
+      "passed": true
+    },
+    {
+      "check": "pdf_fonts_valid",
+      "passed": true
+    }
+  ]
+}

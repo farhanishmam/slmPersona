@@ -1,0 +1,7 @@
+{
+  "original_run": "qwen3-1.7b_persona_summary_zero_shot_20260827",
+  "repair_run": "qwen3-1.7b_persona_summary_zero_shot_twin2k-matrixfix-zero-20260908",
+  "original_raw_sha256": "0514eec91a757020e71ed65471ba76146a02764c573dcac6240f29157de5ea78",
+  "repair_raw_sha256": "d351c63bf4652ccb16db95fc7c8877b75c715cd6ddf665564a0b50a3642e610d",
+  "note": "Costs remain in source runs; merged output did not incur inference costs"
+}

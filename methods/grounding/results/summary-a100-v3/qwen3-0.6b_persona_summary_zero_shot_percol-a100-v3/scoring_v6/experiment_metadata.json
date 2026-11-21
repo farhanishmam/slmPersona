@@ -1,0 +1,72 @@
+{
+  "experiment_name": "Qwen3-0.6B Twin2K persona_summary_zero_shot",
+  "run_id": "qwen3-0.6b_persona_summary_zero_shot_percol-a100-v3",
+  "condition": "persona_summary_zero_shot",
+  "created_utc": "2026-11-20T17:14:18.864826+00:00",
+  "model_label": "Qwen3-0.6B",
+  "model": "Qwen/Qwen3-0.6B",
+  "dataset_repo": "LLM-Digital-Twin/Twin-2K-500",
+  "dataset_revision": "f883165a3026fde855dfd448e0cd16443ab257b6",
+  "full_cohort_n": 2058,
+  "n_participants": 2058,
+  "complete_cohort": true,
+  "target_truth": "wave4_Q_wave1_3_A",
+  "human_retest": "wave4_Q_wave4_A",
+  "temperature": 0.0,
+  "scoring": "Twin2K released-evaluator-aligned field scoring and equal-weight 17-task participant mean",
+  "scoring_version": "corrected_official_anchor_pooling_parser_v6",
+  "anchoring_rule": "Pool held-out Wave1-3 values for QID164/QID166 and QID168/QID170 separately across all 2,058 participants; use pooled 10th-90th percentile thresholds; threshold ties map to the lower decile.",
+  "mean_model_accuracy": 0.5542844947502811,
+  "mean_human_accuracy": 0.8173166441179647,
+  "human_relative_accuracy": 0.67817595388438,
+  "bootstrap_ci": {
+    "n_boot": 10000,
+    "seed": 42,
+    "model_accuracy_ci95": [
+      0.5512425323303924,
+      0.5573351003496636
+    ],
+    "human_accuracy_ci95": [
+      0.8142056578186829,
+      0.8203202416283973
+    ],
+    "relative_accuracy_ci95": [
+      0.6737822491691746,
+      0.6826203349869886
+    ]
+  },
+  "coverage": {
+    "scored_fields": 193464,
+    "zero_credit_unconvertible_fields": 13710,
+    "invalid_question_objects": 13710,
+    "participants_with_missing_fields": 1385,
+    "duplicate_replies_in_raw_jsonl": 0,
+    "replies_outside_participant_questions": 0
+  },
+  "adaptation": {
+    "elicitation": "per_column",
+    "parser_input": "one reply per scored column (Jay: one reply per question)",
+    "cot_final_response": false,
+    "unparseable_rule": "zero credit"
+  },
+  "vendored_core_sha256": "9f214d54f584ed0b3c60efe63442a45de1d89c28697d9937cdca2751e23def01",
+  "environment": {
+    "backend": "vllm",
+    "elicitation": "per_column",
+    "dtype": "float16",
+    "model_revision": null,
+    "git_commit": "f424ceee5f6f5bd6fc1e6a25775a169cdd46a2db",
+    "fingerprint": {
+      "git_commit": "f424ceee5f6f5bd6fc1e6a25775a169cdd46a2db",
+      "gpu": [
+        "NVIDIA A100-SXM4-40GB"
+      ],
+      "packages": {
+        "torch": "2.13.0",
+        "transformers": "5.16.1",
+        "vllm": "0.27.1"
+      },
+      "python": "3.12"
+    }
+  }
+}

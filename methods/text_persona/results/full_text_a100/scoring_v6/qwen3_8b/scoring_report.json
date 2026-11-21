@@ -1,0 +1,65 @@
+{
+  "completed_utc": "2026-10-30T17:27:57.095395+00:00",
+  "status": "complete",
+  "protocol": "twin2k_qwen3_full_text_a100_vs_empty_frozen_v6_v4",
+  "model_key": "qwen3_8b",
+  "model": "Qwen/Qwen3-8B",
+  "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+  "dataset_revision": "f883165a3026fde855dfd448e0cd16443ab257b6",
+  "scoring_version": "corrected_official_anchor_pooling_parser_v6",
+  "frozen_scorer_core_sha256": "00c917dcc029ab011e81bead0eb54db7c876cf8f64a6dbc97ce77b30862dbf3d",
+  "n_participants": 2058,
+  "bootstrap": {
+    "replicates": 10000,
+    "seed": 42,
+    "unit": "participant",
+    "paired": true,
+    "full_accuracy": 0.6618136810279668,
+    "full_accuracy_ci95": [
+      0.6588323170141073,
+      0.6647838480233363
+    ],
+    "empty_accuracy": 0.6536130896803167,
+    "full_minus_empty": 0.008200591347650157,
+    "full_minus_empty_pp": 0.8200591347650157,
+    "full_minus_empty_ci95": [
+      0.005545257428368158,
+      0.010903213864911028
+    ],
+    "full_minus_empty_ci95_pp": [
+      0.5545257428368158,
+      1.0903213864911028
+    ]
+  },
+  "human_accuracy": 0.8173166441179647,
+  "human_participant_csv_roundtrip_tolerance": 1e-12,
+  "human_participant_max_abs_difference": 1.1102230246251565e-16,
+  "strict_parser_coverage_passed": true,
+  "task_level_role": "descriptive only",
+  "format_diagnostic_role": "diagnostic only; official frozen-v6 scores unchanged",
+  "full_generation_artifacts": {
+    "root": "/content/drive/MyDrive/twin2k-vector-qualification/artifacts/full_text_persona_qwen3_8b_a100_zero_path/v1",
+    "generation_report": "/content/drive/MyDrive/twin2k-vector-qualification/artifacts/full_text_persona_qwen3_8b_a100_zero_path/v1/reports/final_raw_generation_report.json",
+    "generation_protocol": "twin2k_qwen3_8b_full_text_a100_exact_zero_path_v1",
+    "generation_protocol_sha256": "c90a01a2a659204b9dfeb8545b9970d4629a35362e406021eb11fb1f5f0c21cb",
+    "assignment_file": "/content/drive/MyDrive/twin2k-vector-qualification/artifacts/full_text_persona_qwen3_8b_a100_zero_path/v1/protocol/frozen_full_text_participant_requests_129654.parquet",
+    "assignment_sha256": "6256c158920364400db8f5614ba12f179981e65db10ae7781d4d1fc13e315221",
+    "shard_index": "/content/drive/MyDrive/twin2k-vector-qualification/artifacts/full_text_persona_qwen3_8b_a100_zero_path/v1/reports/raw_generation_shard_index.csv",
+    "shard_index_sha256": "45359f93cc06ee1f3285ccf740512cd854cf37fbf5bbeb232c8c42fa5df37390",
+    "generation_audit_mode": "qualified_prefix_cache_plus_exact_zero_audits",
+    "assignment_crosschecked_fields": [
+      "request_id",
+      "qid",
+      "question_type",
+      "block_index",
+      "question_index",
+      "persona_sha256",
+      "prompt_sha256",
+      "prompt_char_count",
+      "max_new_tokens"
+    ],
+    "assignment_unavailable_optional_fields": [
+      "prompt_token_count"
+    ]
+  }
+}

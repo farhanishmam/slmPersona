@@ -1,0 +1,64 @@
+{
+  "completed_utc": "2026-10-30T17:10:04.297497+00:00",
+  "status": "complete",
+  "protocol": "twin2k_qwen3_full_text_a100_vs_empty_frozen_v6_v4",
+  "model_key": "qwen3_06b",
+  "model": "Qwen/Qwen3-0.6B",
+  "model_revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+  "dataset_revision": "f883165a3026fde855dfd448e0cd16443ab257b6",
+  "scoring_version": "corrected_official_anchor_pooling_parser_v6",
+  "frozen_scorer_core_sha256": "00c917dcc029ab011e81bead0eb54db7c876cf8f64a6dbc97ce77b30862dbf3d",
+  "n_participants": 2058,
+  "bootstrap": {
+    "replicates": 10000,
+    "seed": 42,
+    "unit": "participant",
+    "paired": true,
+    "full_accuracy": 0.5922633656637257,
+    "full_accuracy_ci95": [
+      0.5892649695195539,
+      0.5952870743932495
+    ],
+    "empty_accuracy": 0.5687798008092126,
+    "full_minus_empty": 0.023483564854513243,
+    "full_minus_empty_pp": 2.3483564854513244,
+    "full_minus_empty_ci95": [
+      0.02195496718528682,
+      0.024982969417925906
+    ],
+    "full_minus_empty_ci95_pp": [
+      2.195496718528682,
+      2.4982969417925904
+    ]
+  },
+  "human_accuracy": 0.8173166441179647,
+  "human_participant_csv_roundtrip_tolerance": 1e-12,
+  "human_participant_max_abs_difference": 1.1102230246251565e-16,
+  "strict_parser_coverage_passed": true,
+  "task_level_role": "descriptive only",
+  "format_diagnostic_role": "diagnostic only; official frozen-v6 scores unchanged",
+  "full_generation_artifacts": {
+    "root": "/content/drive/MyDrive/twin2k-baselines/outputs/full_text_a100/qwen3_06b",
+    "generation_report": "/content/drive/MyDrive/twin2k-baselines/outputs/full_text_a100/qwen3_06b/reports/final_generation_report.json",
+    "generation_protocol": "twin2k_qwen3_full_text_a100_stock_vllm_v1",
+    "generation_protocol_sha256": "9be35e8519d9a7106e24d99dad69898a579b5dbfc6c3525096791fcf3f514202",
+    "assignment_file": "/content/drive/MyDrive/twin2k-baselines/outputs/full_text_a100/qwen3_06b/protocol/full_text_participant_requests_129654.parquet",
+    "assignment_sha256": "92be14b312e6739a7200c21d301564e01e486fce2b281738aa93f78cf3eb3e34",
+    "shard_index": "/content/drive/MyDrive/twin2k-baselines/outputs/full_text_a100/qwen3_06b/reports/raw_generation_shard_index.csv",
+    "shard_index_sha256": "8d9e4988e1ffad2f8fb6bb309a4d691d9810b3e928292a238e940750c66a5d1d",
+    "generation_audit_mode": "standard_long_prompt_audit",
+    "assignment_crosschecked_fields": [
+      "request_id",
+      "qid",
+      "question_type",
+      "block_index",
+      "question_index",
+      "persona_sha256",
+      "prompt_sha256",
+      "prompt_char_count",
+      "max_new_tokens",
+      "prompt_token_count"
+    ],
+    "assignment_unavailable_optional_fields": []
+  }
+}
