@@ -1,0 +1,341 @@
+condition,size,task,accuracy_percent
+Empty,0.6B,Absolute vs relative savings,54.08163265306123
+Empty,0.6B,Allais,56.268221574344025
+Empty,0.6B,Anchoring,58.18756073858115
+Empty,0.6B,Base rate,76.64625850340137
+Empty,0.6B,Conjunction,67.31130547457079
+Empty,0.6B,Dominator neglect,36.05442176870748
+Empty,0.6B,False consensus,61.4456511175899
+Empty,0.6B,Framing,64.45092322643343
+Empty,0.6B,Less is more,49.583738257207635
+Empty,0.6B,Myside bias,77.06511175898932
+Empty,0.6B,Omission bias,49.83803045027535
+Empty,0.6B,Outcome bias,84.45092322643343
+Empty,0.6B,Pricing,43.05272108843537
+Empty,0.6B,Probability matching,36.835114998380305
+Empty,0.6B,Risk-benefit nonseparability,65.13909135082604
+Empty,0.6B,Sunk cost,36.13702623906705
+Empty,0.6B,WTA/WTP,50.37792894935752
+Full,0.6B,Absolute vs relative savings,54.08163265306123
+Full,0.6B,Allais,56.219630709426625
+Full,0.6B,Anchoring,51.82755641939315
+Full,0.6B,Base rate,76.6997084548105
+Full,0.6B,Conjunction,67.32426303854875
+Full,0.6B,Dominator neglect,36.05442176870748
+Full,0.6B,False consensus,53.55021865889212
+Full,0.6B,Framing,64.41205053449951
+Full,0.6B,Less is more,61.77113702623907
+Full,0.6B,Myside bias,77.52186588921283
+Full,0.6B,Omission bias,49.83803045027535
+Full,0.6B,Outcome bias,84.0945902170392
+Full,0.6B,Pricing,42.9944120505345
+Full,0.6B,Probability matching,47.92031098153547
+Full,0.6B,Risk-benefit nonseparability,67.61317622287011
+Full,0.6B,Sunk cost,64.56025267249757
+Full,0.6B,WTA/WTP,50.41572184429328
+Empty,1.7B,Absolute vs relative savings,54.08163265306123
+Empty,1.7B,Allais,56.268221574344025
+Empty,1.7B,Anchoring,58.78684807256236
+Empty,1.7B,Base rate,76.64625850340137
+Empty,1.7B,Conjunction,78.06284418529317
+Empty,1.7B,Dominator neglect,36.05442176870748
+Empty,1.7B,False consensus,70.01061710398446
+Empty,1.7B,Framing,52.925170068027214
+Empty,1.7B,Less is more,63.743116294136705
+Empty,1.7B,Myside bias,52.691933916423714
+Empty,1.7B,Omission bias,49.83803045027535
+Empty,1.7B,Outcome bias,84.45092322643343
+Empty,1.7B,Pricing,43.05272108843537
+Empty,1.7B,Probability matching,75.97667638483965
+Empty,1.7B,Risk-benefit nonseparability,66.7810576611597
+Empty,1.7B,Sunk cost,70.47619047619048
+Empty,1.7B,WTA/WTP,33.50070186804881
+Full,1.7B,Absolute vs relative savings,54.08163265306123
+Full,1.7B,Allais,56.268221574344025
+Full,1.7B,Anchoring,51.88694525429221
+Full,1.7B,Base rate,74.5242954324587
+Full,1.7B,Conjunction,68.28312277291869
+Full,1.7B,Dominator neglect,63.94557823129252
+Full,1.7B,False consensus,60.02563168124393
+Full,1.7B,Framing,52.925170068027214
+Full,1.7B,Less is more,67.43602202785875
+Full,1.7B,Myside bias,68.600583090379
+Full,1.7B,Omission bias,49.72465176546809
+Full,1.7B,Outcome bias,83.252348558471
+Full,1.7B,Pricing,43.05272108843537
+Full,1.7B,Probability matching,75.97667638483965
+Full,1.7B,Risk-benefit nonseparability,61.49376417233561
+Full,1.7B,Sunk cost,70.69241982507289
+Full,1.7B,WTA/WTP,72.51916639671741
+Empty,4B,Absolute vs relative savings,54.08163265306123
+Empty,4B,Allais,36.68610301263362
+Empty,4B,Anchoring,57.248137350178176
+Empty,4B,Base rate,80.47813411078717
+Empty,4B,Conjunction,70.66731454486556
+Empty,4B,Dominator neglect,63.94557823129252
+Empty,4B,False consensus,71.42101554907677
+Empty,4B,Framing,52.925170068027214
+Empty,4B,Less is more,74.69387755102042
+Empty,4B,Myside bias,79.0281827016521
+Empty,4B,Omission bias,71.73631357304828
+Empty,4B,Outcome bias,70.31098153547133
+Empty,4B,Pricing,44.36953352769679
+Empty,4B,Probability matching,75.97667638483965
+Empty,4B,Risk-benefit nonseparability,74.0474165856819
+Empty,4B,Sunk cost,75.88192419825074
+Empty,4B,WTA/WTP,69.34996220710507
+Full,4B,Absolute vs relative savings,54.08163265306123
+Full,4B,Allais,46.84159378036929
+Full,4B,Anchoring,59.48871612136919
+Full,4B,Base rate,82.055879494655
+Full,4B,Conjunction,61.38645934564302
+Full,4B,Dominator neglect,63.94557823129252
+Full,4B,False consensus,73.41768707482993
+Full,4B,Framing,53.06122448979592
+Full,4B,Less is more,44.05004859086492
+Full,4B,Myside bias,77.20116618075802
+Full,4B,Omission bias,71.37998056365403
+Full,4B,Outcome bias,66.02688694525429
+Full,4B,Pricing,43.72691933916424
+Full,4B,Probability matching,75.97667638483965
+Full,4B,Risk-benefit nonseparability,76.6642371234208
+Full,4B,Sunk cost,71.1977648202138
+Full,4B,WTA/WTP,68.6372961883166
+Empty,8B,Absolute vs relative savings,54.08163265306123
+Empty,8B,Allais,36.68610301263362
+Empty,8B,Anchoring,64.30461073318216
+Empty,8B,Base rate,76.64625850340137
+Empty,8B,Conjunction,69.33592484612893
+Empty,8B,Dominator neglect,63.94557823129252
+Empty,8B,False consensus,68.68486394557823
+Empty,8B,Framing,52.925170068027214
+Empty,8B,Less is more,72.31130547457077
+Empty,8B,Myside bias,68.24101068999029
+Empty,8B,Omission bias,71.73631357304828
+Empty,8B,Outcome bias,84.45092322643343
+Empty,8B,Pricing,45.78838678328474
+Empty,8B,Probability matching,75.97667638483965
+Empty,8B,Risk-benefit nonseparability,72.78810333657273
+Empty,8B,Sunk cost,69.01846452866862
+Empty,8B,WTA/WTP,64.22092646582442
+Full,8B,Absolute vs relative savings,54.761904761904766
+Full,8B,Allais,56.07385811467445
+Full,8B,Anchoring,63.99956808120073
+Full,8B,Base rate,79.92031098153547
+Full,8B,Conjunction,73.4369938451571
+Full,8B,Dominator neglect,50.82604470359572
+Full,8B,False consensus,64.63666180758018
+Full,8B,Framing,52.91545189504373
+Full,8B,Less is more,71.6439909297052
+Full,8B,Myside bias,68.12439261418854
+Full,8B,Omission bias,67.89763524457403
+Full,8B,Outcome bias,84.45092322643343
+Full,8B,Pricing,45.95845481049563
+Full,8B,Probability matching,75.97667638483965
+Full,8B,Risk-benefit nonseparability,77.08333333333334
+Full,8B,Sunk cost,74.17638483965014
+Full,8B,WTA/WTP,63.70262390670553
+Grounded,0.6B,Absolute vs relative savings,53.59572400388727
+Grounded,0.6B,Allais,49.12536443148688
+Grounded,0.6B,Anchoring,63.10603606521974
+Grounded,0.6B,Base rate,73.22834110787171
+Grounded,0.6B,Conjunction,57.5348234531908
+Grounded,0.6B,Dominator neglect,61.904761904761905
+Grounded,0.6B,False consensus,62.37640886783284
+Grounded,0.6B,Framing,64.24684159378037
+Grounded,0.6B,Less is more,56.79138321995465
+Grounded,0.6B,Myside bias,74.96598639455783
+Grounded,0.6B,Omission bias,70.89407191448007
+Grounded,0.6B,Outcome bias,83.79494655004859
+Grounded,0.6B,Pricing,43.13046647230321
+Grounded,0.6B,Probability matching,36.28765792031098
+Grounded,0.6B,Risk-benefit nonseparability,43.7307661159702
+Grounded,0.6B,Sunk cost,72.18901846452867
+Grounded,0.6B,WTA/WTP,61.74279235503726
+Grounded,1.7B,Absolute vs relative savings,51.02040816326531
+Grounded,1.7B,Allais,56.17103984450923
+Grounded,1.7B,Anchoring,69.34186372961884
+Grounded,1.7B,Base rate,69.37585034013605
+Grounded,1.7B,Conjunction,76.29737609329446
+Grounded,1.7B,Dominator neglect,39.74732750242954
+Grounded,1.7B,False consensus,62.771088435374146
+Grounded,1.7B,Framing,39.00874635568513
+Grounded,1.7B,Less is more,63.367346938775505
+Grounded,1.7B,Myside bias,59.78620019436346
+Grounded,1.7B,Omission bias,58.21185617103984
+Grounded,1.7B,Outcome bias,78.19080012957565
+Grounded,1.7B,Pricing,46.743197278911566
+Grounded,1.7B,Probability matching,71.89990281827016
+Grounded,1.7B,Risk-benefit nonseparability,64.31405895691611
+Grounded,1.7B,Sunk cost,67.72594752186589
+Grounded,1.7B,WTA/WTP,37.12342079689018
+Grounded,4B,Absolute vs relative savings,52.57531584062196
+Grounded,4B,Allais,57.87172011661808
+Grounded,4B,Anchoring,63.681027966742256
+Grounded,4B,Base rate,77.88581146744411
+Grounded,4B,Conjunction,67.73566569484937
+Grounded,4B,Dominator neglect,57.48299319727891
+Grounded,4B,False consensus,72.7849368318756
+Grounded,4B,Framing,53.17784256559768
+Grounded,4B,Less is more,68.30498866213152
+Grounded,4B,Myside bias,70.17492711370262
+Grounded,4B,Omission bias,58.730158730158735
+Grounded,4B,Outcome bias,80.60414642047294
+Grounded,4B,Pricing,48.65038872691934
+Grounded,4B,Probability matching,75.32231940395205
+Grounded,4B,Risk-benefit nonseparability,64.10856009070295
+Grounded,4B,Sunk cost,73.50340136054422
+Grounded,4B,WTA/WTP,68.42673577367455
+Grounded,8B,Absolute vs relative savings,52.96404275996112
+Grounded,8B,Allais,56.94849368318757
+Grounded,8B,Anchoring,66.43181081956592
+Grounded,8B,Base rate,73.33381924198251
+Grounded,8B,Conjunction,60.17168772270812
+Grounded,8B,Dominator neglect,51.36054421768708
+Grounded,8B,False consensus,71.86666666666667
+Grounded,8B,Framing,57.93974732750243
+Grounded,8B,Less is more,69.93845157110464
+Grounded,8B,Myside bias,69.02818270165209
+Grounded,8B,Omission bias,49.49789439585358
+Grounded,8B,Outcome bias,66.85293164885002
+Grounded,8B,Pricing,50.35957240038873
+Grounded,8B,Probability matching,66.30871396177518
+Grounded,8B,Risk-benefit nonseparability,73.54632329122126
+Grounded,8B,Sunk cost,73.52769679300292
+Grounded,8B,WTA/WTP,60.004319187992664
+PSII,0.6B,Absolute vs relative savings,53.44995140913508
+PSII,0.6B,Allais,49.902818270165206
+PSII,0.6B,Anchoring,50.74505992873339
+PSII,0.6B,Base rate,65.97359356440965
+PSII,0.6B,Conjunction,64.02980239714921
+PSII,0.6B,Dominator neglect,36.20019436345967
+PSII,0.6B,False consensus,36.250242954324534
+PSII,0.6B,Framing,61.27308066083544
+PSII,0.6B,Less is more,58.29689018464523
+PSII,0.6B,Myside bias,69.85422740524693
+PSII,0.6B,Omission bias,45.27048914804011
+PSII,0.6B,Outcome bias,76.57920310981518
+PSII,0.6B,Pricing,43.064868804664734
+PSII,0.6B,Probability matching,50.0226757369613
+PSII,0.6B,Risk-benefit nonseparability,57.95169258179451
+PSII,0.6B,Sunk cost,52.592322643343074
+PSII,0.6B,WTA/WTP,44.20149011985771
+PSII,1.7B,Absolute vs relative savings,54.033041788143834
+PSII,1.7B,Allais,56.02526724975704
+PSII,1.7B,Anchoring,53.806284418529394
+PSII,1.7B,Base rate,41.75301290321326
+PSII,1.7B,Conjunction,63.95853579527013
+PSII,1.7B,Dominator neglect,43.73177842565597
+PSII,1.7B,False consensus,65.64897959183689
+PSII,1.7B,Framing,53.13896987366374
+PSII,1.7B,Less is more,64.81616456106227
+PSII,1.7B,Myside bias,55.03401360544218
+PSII,1.7B,Omission bias,51.21477162293501
+PSII,1.7B,Outcome bias,78.9358600583087
+PSII,1.7B,Pricing,42.88994169096208
+PSII,1.7B,Probability matching,73.5698088759318
+PSII,1.7B,Risk-benefit nonseparability,56.44335114998384
+PSII,1.7B,Sunk cost,70.1506316812439
+PSII,1.7B,WTA/WTP,52.66709858546607
+PSII,4B,Absolute vs relative savings,51.16618075801748
+PSII,4B,Allais,31.729834791059286
+PSII,4B,Anchoring,56.18723679948164
+PSII,4B,Base rate,70.84509392614184
+PSII,4B,Conjunction,61.917719468739676
+PSII,4B,Dominator neglect,47.42468415937804
+PSII,4B,False consensus,63.3938289601555
+PSII,4B,Framing,48.30903790087458
+PSII,4B,Less is more,46.473113054745745
+PSII,4B,Myside bias,66.97764820213735
+PSII,4B,Omission bias,57.83932620667303
+PSII,4B,Outcome bias,60.123096857790934
+PSII,4B,Pricing,37.6154033041788
+PSII,4B,Probability matching,73.7900874635573
+PSII,4B,Risk-benefit nonseparability,60.40553126012306
+PSII,4B,Sunk cost,62.905733722060226
+PSII,4B,WTA/WTP,60.97613648634111
+PSII,8B,Absolute vs relative savings,50.34013605442177
+PSII,8B,Allais,33.09037900874635
+PSII,8B,Anchoring,60.66569484936828
+PSII,8B,Base rate,73.62934888241013
+PSII,8B,Conjunction,59.23226433430496
+PSII,8B,Dominator neglect,34.159378036929056
+PSII,8B,False consensus,64.63386783284744
+PSII,8B,Framing,48.08551992225447
+PSII,8B,Less is more,50.71428571428561
+PSII,8B,Myside bias,55.393586005830564
+PSII,8B,Omission bias,46.12892776158074
+PSII,8B,Outcome bias,56.527372853903685
+PSII,8B,Pricing,32.89480077745385
+PSII,8B,Probability matching,73.3641075477815
+PSII,8B,Risk-benefit nonseparability,63.25315840621963
+PSII,8B,Sunk cost,72.50850340136053
+PSII,8B,WTA/WTP,57.15905409782999
+Summary,0.6B,Absolute vs relative savings,45.96695821185617
+Summary,0.6B,Allais,43.731778425655975
+Summary,0.6B,Anchoring,55.080444876363245
+Summary,0.6B,Base rate,66.399416909621
+Summary,0.6B,Conjunction,72.90249433106577
+Summary,0.6B,Dominator neglect,36.054421768707485
+Summary,0.6B,False consensus,38.69783770651118
+Summary,0.6B,Framing,68.58114674441205
+Summary,0.6B,Less is more,47.99319727891156
+Summary,0.6B,Myside bias,54.791059280855194
+Summary,0.6B,Omission bias,58.22805312601231
+Summary,0.6B,Outcome bias,84.4185293164885
+Summary,0.6B,Pricing,56.96550048590865
+Summary,0.6B,Probability matching,24.387755102040813
+Summary,0.6B,Risk-benefit nonseparability,55.71246355685131
+Summary,0.6B,Sunk cost,60.46890184645287
+Summary,0.6B,WTA/WTP,71.90368210776374
+Summary,1.7B,Absolute vs relative savings,54.130223517978614
+Summary,1.7B,Allais,60.30126336248786
+Summary,1.7B,Anchoring,65.7056473383004
+Summary,1.7B,Base rate,59.544703595724
+Summary,1.7B,Conjunction,81.27632005183027
+Summary,1.7B,Dominator neglect,36.054421768707485
+Summary,1.7B,False consensus,65.69467930029155
+Summary,1.7B,Framing,69.10592808551993
+Summary,1.7B,Less is more,65.99530288305799
+Summary,1.7B,Myside bias,52.740524781341115
+Summary,1.7B,Omission bias,68.73987690314222
+Summary,1.7B,Outcome bias,75.20246193715582
+Summary,1.7B,Pricing,52.61175898931001
+Summary,1.7B,Probability matching,49.16261742792355
+Summary,1.7B,Risk-benefit nonseparability,55.81166990605766
+Summary,1.7B,Sunk cost,70.47619047619048
+Summary,1.7B,WTA/WTP,72.81611057121262
+Summary,4B,Absolute vs relative savings,54.47035957240038
+Summary,4B,Allais,63.16812439261419
+Summary,4B,Anchoring,65.27642803153007
+Summary,4B,Base rate,80.3639455782313
+Summary,4B,Conjunction,71.97926789763525
+Summary,4B,Dominator neglect,63.94557823129252
+Summary,4B,False consensus,75.73724489795917
+Summary,4B,Framing,52.925170068027214
+Summary,4B,Less is more,73.05960479429868
+Summary,4B,Myside bias,77.90087463556851
+Summary,4B,Omission bias,68.48072562358277
+Summary,4B,Outcome bias,79.83479105928085
+Summary,4B,Pricing,44.34037900874635
+Summary,4B,Probability matching,75.97667638483965
+Summary,4B,Risk-benefit nonseparability,71.17245707806933
+Summary,4B,Sunk cost,72.71379980563654
+Summary,4B,WTA/WTP,62.01274160457834
+Summary,8B,Absolute vs relative savings,53.692905733722064
+Summary,8B,Allais,43.731778425655975
+Summary,8B,Anchoring,65.59226865349315
+Summary,8B,Base rate,78.37366375121478
+Summary,8B,Conjunction,75.25105280207322
+Summary,8B,Dominator neglect,41.78814382896016
+Summary,8B,False consensus,77.55860058309038
+Summary,8B,Framing,48.72691933916424
+Summary,8B,Less is more,70.86329770003239
+Summary,8B,Myside bias,79.41690962099126
+Summary,8B,Omission bias,49.85422740524781
+Summary,8B,Outcome bias,84.19987042436021
+Summary,8B,Pricing,47.93002915451895
+Summary,8B,Probability matching,35.32069970845481
+Summary,8B,Risk-benefit nonseparability,70.46282798833819
+Summary,8B,Sunk cost,73.07337220602527
+Summary,8B,WTA/WTP,66.3265306122449

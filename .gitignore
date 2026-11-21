@@ -64,6 +64,9 @@ models/
 !/results/psii_check_holdout-mentor-psii-v1/
 !/results/paper_summary/
 !/results/a9_rectification/
+!/results/final_analysis_summary-a100-v3/
+/results/final_analysis_summary-a100-v3/*.zip
+!/results/qwen3-*_persona_summary_zero_shot_percol-a100-v3/
 /outputs/
 /reflections/
 /routing/
