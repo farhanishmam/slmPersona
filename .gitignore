@@ -17,7 +17,6 @@ twin2k_slm_results/
 generation_shards/
 unique_prompt_generations.json
 unique_prompt_manifest.csv
-participant_summary.csv
 field_scores.csv
 task_scores.csv
 experiment_metadata.json
@@ -48,7 +47,8 @@ models/
 !.env.example
 *.key
 
-# Participant data, raw runs and generated caches stay outside new commits.
+# Raw dataset files, raw runs and generated caches stay outside commits. Scored per-person
+# outputs (participant summaries, gzipped field scores) are committed: the paper releases them.
 /data
 /runs/
 /results/*
@@ -56,7 +56,7 @@ models/
 !/results/final_analysis/
 !/results/final_analysis_v6/
 # Compatibility links to committed aggregate campaigns (canonical files live
-# under methods/ and analysis/). Raw and per-person generated files stay ignored.
+# under methods/ and analysis/). Raw generations (raw.jsonl) stay ignored.
 !/results/colab-a100-v2/
 !/results/final_analysis_dev200-mentor-psii-v1/
 !/results/final_analysis_holdout-mentor-psii-v1/
@@ -76,7 +76,6 @@ models/
 **/field_scores.csv
 **/all_field_scores*.csv
 persona_generations*.json
-**/participant_summary.csv
 
 # Publish only the repair protocol, item selection, vector digests and aggregates.
 /repair/*
