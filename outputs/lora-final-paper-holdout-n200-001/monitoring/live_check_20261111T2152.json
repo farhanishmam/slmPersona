@@ -1,0 +1,22 @@
+{
+  "observed_via": "Colab terminal in Chrome",
+  "evaluation_updated_at": "2026-11-12T02:52:32.943054+00:00",
+  "runner_pid": 3769,
+  "evaluator_pid": 78700,
+  "model": "Qwen/Qwen3-0.6B",
+  "status": "running",
+  "condition": "personal",
+  "completed_requests": {"empty": 12600, "personal": 4473, "shuffled": 0},
+  "expected_requests_per_condition": 12600,
+  "completed_personal_fits": 200,
+  "base_score": {
+    "participants": 200,
+    "mean_model_accuracy": 0.5717191176470588,
+    "ci95": [0.5619314428104576, 0.5819043464052287],
+    "invalid_question_objects": 0,
+    "participants_with_missing_fields": 0
+  },
+  "diagnostic_conclusion": "No worker stall. Drive connector metadata was stale at the end of base generation; live Colab had published base scores and was generating personal responses.",
+  "recovery_actions": "None; no process termination, file move, source modification, or restart.",
+  "base_audit": "base_score_audit_20261111.json"
+}

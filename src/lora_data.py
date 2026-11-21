@@ -269,11 +269,20 @@ def prepare(rows: list[dict], out: Path | str, *, seed: int = 42, validation_fra
             max_context_chars: int = 6000, max_shared_train_examples: int | None = None,
             max_shared_validation_examples: int | None = None, source_hashes: dict | None = None,
             source_revision_verified: bool = False,
-            source_revision_evidence: str = "not_supplied") -> dict:
+            source_revision_evidence: str = "not_supplied", personal_pids: list[str] | None = None,
+            cohort_role: str = "evaluation", personal_only_evaluation: bool = False) -> dict:
     """Build from in-memory dataset records (also supports fixture-based tests)."""
     out = Path(out)
     if out.exists():
         raise FileExistsError(f"Refusing to overwrite bundle: {out}")
+    if cohort_role not in ("development", "evaluation"):
+        raise ValueError("Cohort role must be development or evaluation")
+    if cohort_role == "development" and personal_pids is None:
+        raise ValueError("Development bundles require explicit personal participant IDs")
+    if personal_only_evaluation and (cohort_role != "evaluation" or personal_pids is None):
+        raise ValueError("Personal-only evaluation requires an explicit evaluation cohort")
+    if personal_pids is not None and limit_test_participants is not None:
+        raise ValueError("Explicit personal participant IDs cannot be combined with a test participant cap")
     if max_context_questions < 1 or max_context_chars < 1 or not 0 < personal_validation_fraction < 1:
         raise ValueError("Invalid context budget or personal validation fraction")
     for cap in (limit_test_participants, max_shared_train_examples, max_shared_validation_examples):
@@ -283,11 +292,25 @@ def prepare(rows: list[dict], out: Path | str, *, seed: int = 42, validation_fra
     if len(people) != len(rows):
         raise ValueError("Duplicate participants")
     splits = participant_splits(list(people), seed, validation_fraction, test_fraction)
-    eval_pids = list(splits["test"])
-    random.Random(_seed(seed, "evaluation_pilot")).shuffle(eval_pids)
-    if limit_test_participants:
-        eval_pids = eval_pids[:limit_test_participants]
-    eval_pids.sort()
+    if personal_pids is not None:
+        if not isinstance(personal_pids, list) or not personal_pids:
+            raise ValueError("Personal participant IDs must be a nonempty JSON list")
+        eval_pids = [_pid(pid) for pid in personal_pids]
+        if len(eval_pids) != len(set(eval_pids)):
+            raise ValueError("Personal participant IDs must be unique")
+        unknown = set(eval_pids) - set(people)
+        if unknown:
+            raise ValueError(f"Unknown personal participant IDs: {sorted(unknown)}")
+        if (cohort_role == "evaluation" and not personal_only_evaluation
+                and not set(eval_pids) <= set(splits["test"])):
+            raise ValueError("Evaluation participant IDs must belong to the fixed test split")
+        eval_pids.sort()
+    else:
+        eval_pids = list(splits["test"])
+        random.Random(_seed(seed, "evaluation_pilot")).shuffle(eval_pids)
+        if limit_test_participants:
+            eval_pids = eval_pids[:limit_test_participants]
+        eval_pids.sort()
     excluded = set()
     for row in people.values():
         for name in ("wave4_Q_wave1_3_A", "wave4_Q_wave4_A"):
@@ -322,11 +345,13 @@ def prepare(rows: list[dict], out: Path | str, *, seed: int = 42, validation_fra
         random.Random(_seed(seed, pid, "personal_split")).shuffle(groups)
         n = max(1, int(len(groups) * personal_validation_fraction))
         personal_splits[pid] = {"validation": sorted(groups[:n]), "train": sorted(groups[n:])}
-    if any(not entries[pid] for key in ("train", "validation") for pid in splits[key]):
+    if not personal_only_evaluation and any(not entries[pid] for key in ("train", "validation") for pid in splits[key]):
         raise ValueError("A shared participant has no eligible training questions")
     out.mkdir(parents=True)
     counts = {}
     for split, cap in (("train", max_shared_train_examples), ("validation", max_shared_validation_examples)):
+        if personal_only_evaluation:
+            continue
         candidates = [(pid, index) for pid in splits[split] for index in range(len(entries[pid]))]
         random.Random(_seed(seed, "shared", split)).shuffle(candidates)
         if cap:
@@ -348,13 +373,14 @@ def prepare(rows: list[dict], out: Path | str, *, seed: int = 42, validation_fra
             allowed = set(groups[split])
             name = f"personal/{pid}/{split}.jsonl"
             counts[name] = _write_rows(out / name, (_example(pid, e) for e in entries[pid] if e["qid"] in allowed))
-    profiles = {pid: profile_for(entries[pid], pid, seed, max_context_questions, max_context_chars)
-                for pid in eval_pids}
-    if any(not text for text, _ in profiles.values()):
-        raise ValueError("Context budget produces an empty evaluation profile")
-    _write_json(out / "eval/pids.json", eval_pids)
-    _write_json(out / "eval/personas.json", {pid: text for pid, (text, _) in profiles.items()})
-    _write_json(out / "eval/profile_qids.json", {pid: qids for pid, (_, qids) in profiles.items()})
+    if cohort_role == "evaluation":
+        profiles = {pid: profile_for(entries[pid], pid, seed, max_context_questions, max_context_chars)
+                    for pid in eval_pids}
+        if any(not text for text, _ in profiles.values()):
+            raise ValueError("Context budget produces an empty evaluation profile")
+        _write_json(out / "eval/pids.json", eval_pids)
+        _write_json(out / "eval/personas.json", {pid: text for pid, (text, _) in profiles.items()})
+        _write_json(out / "eval/profile_qids.json", {pid: qids for pid, (_, qids) in profiles.items()})
     manifest = {
         "schema_version": SCHEMA_VERSION, "dataset_revision": DATASET_REVISION, "seed": seed,
         "source_revision_verified": source_revision_verified,
@@ -376,6 +402,37 @@ def prepare(rows: list[dict], out: Path | str, *, seed: int = 42, validation_fra
         ],
         "files": {str(p.relative_to(out)): hash_file(p) for p in sorted(out.rglob("*")) if p.is_file()},
     }
+    # Preserve the original default manifest byte-for-byte. Explicit cohorts
+    # carry their role and canonical selection identity; the legacy key
+    # evaluation_pids also supplies personal training targets to lora_train.
+    if personal_pids is not None:
+        manifest["cohort_role"] = cohort_role
+        manifest["participant_selection"] = {
+            "method": "explicit_personal_pids",
+            "pids_sha256": hashlib.sha256(json.dumps(eval_pids).encode()).hexdigest(),
+            "global_participant_splits_unchanged": True,
+        }
+    if cohort_role == "development":
+        manifest["deviations"] = [
+            item for item in manifest["deviations"]
+            if not item.startswith("Shared adapter has") and not item.startswith("Pilot evaluation is")
+        ] + [
+            "Development-only personal cohort; evaluation_pids registers training targets, not a final benchmark cohort.",
+            "Global shared participant splits are unchanged; explicit development participants may belong to any split.",
+            "Benchmark evaluation is disabled and no evaluation artifacts are generated for this bundle.",
+        ]
+    if personal_only_evaluation:
+        manifest["allowed_conditions"] = ["empty", "personal", "shuffled"]
+        manifest["participant_selection"]["method"] = "registered_personal_only_evaluation"
+        manifest["participant_selection"]["outside_original_test_split"] = sorted(set(eval_pids) - set(splits["test"]))
+        manifest["deviations"] = [
+            item for item in manifest["deviations"]
+            if not item.startswith("Shared adapter has") and not item.startswith("Pilot evaluation is")
+        ] + [
+            "New explicit personal-only evaluation cohort; original participant splits are retained as historical metadata.",
+            "No shared training artifacts are produced; only empty, personal and shuffled conditions are permitted.",
+            "Personal adapters use each evaluation participant's permitted support answers; benchmark questions remain globally excluded.",
+        ]
     _write_json(out / "manifest.json", manifest)
     return manifest
 
@@ -389,11 +446,28 @@ def main() -> None:
     parser.add_argument("--test-fraction", type=float, default=.1)
     parser.add_argument("--personal-validation-fraction", type=float, default=.2)
     parser.add_argument("--limit-test-participants", type=int)
+    parser.add_argument("--personal-pids-file", type=Path,
+                        help="JSON list of explicit personal participant IDs; required for development bundles")
+    parser.add_argument("--cohort-role", choices=("development", "evaluation"), default="evaluation")
+    parser.add_argument("--personal-only-evaluation", action="store_true",
+                        help="Use a newly registered explicit evaluation cohort; disables shared/profile conditions")
     parser.add_argument("--max-context-questions", type=int, default=8)
     parser.add_argument("--max-context-chars", type=int, default=6000)
     parser.add_argument("--max-shared-train-examples", type=int)
     parser.add_argument("--max-shared-validation-examples", type=int)
     args = parser.parse_args()
+    if args.cohort_role == "development" and args.personal_pids_file is None:
+        parser.error("--cohort-role development requires --personal-pids-file")
+    if args.personal_pids_file is not None and args.limit_test_participants is not None:
+        parser.error("--personal-pids-file cannot be combined with --limit-test-participants")
+    personal_pids = None
+    if args.personal_pids_file is not None:
+        try:
+            personal_pids = json.loads(args.personal_pids_file.read_text())
+        except (OSError, ValueError) as exc:
+            parser.error(f"Cannot read personal participant ID list: {exc}")
+        if not isinstance(personal_pids, list) or not personal_pids:
+            parser.error("--personal-pids-file must contain a nonempty JSON list")
     if args.out.exists():
         parser.error(f"Refusing to overwrite bundle: {args.out}")
     files = sorted(args.wave_dir.glob("*.parquet"))
@@ -409,6 +483,8 @@ def main() -> None:
     rows = [row for path in files for row in pq.read_table(path, columns=columns).to_pylist()]
     options = vars(args).copy()
     options.pop("wave_dir")
+    options.pop("personal_pids_file")
+    options["personal_pids"] = personal_pids
     manifest = prepare(rows, source_hashes=source_hashes,
                        source_revision_verified=evidence == "snapshot_file_hashes",
                        source_revision_evidence=evidence, **options)

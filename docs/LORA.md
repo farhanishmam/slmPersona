@@ -100,6 +100,146 @@ python -m src.lora_eval \
 
 Training writes `adapters/shared/adapter` and `adapters/personal/<pid>/adapter`, with configuration and completion metadata in each adapter's parent directory. Each personal adapter starts from the same frozen base; training is not continued from the prior person's adapter.
 
+## Twenty-person development confirmation
+
+The next personal-LoRA development stage uses 20 additional people across
+Qwen3 0.6B, 1.7B, 4B and 8B. It compares three fixed settings:
+3 epochs at `2e-4`, 5 epochs at `2e-4`,
+and 3 epochs at `4e-4` (rank 8, seed 42). These are 240 training targets.
+Selection uses mean per-person support-validation loss. This stage does not
+generate or score the final identity benchmark. Development bundles omit
+`eval/` artifacts, and `src.lora_eval` rejects them.
+
+The 2026-11-09 plan uses a separate LoRA development cohort because the
+paper's original ID file remains unavailable. The explicit
+`--cohort-source independent_lora` mode ranks eligible original-validation
+participants by SHA256 of `study + ':' + pid` and selects the first 20,
+without consulting outcomes. Previously used personal-pilot and
+shared-validation participants are excluded. The same frozen 20 are used
+for all models and configurations. `cohort.json` records the selection and
+all tuning participants who must be excluded from final LoRA evaluation.
+The original dataset partitions remain unchanged. This cohort must be
+reported as a separate LoRA split, not the paper's original cohort.
+
+The standalone notebook is
+`notebooks/colab/twin2k_lora_development_confirmation.ipynb`. It verifies a
+packaged source snapshot, installs pinned dependencies, prepares the cohort,
+checks tokenization, and starts a detached runner with progress saved to
+Drive. Its ten-hour limit stops new jobs after the active fit finishes;
+continuation validates and skips completed fits.
+
+```bash
+python -m src.lora_development \
+  --drive-root /content/drive/MyDrive/twin2k-lora \
+  --study lora-development-independent-001 \
+  --cohort-source independent_lora \
+  --prepare-only
+```
+
+The final evaluation cohort is not frozen by this development run. Before
+benchmark generation, freeze the model settings and select evaluation
+participants independently of outcomes, excluding every recorded tuning
+participant. Development losses alone do not establish identity recovery.
+
+### Original paper cohort provenance
+
+A remote-branch audit on 2026-11-08 fetched and examined all five current
+origin branches, plus local branches and relevant history:
+
+| Remote branch | Audited commit | Cohort evidence |
+| --- | --- | --- |
+| `main` | `aa96989139b3f5c3b9553cd86bbde4c928333467` | Original vector-steering cohort consumers |
+| `vector-steering` | `30c3198a7e2b845dddd1d4c3169db660b2ebbcbc` | Original development and holdout notebooks |
+| `a9-rectification` | `a0989b9c4ef688989420c3384d0cecf65c6d3693` | Same vector-steering cohort consumers |
+| `pipeline/matrix-fix-reruns` | `e00082ff57454651532308e51f9a1965c6d00ab9` | Separately sampled PSII development cohort |
+| `farhan` | `de60c08c28e4e93ee9acb9cab4d2ddf5fe44ff65` | Separate PSII cohort and aggregate results |
+
+The original cohort is referenced by
+[`05_twin2k_qwen3_8b_participant_vector_alpha_sweep_n200_a100.ipynb`](https://github.com/farhanishmam/slmPersona/blob/30c3198a7e2b845dddd1d4c3169db660b2ebbcbc/notebooks/qwen3_8b_alphasweep/05_twin2k_qwen3_8b_participant_vector_alpha_sweep_n200_a100.ipynb)
+and checked against a frozen checksum by
+[`06_twin2k_qwen3_8b_alpha4_holdout1858_and_pooled2058_a100.ipynb`](https://github.com/farhanishmam/slmPersona/blob/30c3198a7e2b845dddd1d4c3169db660b2ebbcbc/notebooks/qwen3_8b_alphasweep/06_twin2k_qwen3_8b_alpha4_holdout1858_and_pooled2058_a100.ipynb).
+Their recorded input is:
+
+```text
+/content/drive/MyDrive/twin2k-vector-qualification/artifacts/layer_selection/shared/layer_selection_cohort_n200_seed42.json
+file SHA256: eb5ad48121dc86d321083f0f04472287acbc1baef857732fcb9b311971ae2631
+internal payload SHA256: 6293536eef473faedf6155f42b002b55002626f63b8d119bd4c4ff552bf3bf86
+```
+
+The exact 200-member list and its original sampling recipe were not found in
+the audited Git content or accessible connected Drive. The notebook constructs
+the paper's 1,858-person holdout as the exact complement of that list. Seed 42
+alone does not recover it. In particular,
+[`src/psii.py`](https://github.com/farhanishmam/slmPersona/blob/de60c08c28e4e93ee9acb9cab4d2ddf5fe44ff65/src/psii.py#L192)
+explicitly documents that its PSII cohort has different members from Jay's
+Drive cohort. Do not describe that cohort or a new split as the original
+paper cohort.
+
+The default `--cohort-source paper` mode requires the original JSON and verifies its bytes,
+membership, seed and dataset revision before preparing a campaign. The
+`--paper-cohort` argument can point to an exact copy at another location.
+It records prior personal and shared-validation tuning participants for
+exclusion review, and leaves the final LoRA evaluation cohort unfrozen.
+It never silently falls back to an independent cohort. Independent mode
+requires a separate campaign name. Existing pilot outputs remain intact.
+
+If the exact file becomes available, a separate paper-aligned campaign can
+be prepared using the packaged source and pinned LoRA environment:
+
+```bash
+python -m src.lora_development \
+  --drive-root /content/drive/MyDrive/twin2k-lora \
+  --paper-cohort /path/to/layer_selection_cohort_n200_seed42.json \
+  --prepare-only
+```
+
+Preflight checks the frozen data, cohort and environment, then tokenizes every
+selected training and validation example with all four pinned tokenizers.
+Removing `--prepare-only` runs the fixed development queue. Its progress and
+per-target logs are saved in the campaign directory; partial targets require
+explicit `--resume` and a complete compatible checkpoint.
+
+## Registered 200-person final evaluation (2026-11-10)
+
+Jay subsequently supplied the exact original development-cohort file; both
+checksums above match. The completed independent LoRA development campaign has
+240 fits: 20 people, four models, and three candidate settings. Final recipes
+use three epochs, learning rate `2e-4` for Qwen3-0.6B and `4e-4` for Qwen3-1.7B,
+4B and 8B, selected by mean participant validation loss before benchmark scoring.
+
+The new evaluation cohort excludes Jay's 200 development participants and all
+84 recorded LoRA tuning participants. Their union contains 278 people, leaving
+1,780 eligible participants. Select 200 by sorting the eligible IDs on
+`SHA256("lora-final-paper-holdout-n200-001:42:" + pid)` and taking the first 200.
+The frozen cohort and original development inputs are stored separately from
+source under the campaign's `inputs/` directory. This is a registered subset of
+the paper holdout; it is not the full 1,858-person evaluation or the old LoRA
+random test split.
+
+`src.lora_final` verifies that selection, the completed development evidence,
+the pinned dataset, source archive and environment before training 800 new
+personal adapters. It permits personal-only evaluation across the old split
+labels without creating shared-training artifacts. All benchmark question IDs
+remain excluded from support training and validation. Final-person support
+losses never select settings or checkpoints.
+
+For each model, all 200 adapters must validate before matched `empty`,
+`personal` and `shuffled` generation begins. The same seeded stranger
+derangement is used for all four models. The unchanged v6 grader scores each
+recipient against their own targets. The primary contrast is personal minus
+shuffled; personal minus empty is secondary. Report all four models, pointwise
+95% participant-bootstrap intervals (10,000 replicates, seed 42), and the lack
+of multiplicity adjustment. No identity-recovery conclusion follows from the
+development losses alone.
+
+Build the immutable source archive with `scripts/package_lora_colab.py`, then
+embed it and the frozen inputs using `scripts/build_lora_final_notebook.py`.
+The resulting `notebooks/colab/twin2k_lora_final_n200.ipynb` runs on the matching
+A100 40GB runtime. Each invocation has a ten-hour work budget, stopping between
+fits or generation requests. The notebook supervises the actual worker and
+saves progress in Drive. Runtime termination can still interrupt work;
+inspect the saved state before explicitly resuming with the original archive.
+
 ## Disconnects and resumption
 
 Choose a new campaign/output for a changed dataset, split, training configuration, or source snapshot. Completed adapters are validated against their recorded model, bundle, mode, participant, file hashes, training settings, and environment, then skipped on notebook reruns. They are not overwritten.

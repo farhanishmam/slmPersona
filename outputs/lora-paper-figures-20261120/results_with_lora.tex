@@ -1,0 +1,225 @@
+\section{Results}
+\label{sec:results}
+
+We ask five research questions.
+RQ1 asks what twin accuracy measures.
+RQ2 asks whether twin behavior is attributable to the individual.
+RQ3 asks whether person information is encoded and whether steering or weight adaptation makes it useful for prediction.
+RQ4 asks what a twin population says about the real population.
+RQ5 asks which pipeline choices change the conclusions (Sec.~\ref{sec:pipeline}).
+
+\subsection{RQ1. Accuracy Measures the Population Prior}
+\label{sec:rq1}
+
+The usual floor, a uniform random guess at 59.17, hides most of what a twin gets for free.
+A predictor that gives every person the item median scores 75.53 [75.22, 75.83].
+That is above the published GPT-4.1-mini twin at 71.71 and above every full-population condition in Table~\ref{tab:main} (Fig.~\ref{fig:teaser}a).
+Measured from the prior, our twins have negative skill, from $-2.42$ to $-1.21$ for the best twin at each size, while the human retest keeps a margin of 6.2 points.
+That margin is real person signal, and it is what the twins miss.
+Of the 20 text, grounded, and PSII twins, none beats the prior on more than 1 of the 17 tasks or by more than 0.3 points, while the human retest beats it on 16 (Appendix~\ref{app:floor}).
+\emph{Most of a twin's score is available to a predictor that never looks at the person, so accuracy alone cannot show that a twin simulates anyone.}
+
+\subsection{RQ2. Limited Identity Effects from Prompting and Steering}
+\label{sec:rq2}
+
+% Two-column floats appear one page after they are defined, so this one
+% is defined here to land next to its discussion.
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig4_mechanism}
+\caption{(a) Person vectors from Qwen3-8B block 17 linearly encode each person's traits (ridge probe on 1,825 people, best non-vector baseline in gray). (b) At every size and its selected $\alpha$, own-minus-stranger accuracy intervals include zero on 1,858 held-out people (filled); the estimates on 200 development people are shown hollow. $^{\ddagger}$Post-hoc sensitivity analysis after a failed output-quality check. Bars are 95\% paired bootstrap intervals, and the band is each size's text effect (full transcript minus empty). (c) In Qwen3-8B, steering at the same block and norm moves choices when the direction is built while the model answers gambles, but not when it is built while the model reads profiles, which is how person vectors are made.}
+\label{fig:mechanism}
+\end{figure*}
+
+The hidden-state channel gives the cleanest test, with all 2,058 people in one environment.
+At 8B, own and stranger vectors give the same accuracy at $\alpha=1$, 64.80 and 64.80 (Fig.~\ref{fig:teaser}b).
+A gain at $\alpha=4$ on 200 development people did not replicate on the 1,858 held-out people, where own and stranger score 64.43 and 64.42.
+% [REFINE: punctuation] Colon not introducing a list.
+% ORIG: The other sizes agree: at each one's selected $\alpha$, own minus stranger ...
+{\color{red}The other sizes agree. At each one's selected $\alpha$,} own minus stranger on the held-out people is $+0.13$ at 0.6B (a post-hoc sensitivity analysis), $-0.02$ at 1.7B, and $-0.02$ at 4B, and every interval includes zero (Fig.~\ref{fig:mechanism}b).
+On the held-out people, any vector, own or stranger, moves accuracy relative to none, down by 1.0 points at 8B and up by 0.2 to 1.1 points at the smaller sizes.
+
+The text channel tells the same story.
+% [REFINE: rq] RQ2 is about identity, but this paragraph only reported persona effects, and $\rho$ in Table 1 was never discussed. This sentence reads the table using the definition in Sec. 3. Please verify the wording.
+% [REFINE-TODO] Confirm $\rho$ is the output-side identity test for these runs and that "best text or reasoning twin" matches the PSS/$\rho$ rows (Grounded at 0.6B, Full at 1.7B and 8B, Summary at 4B).
+{\color{red}Its identity control is the output-side shuffle, and the best text or reasoning twin at each size reproduces only 5 to 12\% of the person-specificity in the human retest ($\rho$, Table~\ref{tab:main}).}
+The full transcript moves accuracy by $-2.0$ to $+3.0$ points against an empty prompt.
+It helps at 0.6B, 1.7B, and 8B and hurts at 4B.
+At 8B it closes about 5\% of the gap between the empty twin and the human retest.
+Expert-reflection grounding helps clearly only at the smallest model.
+Against the summary prompt, it gains 5.2 points at 0.6B, costs 2.5 and 2.7 points at 1.7B and 4B, and gains 0.5 points $[0.1, 0.9]$ at 8B, all across environments (Fig.~\ref{fig:robust}a).
+With both prompts on one A100, the 0.6B gain is 2.0 points $[1.6, 2.3]$.
+% [REFINE: plain] "1.5" had no unit and could read as a ratio.
+% ORIG: ... and about 1.5 of that gap comes from answer format ...
+At 8B, grounding scores 62.95, below the 65.35 at 4B, and about {\color{red}1.5 points} of that gap comes from answer format (Markdown in 953 answers and 533 answers cut at the token limit).
+PSII has both identity controls, run with the same prompt and environment.
+On the 1,858 held-out people, own minus stranger demographic vectors is $-0.17$, $-0.13$, $-0.66$, and $-0.01$ points from 0.6B to 8B, and every interval includes zero.
+Any injection costs accuracy against the same prompt without it, by 2.9, 2.7, 9.3, and 9.4 points, and every interval excludes zero.
+
+Single tasks swing by tens of points between adjacent sizes (Fig.~\ref{fig:robust}b).
+On less-is-more, the full transcript gains 3.7 points at 1.7B and loses 30.6 at 4B.
+\emph{Persona effects vary across model sizes, while the tested steering interventions do not establish an own-versus-stranger accuracy advantage.}
+
+\subsection{RQ3. Person Information Is Decodable; Steering Gains Are Uncertain}
+\label{sec:rq3}
+
+The person vectors carry the person.
+In Qwen3-8B, split-half readouts identify each of 200 people with top-1 accuracy 1.0.
+A linear probe recovers cognitive reflection ($R^2=0.63$), neuroticism (0.35), conscientiousness (0.29), and risk aversion (0.21), well above text-surface ($\le0.10$) and norm-only ($\le0.01$) baselines (Fig.~\ref{fig:mechanism}a).
+The injection also reaches behavior.
+At 8B and $\alpha=1$, own and stranger vectors disagree on 4.5\% of parsed answers, but the own vector's gains (2.23\%) and losses (2.20\%) cancel.
+
+At 8B the channel itself works.
+A risk direction built while the model answers gambles moves held-out choices with a monotone dose response, raising the risky-minus-safe logit by 0.23 to 1.17 as $\alpha$ grows from 1 to 8 (Fig.~\ref{fig:mechanism}c).
+A Hugging Face hook and vLLM agree on this effect.
+A risk direction built while the model reads profiles, which is how person vectors are built, does not move choices, and its small effect has the wrong sign.
+A task direction built the same way at each smaller size, with both answer orders, moves choices toward risk at 4B but not at 0.6B or 1.7B (Appendix~\ref{app:steering}), so at the two smallest sizes we cannot show that steering carries a direction into behavior.
+The transcript holds the answers behind the trait scores, so the probe may decode stored answers rather than abstract traits.
+Either way, the information is there.
+\emph{Person information is decodable from these activations, but the tested person-vector interventions do not establish an accuracy advantage over stranger vectors.}
+
+% BEGIN LoRA insertion
+% Insert after the current Section 5.3 and before the population/PPI subsection.
+% Requires graphicx. Figures may be placed beside the main manuscript, or set
+% \newcommand{\lorafiguredir}{path/to/figures} before this fragment is included.
+\providecommand{\lorafiguredir}{figures}
+\subsection{Personal LoRA: Learning and Behavioral Prediction}
+\label{sec:lora}
+
+The steering results leave open whether person-specific information can influence
+behavioral predictions when learned through weight adaptation. We trained personal
+low-rank adaptation (LoRA) adapters for Qwen3-0.6B, 1.7B, 4B, and 8B on the same
+frozen subset of 200 evaluation participants, excluding all recorded development
+and tuning participants. Training used Wave 1--3 support responses, with benchmark
+questions excluded from both training and support validation. Recipes were
+selected using development validation loss and frozen before benchmark evaluation.
+We compared the unadapted model, each participant's own adapter, and a fixed
+stranger's adapter using greedy decoding with thinking disabled and the frozen
+grader. Settings and numerical results appear in Appendix~\ref{app:lora}.
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=\textwidth]{\lorafiguredir/fig_lora_identity.pdf}
+    \caption{Personal LoRA on 200 evaluation participants.
+    (a) Held-out support-answer loss: filled points pool ten stranger adapters;
+    hollow points use only the fixed benchmark donor. Positive differences favor
+    the own adapter. Pooled intervals exclude zero at all four sizes; single-donor
+    intervals exclude zero only at 4B.
+    (b) Behavioral benchmark identity effect, own minus stranger; the interval
+    excludes zero only at 8B.
+    (c) Own and stranger adapters relative to the unadapted base. Own-adapter point
+    estimates are below base at 1.7B--8B; intervals exclude zero at 1.7B and 4B,
+    but include zero at 8B. Bars are pointwise, unadjusted 95\% participant-bootstrap
+    intervals (10,000 resamples). The loss diagnostic and stranger-minus-base
+    contrast are post hoc. Loss and benchmark comparisons use different questions,
+    outcomes, and donor pooling. \S: 0.6B used learning rate
+    $2\times10^{-4}$; other sizes used $4\times10^{-4}$.}
+    \label{fig:lora-identity}
+\end{figure*}
+
+\paragraph{Behavioral identity and adaptation effects.}
+Own minus stranger measures the benefit of matching the adapter to the participant;
+own minus base measures the overall benefit of adaptation. These contrasts give
+different conclusions (Fig.~\ref{fig:lora-identity}b,c). At 8B, own outperforms
+stranger by 1.71 percentage points [0.63, 2.75], but own scores 64.67 against
+65.23 for base. Its own-minus-base difference is $-0.55$ [$-1.67$, 0.59], so
+improvement over base is not established. At 0.6B, own and stranger both improve
+on base, by 3.45 and 3.29 points, while their difference remains uncertain.
+At 1.7B and 4B, own adapters reduce benchmark performance relative to base, and
+their identity-effect intervals include zero.
+
+\paragraph{Held-out support-answer diagnostic.}
+To assess whether the adapters learned person-linked information, we added a
+loss diagnostic after observing the 0.6B benchmark result, fixing its design
+before computing diagnostic outcomes. We measured teacher-forced answer-token
+negative log likelihood on responses associated with 25 held-out support question
+identifiers per participant; no benchmark question entered this analysis. Each
+own adapter was compared with ten strangers, retaining only questions on which
+neither adapter had trained. We averaged eligible stranger--answer comparisons
+within participant, then across participants. All 800 adapter-level validation-loss
+reproduction checks passed.
+
+Own adapters achieved lower support loss than pooled strangers at every size,
+with all four pointwise intervals above zero (Fig.~\ref{fig:lora-identity}a).
+With only the benchmark's fixed donor, the clean-question loss interval excludes
+zero only at 4B. The pooled result provides evidence of person-linked learning
+on unseen support questions; it is not a replication of the behavioral contrast,
+which uses different questions, generated answers, and one donor.
+
+These results qualify a general claim that person information is unused.
+Person-linked learning is detectable in held-out support-answer fit, and an
+identity-matching advantage is detectable on the behavioral benchmark at 8B.
+Neither finding alone establishes that personalization produces a better
+behavioral predictor than the unadapted model.
+
+% END LoRA insertion
+
+% [REFINE-TODO] RQ1 to RQ3 headings state the answer, but this one states a topic. Once heterogeneity lands, consider e.g. "RQ4. Twins Add Almost Nothing About the Population".
+\subsection{RQ4. What the Twins Say About the Population}
+\label{sec:rq4}
+
+At 8B, twin-only estimates of item means miss by 32\% of the true mean on average, and by 90\% on willingness to accept versus pay and 69\% on framing (Fig.~\ref{fig:population}).
+PPI with 100 real respondents brings the bias down to 2.7\%, the same as the 100 respondents alone.
+The effective sample size gain rises from 1.001 at 0.6B to 1.010 at 8B, against 1.000 to 1.002 for twins with no persona.
+% [REFINE: flow] Split a 40-word sentence so the punchline stands alone.
+% ORIG: The person's data therefore adds 0.1 to 0.8\% beyond the no-persona twins, and every interval excludes zero, but even at 8B the twins are worth about one extra respondent per hundred.
+{\color{red}The person's data therefore adds 0.1 to 0.8\% beyond the no-persona twins, and every interval excludes zero.
+But even at 8B, the twins are worth about one extra respondent per hundred.}
+\ph{Heterogeneity(Jamie) : spread ratio, top-answer share, distinct answers, and DFS per condition, and whether PSII trades accuracy for spread as the decomposition predicts.}
+\ph{False consensus: whether the twin population reproduces the human effect, and whether it survives the stranger and empty controls.}
+\emph{A population of 2,058 twins carries almost no more information about the real population than the 100 people used to correct it.}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig5_population}
+\caption{Bias of the estimated item mean, as a share of the true mean, for the 16 tasks with non-anchoring items, with Qwen3-8B twins given the full transcript. The twins alone miss by 32.2\% on average. PPI with 100 real respondents misses by 2.7\%, the same as those respondents alone, and the effective sample size gain is 1.010.}
+\label{fig:population}
+\end{figure}
+
+% [REFINE-TODO] This answers RQ5 but is the only RQ without "RQ5." in its heading. Consider "\section{RQ5. Attribution to the Pipeline}" for parallel structure.
+\section{Attribution to the Pipeline}
+\label{sec:pipeline}
+
+Choices outside the method change the conclusions as much as the methods do (Table~\ref{tab:pipeline}).
+The public \texttt{full\_persona} field fills every repeated question with its Wave 4 answer.
+A twin given it sees the retest answer to the scored item, including all 1,627 anchoring estimates where the waves differ.
+Our early pilot used this field, and our code now refuses it.
+A processing bug also dropped the row statement from 30 of the 122 matrix items.
+Fixing it moved method scores by up to 1.1 points and shrank the grounding deficit at 1.7B from 1.3 to 0.3 points.
+Two scoring choices then decide whether PSII beats the plain prompt at 1.7B.
+Dropping unparseable answers, as the benchmark authors do, puts PSII ahead, and scoring them as wrong puts it behind.
+Moving from the authors' scorer to ours turns PSII's margin from $+2.5$ into $-8.2$ points.
+Finally, runs on different hardware and backends differ by \ph{noise floor}, so our steering identity tests use matched environments. The LoRA training-hardware transition is documented in Appendix~\ref{app:lora}.
+\emph{Choices outside the method can flip the sign of a method comparison, so every twin study must attribute them.}
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{1mm}
+\begin{tabular}{@{}>{\raggedright}p{0.22\columnwidth}>{\raggedright}p{0.3\columnwidth}>{\raggedright\arraybackslash}p{0.4\columnwidth}@{}}
+\toprule
+Choice & A versus B & What changes \\
+\midrule
+Persona field & \texttt{full\_persona} vs Wave 1--3 text & Leaks retest answers, including 1,627 anchoring estimates \\
+Matrix rows & missing in 30 items vs fixed & Scores move up to 1.1 points, grounding gap at 1.7B from 1.30 to 0.26 \\
+% [REFINE-TODO] PSII at 1.7B is 60.00 here (unparseable scored wrong) but 57.52 in Table 1, which also scores them wrong. "Plain prompt 61.99" matches Table 1's Summary, from the earlier per-field harness. Say which runs these rows use, since the caption says "full-population runs".
+Unparseable & dropped vs wrong & PSII at 1.7B 64.46 vs 60.00, plain prompt 61.99 \\
+Scorer & authors' vs ours & PSII minus plain at 1.7B, $+2.47$ vs $-8.24$ \\
+Environment & mixed vs matched & \ph{noise floor} \\
+\bottomrule
+\end{tabular}
+\caption{Pipeline choices that change conclusions. All numbers come from full-population runs.}
+\label{tab:pipeline}
+\end{table}
+
+\begin{figure}[t]
+\fbox{\parbox{\dimexpr\columnwidth-2\fboxsep-2\fboxrule\relax}{\small\raggedright
+\textbf{Box 1. Reporting checklist for twin populations.}
+\begin{enumerate}
+    \item A population-prior floor and a skill score next to random and human anchors.
+    \item An identity counterfactual for every conditioning channel.
+    \item An audit of persona sources for answers to the evaluated items.
+    \item Both protocols for unparseable answers, and the scorer version.
+    \item Population readouts: spread, distribution distance, and effective sample size.
+\end{enumerate}}}
+\end{figure}

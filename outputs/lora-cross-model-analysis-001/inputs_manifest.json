@@ -1,0 +1,327 @@
+{
+  "source": "Google Drive: twin2k-lora/lora-final-paper-holdout-n200-001 (downloaded 2026-11-15, read-only)",
+  "files": [
+    {
+      "path": "inputs/Qwen3-0.6B/lora_empty/participant_summary.csv",
+      "drive_file_id": "1a0KpbRSa3X8ZcOVrb7w0E83SNiI__Gnm",
+      "drive_parent_folder": "1b8BHhVBRfoCX2VQU03B-Oe7HKGfEVKZF",
+      "sha256": "ef7336f73194465482512035f32e8036dcd9a15f107054ebff79de10e6b52fd3",
+      "bytes": 17563
+    },
+    {
+      "path": "inputs/Qwen3-0.6B/lora_empty/experiment_metadata.json",
+      "drive_file_id": "19_gb3Xg5CBxCmd4Wuec4V3CiXmcvObuE",
+      "drive_parent_folder": "1b8BHhVBRfoCX2VQU03B-Oe7HKGfEVKZF",
+      "sha256": "22547372786f469cf9be8d8621ca956d7a88ce364049f6718a3f3ecd55baff3a",
+      "bytes": 2367
+    },
+    {
+      "path": "inputs/Qwen3-0.6B/lora_empty/all_participant_task_scores.csv",
+      "drive_file_id": "1jp-hyfYL5E1vgcTIEljDI8tyJImZx5Eo",
+      "drive_parent_folder": "1b8BHhVBRfoCX2VQU03B-Oe7HKGfEVKZF",
+      "sha256": "9885611aedba83c57d96a6006f7db4c16d1a60147dd7df4943f0dee491fdea7a",
+      "bytes": 169978
+    },
+    {
+      "path": "inputs/Qwen3-0.6B/lora_personal/participant_summary.csv",
+      "drive_file_id": "1gRbL72VnxBitEq99YKwTWBsgkKRY1X4h",
+      "drive_parent_folder": "14-G_ajVpTs0KC_1CscegNzn2KMtrctoj",
+      "sha256": "15b02e74966d23a3ed404b412504cf81ee823e0219b5626b9107f5c1ad4b067c",
+      "bytes": 18169
+    },
+    {
+      "path": "inputs/Qwen3-0.6B/lora_personal/experiment_metadata.json",
+      "drive_file_id": "1laLh28YoIitvC6TQlRsn-ozlN7M3XDNe",
+      "drive_parent_folder": "14-G_ajVpTs0KC_1CscegNzn2KMtrctoj",
+      "sha256": "96d175fa35c02834b6ec1d61ef7545714bfb8ee87db439ebd181977aa6b7cba2",
+      "bytes": 2378
+    },
+    {
+      "path": "inputs/Qwen3-0.6B/lora_personal/all_participant_task_scores.csv",
+      "drive_file_id": "16WCSRUIj6Fsk0z2juleoa9d4XQu7qtrB",
+      "drive_parent_folder": "14-G_ajVpTs0KC_1CscegNzn2KMtrctoj",
+      "sha256": "85ef4f989bee25b31f3126988b4458d7060ce5050c3b402a786e4389b19d1a86",
+      "bytes": 179741
+    },
+    {
+      "path": "inputs/Qwen3-0.6B/lora_shuffled/participant_summary.csv",
+      "drive_file_id": "1jyxer566LTlxq-Fcn3_6QltpdOFHTUIE",
+      "drive_parent_folder": "1QmL58bzvUpjU4raYzUR-AnOzDvk1zHgS",
+      "sha256": "d5dcf94c75189ec35634b1b7d488eb973371eaca79f2e6b950c244c0ac74adee",
+      "bytes": 18138
+    },
+    {
+      "path": "inputs/Qwen3-0.6B/lora_shuffled/experiment_metadata.json",
+      "drive_file_id": "1ZRz1hIM2wZukRg9Logm7gUtTLgyPMmLg",
+      "drive_parent_folder": "1QmL58bzvUpjU4raYzUR-AnOzDvk1zHgS",
+      "sha256": "ae0b0eb180fe5b763694217d698f811b1ebc5090f8eeb0469c27060a0929066c",
+      "bytes": 2378
+    },
+    {
+      "path": "inputs/Qwen3-0.6B/lora_shuffled/all_participant_task_scores.csv",
+      "drive_file_id": "13EVDbzlmTRkdLLh6rdS5ip6ncmz9rEvm",
+      "drive_parent_folder": "1QmL58bzvUpjU4raYzUR-AnOzDvk1zHgS",
+      "sha256": "710554a4a3d2c404c444051d6d9e1c74dced09273dd9afe1a76b6c5f7e93e5a9",
+      "bytes": 179725
+    },
+    {
+      "path": "inputs/Qwen3-1.7B/lora_empty/participant_summary.csv",
+      "drive_file_id": "1GQ66i3FcGw0ouNABk2bx9DfJb7ZY0mSU",
+      "drive_parent_folder": "1Xt7CRpB_HPelIOL3rwj4JomxUy3T3CM8",
+      "sha256": "0a75f1a389c63f58fa2b3185a011856ecb336ea3b123297e3f2244bd74a0a5f6",
+      "bytes": 17549
+    },
+    {
+      "path": "inputs/Qwen3-1.7B/lora_empty/experiment_metadata.json",
+      "drive_file_id": "1ivC0ouCakiT-Icu_FWV9coL_1gdhgvxE",
+      "drive_parent_folder": "1Xt7CRpB_HPelIOL3rwj4JomxUy3T3CM8",
+      "sha256": "eaa2c5f046c65199e072cadbc70da703ce07d39b9bfb79f4a3d62ce5276a7339",
+      "bytes": 2369
+    },
+    {
+      "path": "inputs/Qwen3-1.7B/lora_empty/all_participant_task_scores.csv",
+      "drive_file_id": "1wDT7EjK4jbT-QrgiiLgvMYh8vV-X8TTW",
+      "drive_parent_folder": "1Xt7CRpB_HPelIOL3rwj4JomxUy3T3CM8",
+      "sha256": "6979a3e7c977ff1bebed782af100eaa334891536ee952f198ba9e5f404247d66",
+      "bytes": 170528
+    },
+    {
+      "path": "inputs/Qwen3-1.7B/lora_personal/participant_summary.csv",
+      "drive_file_id": "1enQI5ulsAoqZYt-QxylRBlqrX6qx8G0f",
+      "drive_parent_folder": "1EmosUOyRkM72ofhT4Aq_rag2sJOJ854j",
+      "sha256": "452d5ae1ad946c067845a1dfa83332ac2c64887ebb0e163c74d2ed98cce6145e",
+      "bytes": 18170
+    },
+    {
+      "path": "inputs/Qwen3-1.7B/lora_personal/experiment_metadata.json",
+      "drive_file_id": "1cHmJo8U9tH7-1c-Vz8TOXgH8SE-76ms_",
+      "drive_parent_folder": "1EmosUOyRkM72ofhT4Aq_rag2sJOJ854j",
+      "sha256": "41e15fc0743c26c104e839757abb0b91eed543ce026cd019956acb9b303f1f06",
+      "bytes": 2377
+    },
+    {
+      "path": "inputs/Qwen3-1.7B/lora_personal/all_participant_task_scores.csv",
+      "drive_file_id": "1BpVt_IhTIGcl8AElLWdxtEwI0Pvg_MMF",
+      "drive_parent_folder": "1EmosUOyRkM72ofhT4Aq_rag2sJOJ854j",
+      "sha256": "8579679c199dfadef804861110880fe3b6afa996dd6677dcc5b450f73192e80a",
+      "bytes": 179481
+    },
+    {
+      "path": "inputs/Qwen3-1.7B/lora_personal/invalid_generation_records.csv",
+      "drive_file_id": "1dFHS1JN11QIvDecxdj0uuAYPs7O4XFXd",
+      "drive_parent_folder": "1EmosUOyRkM72ofhT4Aq_rag2sJOJ854j",
+      "sha256": "b8f8476610bdf59c1cc778a43c3cbaa40e2c4ba1e6e79bd702b3b1cbbe84d191",
+      "bytes": 193
+    },
+    {
+      "path": "inputs/Qwen3-1.7B/lora_shuffled/participant_summary.csv",
+      "drive_file_id": "1vJdqNiUM08EuEieLseO8MsM3JofRNgSU",
+      "drive_parent_folder": "1w1LM5ZJOJl3E7xFHR70AzRg4UKXIPObc",
+      "sha256": "bfb0b9a40d5546d406a420511a80d727d05d29b42a34000d28c14ced95e53df4",
+      "bytes": 18159
+    },
+    {
+      "path": "inputs/Qwen3-1.7B/lora_shuffled/experiment_metadata.json",
+      "drive_file_id": "1iIIwYaa4fT4peQug7CK4gxQmu-XiNtiC",
+      "drive_parent_folder": "1w1LM5ZJOJl3E7xFHR70AzRg4UKXIPObc",
+      "sha256": "f4329a51b4eabf72f7b977a59a26e9186de6d4d885789ac8c3e692c7ef383a4c",
+      "bytes": 2378
+    },
+    {
+      "path": "inputs/Qwen3-1.7B/lora_shuffled/all_participant_task_scores.csv",
+      "drive_file_id": "19oFIKkeNqWzTvWazuae2B1qj6YypYzH0",
+      "drive_parent_folder": "1w1LM5ZJOJl3E7xFHR70AzRg4UKXIPObc",
+      "sha256": "666d45b8110a4593d2d9e053260b82c6e222e49fb824750fcaa26d164d4785df",
+      "bytes": 180184
+    },
+    {
+      "path": "inputs/Qwen3-1.7B/lora_shuffled/invalid_generation_records.csv",
+      "drive_file_id": "1q_mTsJ1oBuofo_9-poBmp0oTsE1Fnw_4",
+      "drive_parent_folder": "1w1LM5ZJOJl3E7xFHR70AzRg4UKXIPObc",
+      "sha256": "9777a4d3fa17a97f45abe4c485f3d4515a1d611de4c346e613a2b8cd21729e35",
+      "bytes": 193
+    },
+    {
+      "path": "inputs/Qwen3-4B/lora_empty/participant_summary.csv",
+      "drive_file_id": "1usbSYB0dJGDQvm-HxeXp1qnG1Vb_xOFP",
+      "drive_parent_folder": "11Kb5fGTQ4HiQ35ZvjV6SogFvY9eYviFo",
+      "sha256": "a09968eaae84173a5bc0f0074ed25f242f15effb831a1a6be6f7a538d080fa28",
+      "bytes": 17565
+    },
+    {
+      "path": "inputs/Qwen3-4B/lora_empty/experiment_metadata.json",
+      "drive_file_id": "14lJECQAnFbbsYsffS1TjoHE8QdqJ_CK_",
+      "drive_parent_folder": "11Kb5fGTQ4HiQ35ZvjV6SogFvY9eYviFo",
+      "sha256": "c6133507f77d15c91020940512a9f1c05039f13cada6c30d4b97823d7a329b48",
+      "bytes": 2360
+    },
+    {
+      "path": "inputs/Qwen3-4B/lora_empty/all_participant_task_scores.csv",
+      "drive_file_id": "1BYPYnSJdHABRfFrQSwDH_UfJeB6L9N9z",
+      "drive_parent_folder": "11Kb5fGTQ4HiQ35ZvjV6SogFvY9eYviFo",
+      "sha256": "1d35258be06ae52596c35b423e89d0b4fde99a98a93400d64c3ee41022203cf0",
+      "bytes": 170962
+    },
+    {
+      "path": "inputs/Qwen3-4B/lora_personal/participant_summary.csv",
+      "drive_file_id": "1Nnba72hMnfkc_ERVQVf2lUTUflbAlbVu",
+      "drive_parent_folder": "1WZxUMIk-WuJyqttR8CwVbmE2csBjmD1A",
+      "sha256": "07b29812a5ae31f3efae355649c4d4ea6a368ec4fca37a5b504e2cf26dde0078",
+      "bytes": 18157
+    },
+    {
+      "path": "inputs/Qwen3-4B/lora_personal/experiment_metadata.json",
+      "drive_file_id": "1gDiVIG_4ugkTo4Ko_tqnyDsUrYVadkkv",
+      "drive_parent_folder": "1WZxUMIk-WuJyqttR8CwVbmE2csBjmD1A",
+      "sha256": "0ee2cfd92fff25c8f9258fd95386c211aed3db749062dc752707ad1043cb13e6",
+      "bytes": 2371
+    },
+    {
+      "path": "inputs/Qwen3-4B/lora_personal/all_participant_task_scores.csv",
+      "drive_file_id": "1EN6Q_qt-4hWWd-a8sXjKyZuAR0E5oyuI",
+      "drive_parent_folder": "1WZxUMIk-WuJyqttR8CwVbmE2csBjmD1A",
+      "sha256": "710073bd4a60c73dd06ef12d7429f02b02b3e765fbea9627c63f98b66a81fe07",
+      "bytes": 180088
+    },
+    {
+      "path": "inputs/Qwen3-4B/lora_shuffled/participant_summary.csv",
+      "drive_file_id": "1l1mGvGoCsWDQZXqAyUaHiIBFO4GjuXc9",
+      "drive_parent_folder": "1G3MayAL8EuoUBHn1aU84LP5YqoVg6Ko7",
+      "sha256": "873bef9ccf419c197970c6044f3dd73bd3d297f5064e989295992f668d957e56",
+      "bytes": 18126
+    },
+    {
+      "path": "inputs/Qwen3-4B/lora_shuffled/experiment_metadata.json",
+      "drive_file_id": "1RTjccJ9zMniNA2NrvDaJqmWP13uvTcRU",
+      "drive_parent_folder": "1G3MayAL8EuoUBHn1aU84LP5YqoVg6Ko7",
+      "sha256": "3b14c18116b566a93aa82ae0ab215cf7ee1917bf918dcb98541a02d3d4939cc2",
+      "bytes": 2370
+    },
+    {
+      "path": "inputs/Qwen3-4B/lora_shuffled/all_participant_task_scores.csv",
+      "drive_file_id": "1ywKxbRPnXfPwHPsPRfW0kq9IWIUd5pBg",
+      "drive_parent_folder": "1G3MayAL8EuoUBHn1aU84LP5YqoVg6Ko7",
+      "sha256": "26833cea3fdb02205d5548ec9ffa46805d2594d1d481981efeeb2d9c3662ca10",
+      "bytes": 180785
+    },
+    {
+      "path": "inputs/Qwen3-4B/lora_shuffled/invalid_generation_records.csv",
+      "drive_file_id": "1nGu_--_QcG7HjO12gqGkZtmb6itYGTvk",
+      "drive_parent_folder": "1G3MayAL8EuoUBHn1aU84LP5YqoVg6Ko7",
+      "sha256": "548639f9182a52f4ea75528bcea22eebee82987040beef620991c39f73d61554",
+      "bytes": 155
+    },
+    {
+      "path": "inputs/Qwen3-8B/lora_empty/participant_summary.csv",
+      "drive_file_id": "1aHiOj411EtwKi0apP780ZD226HhLCQa3",
+      "drive_parent_folder": "1xo8eDtdDvdHu8JU3dTtYKioHJ-HF0Rth",
+      "sha256": "90086430bfbfe32bfdc4574053c56950352e7f5b80602e04142050c5f5ecb220",
+      "bytes": 17538
+    },
+    {
+      "path": "inputs/Qwen3-8B/lora_empty/experiment_metadata.json",
+      "drive_file_id": "1jhFTpcgxZtusxYetg6WTBfVa5wkOdasO",
+      "drive_parent_folder": "1xo8eDtdDvdHu8JU3dTtYKioHJ-HF0Rth",
+      "sha256": "c2c3db9a783cf585a988d46f8502f936120bf52a5ad4b47784304879d267da33",
+      "bytes": 2362
+    },
+    {
+      "path": "inputs/Qwen3-8B/lora_empty/all_participant_task_scores.csv",
+      "drive_file_id": "1IDr0LqTrFDFiwiwY1XqFou7532LjLjp-",
+      "drive_parent_folder": "1xo8eDtdDvdHu8JU3dTtYKioHJ-HF0Rth",
+      "sha256": "bf2212ef51fe30c4320b7a74ca2c39196d0e01908d71b14f220e9787778a24f5",
+      "bytes": 170690
+    },
+    {
+      "path": "inputs/Qwen3-8B/lora_personal/participant_summary.csv",
+      "drive_file_id": "1VX6TGQ_HsyLl0lvIUmOrd0TPjol5I7uM",
+      "drive_parent_folder": "1PrczLNLKFp_2Xk_LUYCgqHI4akIUkjql",
+      "sha256": "64ff1765e1235db6b48a061094f8c42f07f90b5c5d464f77d2f27bef830ee3b6",
+      "bytes": 18111
+    },
+    {
+      "path": "inputs/Qwen3-8B/lora_personal/experiment_metadata.json",
+      "drive_file_id": "1Lb49bvUboMZTA7fY-OHlVwcb0IW1DKqw",
+      "drive_parent_folder": "1PrczLNLKFp_2Xk_LUYCgqHI4akIUkjql",
+      "sha256": "30846fb2d9bd24864b1ea4770233f7a1363aac53fb4aa0b29ba5380d627bfeef",
+      "bytes": 2372
+    },
+    {
+      "path": "inputs/Qwen3-8B/lora_personal/all_participant_task_scores.csv",
+      "drive_file_id": "1Dnte6IcR9HAxZ7LX8SkC6E0c0rFXYwp-",
+      "drive_parent_folder": "1PrczLNLKFp_2Xk_LUYCgqHI4akIUkjql",
+      "sha256": "6f0969a83b29a499e1c6819a46c46ab0efd440a98448b5f2c826a5f5295b2ae9",
+      "bytes": 180823
+    },
+    {
+      "path": "inputs/Qwen3-8B/lora_personal/invalid_generation_records.csv",
+      "drive_file_id": "1OLcV6D6ydjzPUWG2jQ4TJFVl2yZ4qYxv",
+      "drive_parent_folder": "1PrczLNLKFp_2Xk_LUYCgqHI4akIUkjql",
+      "sha256": "42886f4703bd9eed08f0100f2a77045601c87ed263d57ebb3ec53a1a442dd488",
+      "bytes": 211
+    },
+    {
+      "path": "inputs/Qwen3-8B/lora_shuffled/participant_summary.csv",
+      "drive_file_id": "1m8_i-Y-q_5HmKGszhQwzn9oZy0tXE8Mo",
+      "drive_parent_folder": "1kq73NUBxdi7eJgcHoKXMf6uOvhxlwxD8",
+      "sha256": "2cda5c6be940720d2950c4f75a893b1eba551406224bf82459a738dc9cb9ed00",
+      "bytes": 18139
+    },
+    {
+      "path": "inputs/Qwen3-8B/lora_shuffled/experiment_metadata.json",
+      "drive_file_id": "1eJv-lFL1zhjbYCps0VxxynM-UQOTmQLo",
+      "drive_parent_folder": "1kq73NUBxdi7eJgcHoKXMf6uOvhxlwxD8",
+      "sha256": "a17dcae246d85266887c124134463aaab77d9d2528de96a81db0daa94ac11478",
+      "bytes": 2372
+    },
+    {
+      "path": "inputs/Qwen3-8B/lora_shuffled/all_participant_task_scores.csv",
+      "drive_file_id": "1eAkOJya260N91tjBBtwyDnZRZEo7--B2",
+      "drive_parent_folder": "1kq73NUBxdi7eJgcHoKXMf6uOvhxlwxD8",
+      "sha256": "4739e669a755955b4be01f3ea1072cea63fae92accfaac20f53438ee24c634d1",
+      "bytes": 180715
+    },
+    {
+      "path": "inputs/Qwen3-8B/lora_shuffled/invalid_generation_records.csv",
+      "drive_file_id": "1dd-VeybtvuxATwoqmqMV-nK9lnDDbJ7f",
+      "drive_parent_folder": "1kq73NUBxdi7eJgcHoKXMf6uOvhxlwxD8",
+      "sha256": "a574d79967bd177ee7a3584c7a8c3aeb6d24838530ffaf10c9dd7463a0fdc1df",
+      "bytes": 210
+    },
+    {
+      "path": "inputs/Qwen3-0.6B/comparison.json",
+      "drive_file_id": "1_M9UfJbA4e3uNIexujsNkXfEvT80LOo0",
+      "sha256": "beb6671f262dce58a0bbb888befdde578b806d9fc65e8b5607625c50226b7a01",
+      "bytes": 999
+    },
+    {
+      "path": "inputs/Qwen3-1.7B/comparison.json",
+      "drive_file_id": "1ZoT0atq9E0n4alo7rF8PjjebnQR9fWgh",
+      "sha256": "f099097f8cc47d33035a3c6f91657f2294a65ccdbb354bb3b104fcb1ae8758c9",
+      "bytes": 1002
+    },
+    {
+      "path": "inputs/Qwen3-4B/comparison.json",
+      "drive_file_id": "1kpis_4BiGuWgH5bsBIS5rcfqvxilMisH",
+      "sha256": "5aac00e194961dda9d5a94f1ee69e567eedaa7d6a18ba8bf7257339ab92a077a",
+      "bytes": 1003
+    },
+    {
+      "path": "inputs/Qwen3-8B/comparison.json",
+      "drive_file_id": "1ju7p45MWpRaa0BReAe7KlPueI6pfqXNT",
+      "sha256": "6c4f33f3be35c0f0aa5cd8a54db19fe7de2402049f37760988e1919f42df50c6",
+      "bytes": 1000
+    },
+    {
+      "path": "inputs/final_protocol.json",
+      "drive_file_id": "1IqY1R6J0pwr3tjAzMcPnMPZvYk1Y48mH",
+      "sha256": "68f8423ae2daf895d8d8b606607aafd3aafb4928a9c97fb9ce7455fdb8121559"
+    },
+    {
+      "path": "inputs/migration_8b_extract.json",
+      "drive_file_id": "15qbgp40wyovYSBtWralES8sKfqVXR9Fj",
+      "note": "extract; see source field",
+      "sha256": "6d9d4453fe344bbb794f7a4810eadc4f4204a5be3cdc32acb534fa68a91edf5f"
+    }
+  ]
+}

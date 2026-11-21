@@ -60,6 +60,112 @@ def test_pilot_caps_do_not_change_global_splits(tmp_path):
     assert a["counts"]["shared/validation.jsonl"] == 3
 
 
+def test_development_cohort_preserves_global_splits_and_support_boundaries(tmp_path):
+    rows = fixture_rows()
+    default = data.prepare(rows, tmp_path / "default")
+    selected = default["splits"]["train"][:3]
+    out = tmp_path / "development"
+    manifest = data.prepare(rows, out, personal_pids=list(reversed(selected)), cohort_role="development")
+    assert manifest["splits"] == default["splits"]
+    assert manifest["evaluation_pids"] == selected
+    assert manifest["cohort_role"] == "development"
+    assert manifest["participant_selection"]["method"] == "explicit_personal_pids"
+    assert not (out / "eval").exists()
+    assert sorted(p.name for p in (out / "personal").iterdir()) == selected
+    for split in ("train", "validation"):
+        assert (out / "shared" / f"{split}.jsonl").read_bytes() == (
+            tmp_path / "default/shared" / f"{split}.jsonl").read_bytes()
+    for pid in selected:
+        train = data.read_jsonl(out / "personal" / pid / "train.jsonl")
+        validation = data.read_jsonl(out / "personal" / pid / "validation.jsonl")
+        assert {r["pid"] for r in train + validation} == {pid}
+        assert not {r["qid"] for r in train} & {r["qid"] for r in validation}
+        assert all(r["qid"] not in manifest["excluded_evaluation_qids"] for r in train + validation)
+        assert all(r["context_qids"] == [] for r in train + validation)
+    assert data.load_manifest(out) == manifest
+    repeat = data.prepare(rows, tmp_path / "repeat", personal_pids=selected, cohort_role="development")
+    assert repeat == manifest
+
+
+@pytest.mark.parametrize("options, message", [
+    ({"cohort_role": "development"}, "require explicit"),
+    ({"cohort_role": "development", "personal_pids": []}, "nonempty JSON list"),
+    ({"cohort_role": "development", "personal_pids": {"pid": "1"}}, "nonempty JSON list"),
+    ({"cohort_role": "development", "personal_pids": ["1", "1"]}, "unique"),
+    ({"cohort_role": "development", "personal_pids": [1, "1"]}, "unique"),
+    ({"cohort_role": "development", "personal_pids": ["unknown"]}, "Unknown"),
+    ({"cohort_role": "development", "personal_pids": ["../1"]}, "Unsafe"),
+    ({"cohort_role": "development", "personal_pids": ["1"], "limit_test_participants": 1}, "cannot be combined"),
+    ({"cohort_role": "invalid"}, "Cohort role"),
+])
+def test_invalid_explicit_cohort_fails_before_writing(tmp_path, options, message):
+    out = tmp_path / "bundle"
+    with pytest.raises(ValueError, match=message):
+        data.prepare(fixture_rows(), out, **options)
+    assert not out.exists()
+
+
+def test_explicit_evaluation_cohort_stays_inside_fixed_test_split(tmp_path):
+    rows = fixture_rows()
+    default = data.prepare(rows, tmp_path / "default")
+    selected = default["splits"]["test"][:1]
+    manifest = data.prepare(rows, tmp_path / "explicit", personal_pids=selected)
+    assert manifest["splits"] == default["splits"]
+    assert manifest["evaluation_pids"] == selected
+    assert manifest["cohort_role"] == "evaluation"
+    assert (tmp_path / "explicit/eval/personas.json").is_file()
+    with pytest.raises(ValueError, match="fixed test split"):
+        data.prepare(rows, tmp_path / "invalid", personal_pids=default["splits"]["train"][:1])
+    assert not (tmp_path / "invalid").exists()
+
+
+def test_registered_personal_evaluation_can_cross_original_split_without_shared_leakage(tmp_path):
+    rows = fixture_rows()
+    original = data.prepare(rows, tmp_path / "original")
+    selected = sorted(original["splits"]["train"][:2] + original["splits"]["test"][:1])
+    out = tmp_path / "new_evaluation"
+    manifest = data.prepare(rows, out, personal_pids=selected, personal_only_evaluation=True)
+    assert manifest["splits"] == original["splits"]
+    assert manifest["evaluation_pids"] == selected
+    assert manifest["allowed_conditions"] == ["empty", "personal", "shuffled"]
+    assert manifest["participant_selection"]["outside_original_test_split"] == sorted(set(selected) - set(original["splits"]["test"]))
+    assert not (out / "shared").exists()
+    assert json.loads((out / "eval/pids.json").read_text()) == selected
+    for pid in selected:
+        train = data.read_jsonl(out / "personal" / pid / "train.jsonl")
+        val = data.read_jsonl(out / "personal" / pid / "validation.jsonl")
+        assert not {r["qid"] for r in train} & {r["qid"] for r in val}
+        assert all(r["qid"] not in manifest["excluded_evaluation_qids"] for r in train + val)
+        assert all(r["context_qids"] == [] for r in train + val)
+    assert data.load_manifest(out) == manifest
+
+
+@pytest.mark.parametrize("extra", [{}, {"cohort_role": "development", "personal_pids": ["1"]}])
+def test_personal_only_evaluation_requires_explicit_evaluation_registration(tmp_path, extra):
+    with pytest.raises(ValueError, match="explicit evaluation cohort"):
+        data.prepare(fixture_rows(), tmp_path / "bundle", personal_only_evaluation=True, **extra)
+    assert not (tmp_path / "bundle").exists()
+
+
+def test_default_cohort_manifest_is_unchanged_by_explicit_default_options(tmp_path):
+    a = data.prepare(fixture_rows(), tmp_path / "a")
+    b = data.prepare(fixture_rows(), tmp_path / "b", cohort_role="evaluation", personal_pids=None)
+    assert a == b
+    assert "cohort_role" not in a and "participant_selection" not in a
+
+
+@pytest.mark.parametrize("arguments", [
+    ["--cohort-role", "development"],
+    ["--personal-pids-file", "unused.json", "--limit-test-participants", "1"],
+])
+def test_cli_rejects_missing_or_conflicting_cohort_selection(tmp_path, monkeypatch, arguments):
+    monkeypatch.setattr("sys.argv", ["lora_data", "--out", str(tmp_path / "bundle"), *arguments])
+    with pytest.raises(SystemExit) as error:
+        data.main()
+    assert error.value.code == 2
+    assert not (tmp_path / "bundle").exists()
+
+
 def test_bundle_is_immutable_and_detects_changed_data(tmp_path):
     out = tmp_path / "bundle"
     data.prepare(fixture_rows(), out)

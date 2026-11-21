@@ -1,0 +1,3 @@
+pid,condition,request_order,qid,question_type,reason,raw,column
+195,lora_personal,8,QID168,TE,"{'valid': False, 'value': None}","1,000",
+1798,lora_personal,8,QID170,TE,"{'valid': False, 'value': None}","1,000",

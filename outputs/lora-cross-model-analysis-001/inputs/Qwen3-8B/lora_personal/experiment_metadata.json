@@ -1,0 +1,72 @@
+{
+  "experiment_name": "Qwen3-8B Twin2K lora_personal",
+  "run_id": "personal",
+  "condition": "lora_personal",
+  "created_utc": "2026-11-15T03:11:37.448427+00:00",
+  "model_label": "Qwen3-8B",
+  "model": "Qwen/Qwen3-8B",
+  "dataset_repo": "LLM-Digital-Twin/Twin-2K-500",
+  "dataset_revision": "f883165a3026fde855dfd448e0cd16443ab257b6",
+  "full_cohort_n": 2058,
+  "n_participants": 200,
+  "complete_cohort": false,
+  "target_truth": "wave4_Q_wave1_3_A",
+  "human_retest": "wave4_Q_wave4_A",
+  "temperature": 0.0,
+  "scoring": "Twin2K released-evaluator-aligned field scoring and equal-weight 17-task participant mean",
+  "scoring_version": "corrected_official_anchor_pooling_parser_v6",
+  "anchoring_rule": "Pool held-out Wave1-3 values for QID164/QID166 and QID168/QID170 separately across all 2,058 participants; use pooled 10th-90th percentile thresholds; threshold ties map to the lower decile.",
+  "mean_model_accuracy": 0.6467265359477125,
+  "mean_human_accuracy": 0.8203109150326797,
+  "human_relative_accuracy": 0.7883919671140156,
+  "bootstrap_ci": {
+    "n_boot": 10000,
+    "seed": 42,
+    "model_accuracy_ci95": [
+      0.6373059636437909,
+      0.6564523529411764
+    ],
+    "human_accuracy_ci95": [
+      0.8107080453431371,
+      0.82991975
+    ],
+    "relative_accuracy_ci95": [
+      0.7745201572719279,
+      0.8029175071799107
+    ]
+  },
+  "coverage": {
+    "scored_fields": 18792,
+    "zero_credit_unconvertible_fields": 0,
+    "invalid_question_objects": 2,
+    "participants_with_missing_fields": 2,
+    "duplicate_replies_in_raw_jsonl": 0,
+    "replies_outside_participant_questions": 0
+  },
+  "adaptation": {
+    "elicitation": "v6_per_question",
+    "parser_input": "one reply per question, Jay's conversion path unchanged",
+    "cot_final_response": false,
+    "unparseable_rule": "zero credit"
+  },
+  "vendored_core_sha256": "9f214d54f584ed0b3c60efe63442a45de1d89c28697d9937cdca2751e23def01",
+  "environment": {
+    "backend": "transformers",
+    "elicitation": "v6_per_question",
+    "dtype": "bfloat16",
+    "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+    "git_commit": null,
+    "fingerprint": {
+      "git_commit": null,
+      "gpu": [
+        "NVIDIA A100-SXM4-80GB"
+      ],
+      "packages": {
+        "torch": "2.8.0",
+        "transformers": "4.57.1",
+        "vllm": null
+      },
+      "python": "3.11"
+    }
+  }
+}

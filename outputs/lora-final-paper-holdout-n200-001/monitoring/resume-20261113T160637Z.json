@@ -1,0 +1,60 @@
+{
+  "campaign": "lora-final-paper-holdout-n200-001",
+  "action": "resume_after_clean_budget_limit",
+  "launched_at": "2026-11-13T16:06:37.380810+00:00",
+  "invocation_budget_hours": 10,
+  "approximate_budget_cutoff_utc": "2026-11-14T02:06:37.380810+00:00",
+  "pid": 4437,
+  "runtime_hostname": "f5c5e13965d8",
+  "source_id": "79ed913f80aa601b1e7db996679bfa2f08b28a1a92df6ef3b04bb356e9b8ced9",
+  "environment": {
+    "python": "3.11.15",
+    "torch": "2.8.0+cu128",
+    "transformers": "4.57.1",
+    "peft": "0.17.1",
+    "gpu": "NVIDIA A100-SXM4-40GB",
+    "memory_mib": 40960,
+    "driver": "580.82.07"
+  },
+  "verification": {
+    "source_and_input_manifests_passed": true,
+    "tokenization_preflight_passed_for_all_four_models": true,
+    "guarded_recovery": "Existing 1455 final-output left untouched; no recovery move needed.",
+    "live_process_observed": {
+      "elapsed": "00:41",
+      "cpu_time": "00:00:40",
+      "stat": "Rsl"
+    },
+    "phase_at_verification": "startup validation; generation not yet verified",
+    "notebook_supervision_running": true,
+    "notebook_saving_conflict": "Existing notebook save conflict retained; notebook was not reloaded or overwritten."
+  },
+  "prior_runner_status": {
+    "completed_models": [
+      "Qwen/Qwen3-0.6B",
+      "Qwen/Qwen3-1.7B"
+    ],
+    "completed_targets": 600,
+    "expected_targets": 800,
+    "max_wall_hours_this_invocation": 10,
+    "pid": 19588,
+    "status": "budget_limit",
+    "updated_at": "2026-11-13T08:48:16.683896+00:00"
+  },
+  "prior_4b_evaluation_status": {
+    "completed_requests": {
+      "empty": 12600,
+      "personal": 12600,
+      "shuffled": 3477
+    },
+    "condition": "shuffled",
+    "expected_requests_per_condition": 12600,
+    "experiment_sha256": "0390bcffcdd185312a27ccfdbc3fca3bde3e1638c41cbe4e1154d60493e29c1b",
+    "pid": "1520",
+    "request_order": 12,
+    "status": "budget_limit",
+    "updated_at": "2026-11-13T08:48:13.600796+00:00",
+    "wall_seconds_this_invocation": 16082.100902462
+  },
+  "remaining_4b_requests_at_launch": 9123
+}

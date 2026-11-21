@@ -6,12 +6,16 @@ bundle, NOT the published full-text baseline. Mock runs are plumbing tests.
 from __future__ import annotations
 
 import argparse
+from datetime import datetime, timezone
 import hashlib
 import json
+import math
 import os
 from pathlib import Path
 import random
 import re
+import tempfile
+import time
 
 from src import prompts_v6, provenance
 
@@ -52,7 +56,7 @@ def guard_output(output, identity, resume=False):
         write_json(path, identity)
 
 
-def load_done(path, expected):
+def load_done(path, expected, expected_donors=None):
     """Fail closed on torn/duplicate/foreign rows rather than quietly drop data."""
     done = set()
     if Path(path).exists():
@@ -64,8 +68,10 @@ def load_done(path, expected):
                     raise ValueError("duplicate, unexpected, or mismatched request")
                 if not isinstance(row["raw_output"], str):
                     raise ValueError("raw_output must be text")
+                if expected_donors is not None and row.get("adapter_donor") != expected_donors.get(key[0]):
+                    raise ValueError("adapter donor differs from registered control")
             except (ValueError, KeyError, TypeError) as exc:
-                raise ValueError(f"Invalid saved record {path}:{number}; preserve it and start a new output") from exc
+                raise ValueError(f"Invalid saved record {path}:{number}: {exc}; preserve it and start a new output") from exc
             done.add(key)
     return done
 
@@ -75,6 +81,60 @@ def source_hashes():
     paths = sorted((ROOT / "src").glob("lora_*.py"))
     paths += [ROOT / "src" / name for name in ("prompts_v6.py", "score_v6.py", "v6_core.py")]
     return {str(p.relative_to(ROOT)): hash_file(p) for p in paths}
+
+
+def score_condition(output, condition, cohort, raw_sha, experiment_sha):
+    """Publish a complete scorer directory atomically; preserve interrupted attempts.
+
+    The completion record travels inside the directory being renamed. If the
+    process stops before the convenience marker beside raw.jsonl is written,
+    the next invocation can verify the published record and recover that marker.
+    """
+    from src import score_v6
+    from src.lora_data import hash_file
+
+    output = Path(output)
+    published = output / "results" / condition
+    scored = published / "scoring_v6"
+    committed = published / "score_complete.json"
+    marker = output / "runs" / condition / "score_complete.json"
+
+    def validate(saved, directory):
+        files = saved.get("files", {})
+        if (saved.get("raw_sha256") != raw_sha or saved.get("experiment_sha256") != experiment_sha
+                or saved.get("condition") != condition or "participant_summary.csv" not in files
+                or not directory.is_dir()
+                or set(files) != {p.name for p in directory.iterdir() if p.is_file()}
+                or any(not (directory / name).is_file() or hash_file(directory / name) != sha
+                       for name, sha in files.items())):
+            raise ValueError("Scored artifacts changed; use a fresh output")
+
+    if marker.exists():
+        saved = json.loads(marker.read_text())
+        validate(saved, scored)
+        if not committed.is_file() or json.loads(committed.read_text()) != saved:
+            raise ValueError("Published scoring completion record differs; use a fresh output")
+        return
+    if committed.exists():
+        saved = json.loads(committed.read_text())
+        validate(saved, scored)
+        write_json(marker, saved)
+        return
+    if published.exists():
+        raise ValueError("Unmarked published scoring output exists; preserve it and use a fresh output")
+
+    staging = output / ".scoring_staging"
+    staging.mkdir(parents=True, exist_ok=True)
+    attempt = Path(tempfile.mkdtemp(prefix=condition + "-", dir=staging))
+    score_v6.score_run(condition, output / "runs", attempt, cohort=cohort)
+    staged_scores = attempt / condition / "scoring_v6"
+    saved = {"raw_sha256": raw_sha, "experiment_sha256": experiment_sha, "condition": condition,
+             "files": {p.name: hash_file(p) for p in staged_scores.iterdir() if p.is_file()}}
+    validate(saved, staged_scores)
+    write_json(attempt / condition / "score_complete.json", saved)
+    published.parent.mkdir(parents=True, exist_ok=True)
+    (attempt / condition).replace(published)
+    write_json(marker, saved)
 
 
 def adapter_inventory(adapters, conditions, pids, bundle, model, revision):
@@ -160,6 +220,9 @@ def summarize(output, conditions, pids, mock=False):
                             dtype={"pid": str}).set_index("pid")
         if table.index.has_duplicates or set(table.index) != set(pids):
             raise ValueError("Scored participant coverage differs from the registered evaluation cohort")
+        values = table[["model_accuracy", "human_accuracy"]].to_numpy(dtype=float)
+        if not np.isfinite(values).all() or (values < 0).any() or (values > 1).any():
+            raise ValueError("Scored participant values must be finite and within [0, 1]")
         tables[condition] = table.loc[pids]
     comparisons = []
     for left, right in (("shared", "profile"), ("personal", "empty"), ("personal", "shuffled"),
@@ -177,16 +240,18 @@ def summarize(output, conditions, pids, mock=False):
         key: float(100 * value.model_accuracy.mean()) for key, value in tables.items()},
         "paired_contrasts": comparisons,
         "notes": ["Mock outputs are plumbing tests, not research results." if mock else
-                  "Small pilots validate execution; they do not establish an efficacy claim.",
-                  "Profile is a bounded non-evaluation Q/A profile, not the published full-text baseline.",
-                  "Personal adapters use test participants' permitted background responses; shared adapter does not.",
+                  "Results describe the registered held-out evaluation cohort; they are not full-cohort estimates.",
+                  "Personal adapters use evaluation participants' permitted support responses; benchmark targets are excluded.",
                   "Frozen v6 targets Wave1-3 answers; Wave4 responses provide the human retest benchmark.",
                   "Pointwise participant bootstrap CIs; not corrected for multiple comparisons."]}
+    if set(conditions) & {"profile", "shared"}:
+        report["notes"].append("Profile is a bounded non-evaluation Q/A profile, not the published full-text baseline.")
     write_json(output / "comparison.json", report)
     return report
 
 
 def main(argv=None):
+    began = time.monotonic()
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--bundle", required=True, type=Path)
     parser.add_argument("--adapters", type=Path)
@@ -200,14 +265,23 @@ def main(argv=None):
     parser.add_argument("--dtype", choices=("bfloat16", "float16", "float32"), default="bfloat16")
     parser.add_argument("--backend", choices=("mock", "transformers"), default="transformers")
     parser.add_argument("--resume", action="store_true")
+    parser.add_argument("--max-wall-seconds", type=float,
+                        help="Operational time budget; stop cleanly between requests and resume the same identity")
     args = parser.parse_args(argv)
     if not re.fullmatch(r"[0-9a-f]{40}", args.revision):
         parser.error("--revision must be an immutable 40-character model commit SHA")
     if len(set(args.conditions)) != len(args.conditions) or args.max_context <= 0:
         parser.error("Conditions must be unique and max-context positive")
+    if args.max_wall_seconds is not None and (not math.isfinite(args.max_wall_seconds) or args.max_wall_seconds <= 0):
+        parser.error("--max-wall-seconds must be finite and positive")
     from src.lora_data import load_manifest, hash_file
-    from src import score_v6
     manifest = load_manifest(args.bundle)
+    if manifest.get("cohort_role", "evaluation") != "evaluation":
+        raise ValueError("Development bundles are for validation tuning only; benchmark evaluation is disabled")
+    allowed = manifest.get("allowed_conditions", CONDITIONS)
+    if not set(args.conditions) <= set(allowed):
+        raise ValueError("Requested conditions are not permitted by this registered evaluation bundle")
+    from src import score_v6
     pids = [str(pid) for pid in manifest["evaluation_pids"]]
     if not pids or len(pids) != len(set(pids)):
         raise ValueError("Bundle must register nonempty unique evaluation_pids")
@@ -247,62 +321,89 @@ def main(argv=None):
                 "environment": identity_environment,
                 "dataset_revision": manifest["dataset_revision"], "mock": args.backend == "mock"}
     guard_output(args.output, identity, args.resume)
-    generator = Generator(args.model, args.revision, args.dtype, args.max_context, args.backend)
-    for condition in args.conditions:
-        run_dir = args.output / "runs" / condition
-        run_dir.mkdir(parents=True, exist_ok=True)
-        config = {"run_id": condition, "condition": "lora_" + condition,
-                  "model": args.model, "model_revision": args.revision, "backend": args.backend,
-                  "engine": {"transformers": {"dtype": args.dtype}},
-                  "elicitation": "v6_per_question", "temperature": 0.0, "cot": False,
-                  "experiment_sha256": digest(identity)}
-        config_path = run_dir / "run_config.json"
-        if config_path.exists() and json.loads(config_path.read_text()) != config:
-            raise ValueError("Run configuration mismatch")
-        if not config_path.exists():
-            write_json(config_path, config)
-            provenance.record_session(run_dir, dict(current))
-        expected = {(pid, i): item["question"]["QuestionID"] for pid in pids
-                    for i, item in enumerate(cohort.people[pid].items)}
-        raw = run_dir / "raw.jsonl"
-        done = load_done(raw, expected)
-        with raw.open("a") as stream:
-            for pid in pids:
-                adapter_key = "shared" if condition == "shared" else donor.get(pid) if condition == "shuffled" else pid
-                generator.select(paths.get(adapter_key) if condition in {"shared", "personal", "shuffled"} else None)
-                persona = personas[pid] if condition in {"profile", "shared"} else ""
-                for order, item in enumerate(cohort.people[pid].items):
-                    if (pid, order) in done:
+    expected = {(pid, i): item["question"]["QuestionID"] for pid in pids
+                for i, item in enumerate(cohort.people[pid].items)}
+    completed_counts = {}
+    progress = {"condition": None, "pid": None, "request_order": None}
+
+    def record_status(status, **extra):
+        value = {"status": status, "updated_at": datetime.now(timezone.utc).isoformat(),
+                 "experiment_sha256": digest(identity), "wall_seconds_this_invocation": time.monotonic() - began,
+                 "expected_requests_per_condition": len(expected), "completed_requests": dict(completed_counts),
+                 **progress, **extra}
+        write_json(args.output / "evaluation_status.json", value)
+        return value
+
+    def budget_exhausted():
+        return args.max_wall_seconds is not None and time.monotonic() - began >= args.max_wall_seconds
+
+    generator = None
+    record_status("running")
+    try:
+        for condition in args.conditions:
+            progress.update(condition=condition, pid=None, request_order=None)
+            run_dir = args.output / "runs" / condition
+            run_dir.mkdir(parents=True, exist_ok=True)
+            config = {"run_id": condition, "condition": "lora_" + condition,
+                      "model": args.model, "model_revision": args.revision, "backend": args.backend,
+                      "engine": {"transformers": {"dtype": args.dtype}},
+                      "elicitation": "v6_per_question", "temperature": 0.0, "cot": False,
+                      "experiment_sha256": digest(identity)}
+            config_path = run_dir / "run_config.json"
+            if config_path.exists() and json.loads(config_path.read_text()) != config:
+                raise ValueError("Run configuration mismatch")
+            if not config_path.exists():
+                write_json(config_path, config)
+                provenance.record_session(run_dir, dict(current))
+            raw = run_dir / "raw.jsonl"
+            expected_donors = donor if condition == "shuffled" else {}
+            done = load_done(raw, expected, expected_donors)
+            completed_counts[condition] = len(done)
+            with raw.open("a") as stream:
+                for pid in pids:
+                    missing = [(order, item) for order, item in enumerate(cohort.people[pid].items)
+                               if (pid, order) not in done]
+                    if not missing:
                         continue
-                    question = prompts_v6.remove_answers(item["question"])
-                    system, user = prompts_v6.render(persona, question, item.get("context_text", ""))
-                    reply = generator.generate(system, user, prompts_v6.max_tokens_for(question))
-                    row = {"pid": pid, "request_order": order, "qid": question["QuestionID"],
-                           "item_id": f"v6_{order}", "raw_output": reply,
-                           "adapter_donor": donor[pid] if condition == "shuffled" else None}
-                    stream.write(json.dumps(row, ensure_ascii=False) + "\n")
-                    stream.flush()
-                    os.fsync(stream.fileno())
-                print(f"{condition}: finished participant {pid}", flush=True)
-        if load_done(raw, expected) != set(expected):
-            raise ValueError("Incomplete generation; scoring refused")
-        scored = args.output / "results" / condition / "scoring_v6"
-        marker = run_dir / "score_complete.json"
-        raw_sha = hash_file(raw)
-        if marker.exists():
-            saved = json.loads(marker.read_text())
-            if saved["raw_sha256"] != raw_sha or any(
-                    not (scored / name).is_file() or hash_file(scored / name) != sha
-                    for name, sha in saved["files"].items()):
-                raise ValueError("Scored artifacts changed; use a fresh output")
-        else:
-            if scored.exists():
-                raise ValueError("Partial scoring output exists; preserve it and score into a new directory")
-            score_v6.score_run(condition, args.output / "runs", args.output / "results", cohort=cohort)
-            write_json(marker, {"raw_sha256": raw_sha, "files": {
-                p.name: hash_file(p) for p in scored.iterdir() if p.is_file()}})
-    report = summarize(args.output, args.conditions, pids, args.backend == "mock")
-    print(json.dumps(report, indent=2))
+                    progress.update(pid=pid, request_order=missing[0][0])
+                    if budget_exhausted():
+                        return record_status("budget_limit")
+                    if generator is None:
+                        generator = Generator(args.model, args.revision, args.dtype, args.max_context, args.backend)
+                    adapter_key = "shared" if condition == "shared" else donor.get(pid) if condition == "shuffled" else pid
+                    generator.select(paths.get(adapter_key) if condition in {"shared", "personal", "shuffled"} else None)
+                    persona = personas[pid] if condition in {"profile", "shared"} else ""
+                    for order, item in missing:
+                        progress.update(request_order=order)
+                        if budget_exhausted():
+                            return record_status("budget_limit")
+                        question = prompts_v6.remove_answers(item["question"])
+                        system, user = prompts_v6.render(persona, question, item.get("context_text", ""))
+                        reply = generator.generate(system, user, prompts_v6.max_tokens_for(question))
+                        row = {"pid": pid, "request_order": order, "qid": question["QuestionID"],
+                               "item_id": f"v6_{order}", "raw_output": reply,
+                               "adapter_donor": donor[pid] if condition == "shuffled" else None}
+                        stream.write(json.dumps(row, ensure_ascii=False) + "\n")
+                        stream.flush()
+                        os.fsync(stream.fileno())
+                        done.add((pid, order))
+                        completed_counts[condition] = len(done)
+                    record_status("running")
+                    print(f"{condition}: finished participant {pid}", flush=True)
+            if load_done(raw, expected, expected_donors) != set(expected):
+                raise ValueError("Incomplete generation; scoring refused")
+            marker = run_dir / "score_complete.json"
+            committed = args.output / "results" / condition / "score_complete.json"
+            if not marker.exists() and not committed.exists() and budget_exhausted():
+                return record_status("budget_limit")
+            score_condition(args.output, condition, cohort, hash_file(raw), digest(identity))
+        report = summarize(args.output, args.conditions, pids, args.backend == "mock")
+        record_status("complete", comparison_sha256=hash_file(args.output / "comparison.json"))
+        print(json.dumps(report, indent=2))
+        return report
+    except BaseException as exc:
+        record_status("failed", error=f"{type(exc).__name__}: {exc}")
+        raise
 
 
 if __name__ == "__main__":

@@ -1,0 +1,143 @@
+--- results_before_lora.tex
++++ results_with_lora.tex
+@@ -4,7 +4,7 @@
+ We ask five research questions.
+ RQ1 asks what twin accuracy measures.
+ RQ2 asks whether twin behavior is attributable to the individual.
+-RQ3 asks whether person information is missing from the model or present and unused.
++RQ3 asks whether person information is encoded and whether steering or weight adaptation makes it useful for prediction.
+ RQ4 asks what a twin population says about the real population.
+ RQ5 asks which pipeline choices change the conclusions (Sec.~\ref{sec:pipeline}).
+ 
+@@ -13,13 +13,13 @@
+ 
+ The usual floor, a uniform random guess at 59.17, hides most of what a twin gets for free.
+ A predictor that gives every person the item median scores 75.53 [75.22, 75.83].
+-That is above the published GPT-4.1-mini twin at 71.71 and above every twin we built (Table~\ref{tab:main}, Fig.~\ref{fig:teaser}a).
++That is above the published GPT-4.1-mini twin at 71.71 and above every full-population condition in Table~\ref{tab:main} (Fig.~\ref{fig:teaser}a).
+ Measured from the prior, our twins have negative skill, from $-2.42$ to $-1.21$ for the best twin at each size, while the human retest keeps a margin of 6.2 points.
+ That margin is real person signal, and it is what the twins miss.
+ Of the 20 text, grounded, and PSII twins, none beats the prior on more than 1 of the 17 tasks or by more than 0.3 points, while the human retest beats it on 16 (Appendix~\ref{app:floor}).
+ \emph{Most of a twin's score is available to a predictor that never looks at the person, so accuracy alone cannot show that a twin simulates anyone.}
+ 
+-\subsection{RQ2. Behavior Is Not Attributable to the Person}
++\subsection{RQ2. Limited Identity Effects from Prompting and Steering}
+ \label{sec:rq2}
+ 
+ % Two-column floats appear one page after they are defined, so this one
+@@ -27,7 +27,7 @@
+ \begin{figure*}[t]
+ \centering
+ \includegraphics[width=\textwidth]{figures/fig4_mechanism}
+-\caption{(a) Person vectors from Qwen3-8B block 17 linearly encode each person's traits (ridge probe on 1,825 people, best non-vector baseline in gray). (b) At every size and its selected $\alpha$, a person's own vector scores no better than a stranger's on 1,858 held-out people (filled), and the estimates on 200 development people (hollow) did not replicate. $^{\ddagger}$Post-hoc sensitivity analysis after a failed output-quality check. Bars are 95\% paired bootstrap intervals, and the band is each size's text effect (full transcript minus empty). (c) In Qwen3-8B, steering at the same block and norm moves choices when the direction is built while the model answers gambles, but not when it is built while the model reads profiles, which is how person vectors are made.}
++\caption{(a) Person vectors from Qwen3-8B block 17 linearly encode each person's traits (ridge probe on 1,825 people, best non-vector baseline in gray). (b) At every size and its selected $\alpha$, own-minus-stranger accuracy intervals include zero on 1,858 held-out people (filled); the estimates on 200 development people are shown hollow. $^{\ddagger}$Post-hoc sensitivity analysis after a failed output-quality check. Bars are 95\% paired bootstrap intervals, and the band is each size's text effect (full transcript minus empty). (c) In Qwen3-8B, steering at the same block and norm moves choices when the direction is built while the model answers gambles, but not when it is built while the model reads profiles, which is how person vectors are made.}
+ \label{fig:mechanism}
+ \end{figure*}
+ 
+@@ -58,9 +58,9 @@
+ 
+ Single tasks swing by tens of points between adjacent sizes (Fig.~\ref{fig:robust}b).
+ On less-is-more, the full transcript gains 3.7 points at 1.7B and loses 30.6 at 4B.
+-\emph{A twin responds to having a persona, but not to whose persona it has, and an effect measured at one size predicts nothing about the next.}
+-
+-\subsection{RQ3. The Person Is Decodable but Unused}
++\emph{Persona effects vary across model sizes, while the tested steering interventions do not establish an own-versus-stranger accuracy advantage.}
++
++\subsection{RQ3. Person Information Is Decodable; Steering Gains Are Uncertain}
+ \label{sec:rq3}
+ 
+ The person vectors carry the person.
+@@ -76,7 +76,83 @@
+ A task direction built the same way at each smaller size, with both answer orders, moves choices toward risk at 4B but not at 0.6B or 1.7B (Appendix~\ref{app:steering}), so at the two smallest sizes we cannot show that steering carries a direction into behavior.
+ The transcript holds the answers behind the trait scores, so the probe may decode stored answers rather than abstract traits.
+ Either way, the information is there.
+-\emph{The model represents the person while reading their data, but it does not read that representation when it answers.}
++\emph{Person information is decodable from these activations, but the tested person-vector interventions do not establish an accuracy advantage over stranger vectors.}
++
++% BEGIN LoRA insertion
++% Insert after the current Section 5.3 and before the population/PPI subsection.
++% Requires graphicx. Figures may be placed beside the main manuscript, or set
++% \newcommand{\lorafiguredir}{path/to/figures} before this fragment is included.
++\providecommand{\lorafiguredir}{figures}
++\subsection{Personal LoRA: Learning and Behavioral Prediction}
++\label{sec:lora}
++
++The steering results leave open whether person-specific information can influence
++behavioral predictions when learned through weight adaptation. We trained personal
++low-rank adaptation (LoRA) adapters for Qwen3-0.6B, 1.7B, 4B, and 8B on the same
++frozen subset of 200 evaluation participants, excluding all recorded development
++and tuning participants. Training used Wave 1--3 support responses, with benchmark
++questions excluded from both training and support validation. Recipes were
++selected using development validation loss and frozen before benchmark evaluation.
++We compared the unadapted model, each participant's own adapter, and a fixed
++stranger's adapter using greedy decoding with thinking disabled and the frozen
++grader. Settings and numerical results appear in Appendix~\ref{app:lora}.
++
++\begin{figure*}[t]
++    \centering
++    \includegraphics[width=\textwidth]{\lorafiguredir/fig_lora_identity.pdf}
++    \caption{Personal LoRA on 200 evaluation participants.
++    (a) Held-out support-answer loss: filled points pool ten stranger adapters;
++    hollow points use only the fixed benchmark donor. Positive differences favor
++    the own adapter. Pooled intervals exclude zero at all four sizes; single-donor
++    intervals exclude zero only at 4B.
++    (b) Behavioral benchmark identity effect, own minus stranger; the interval
++    excludes zero only at 8B.
++    (c) Own and stranger adapters relative to the unadapted base. Own-adapter point
++    estimates are below base at 1.7B--8B; intervals exclude zero at 1.7B and 4B,
++    but include zero at 8B. Bars are pointwise, unadjusted 95\% participant-bootstrap
++    intervals (10,000 resamples). The loss diagnostic and stranger-minus-base
++    contrast are post hoc. Loss and benchmark comparisons use different questions,
++    outcomes, and donor pooling. \S: 0.6B used learning rate
++    $2\times10^{-4}$; other sizes used $4\times10^{-4}$.}
++    \label{fig:lora-identity}
++\end{figure*}
++
++\paragraph{Behavioral identity and adaptation effects.}
++Own minus stranger measures the benefit of matching the adapter to the participant;
++own minus base measures the overall benefit of adaptation. These contrasts give
++different conclusions (Fig.~\ref{fig:lora-identity}b,c). At 8B, own outperforms
++stranger by 1.71 percentage points [0.63, 2.75], but own scores 64.67 against
++65.23 for base. Its own-minus-base difference is $-0.55$ [$-1.67$, 0.59], so
++improvement over base is not established. At 0.6B, own and stranger both improve
++on base, by 3.45 and 3.29 points, while their difference remains uncertain.
++At 1.7B and 4B, own adapters reduce benchmark performance relative to base, and
++their identity-effect intervals include zero.
++
++\paragraph{Held-out support-answer diagnostic.}
++To assess whether the adapters learned person-linked information, we added a
++loss diagnostic after observing the 0.6B benchmark result, fixing its design
++before computing diagnostic outcomes. We measured teacher-forced answer-token
++negative log likelihood on responses associated with 25 held-out support question
++identifiers per participant; no benchmark question entered this analysis. Each
++own adapter was compared with ten strangers, retaining only questions on which
++neither adapter had trained. We averaged eligible stranger--answer comparisons
++within participant, then across participants. All 800 adapter-level validation-loss
++reproduction checks passed.
++
++Own adapters achieved lower support loss than pooled strangers at every size,
++with all four pointwise intervals above zero (Fig.~\ref{fig:lora-identity}a).
++With only the benchmark's fixed donor, the clean-question loss interval excludes
++zero only at 4B. The pooled result provides evidence of person-linked learning
++on unseen support questions; it is not a replication of the behavioral contrast,
++which uses different questions, generated answers, and one donor.
++
++These results qualify a general claim that person information is unused.
++Person-linked learning is detectable in held-out support-answer fit, and an
++identity-matching advantage is detectable on the behavioral benchmark at 8B.
++Neither finding alone establishes that personalization produces a better
++behavioral predictor than the unadapted model.
++
++% END LoRA insertion
+ 
+ % [REFINE-TODO] RQ1 to RQ3 headings state the answer, but this one states a topic. Once heterogeneity lands, consider e.g. "RQ4. Twins Add Almost Nothing About the Population".
+ \subsection{RQ4. What the Twins Say About the Population}
+@@ -113,7 +189,7 @@
+ Two scoring choices then decide whether PSII beats the plain prompt at 1.7B.
+ Dropping unparseable answers, as the benchmark authors do, puts PSII ahead, and scoring them as wrong puts it behind.
+ Moving from the authors' scorer to ours turns PSII's margin from $+2.5$ into $-8.2$ points.
+-Finally, runs on different hardware and backends differ by \ph{noise floor}, so our identity tests use matched environments.
++Finally, runs on different hardware and backends differ by \ph{noise floor}, so our steering identity tests use matched environments. The LoRA training-hardware transition is documented in Appendix~\ref{app:lora}.
+ \emph{Choices outside the method can flip the sign of a method comparison, so every twin study must attribute them.}
+ 
+ \begin{table}[t]

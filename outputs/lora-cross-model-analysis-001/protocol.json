@@ -1,0 +1,36 @@
+{
+  "study": "lora-cross-model-analysis-001",
+  "written_at": "2026-11-15",
+  "status": "Post hoc analysis of the completed campaign lora-final-paper-holdout-n200-001. Written after all four models' condition means and registered contrasts had been seen (0.6B on 2026-11-12, 1.7B on 2026-11-12, 4B on 2026-11-13, 8B on 2026-11-15), but before any statistic below was computed.",
+  "registered_analysis": {
+    "source": "inputs/final_protocol.json (Drive, created 2026-11-10T18:55Z, sha256 68f8423a...; unchanged per the 8B migration record)",
+    "primary": "personal minus shuffled, per model",
+    "secondary": "personal minus empty, per model",
+    "intervals": "pointwise 95% participant bootstrap, 10,000 replicates, seed 42",
+    "multiplicity_correction": null,
+    "model_reporting": "all four sizes; no selection using final results",
+    "not_found": "No interpretation addendum (decision rule, equivalence margin, loss-check threshold) was found in the repository or on Drive. Qwen3-0.6B was seen before any interpretation plan existed. No cross-model analysis was registered."
+  },
+  "gates": [
+    "Recompute every registered contrast and condition mean from the downloaded per-participant files; all must match the four comparison.json files to floating-point precision.",
+    "All 12 runs must contain exactly the 200 registered evaluation PIDs with identical per-person human_accuracy arrays.",
+    "The population lookup baseline (outputs/population-baseline-001, run lora-final-lookup) must cover the same PIDs with identical human_accuracy."
+  ],
+  "bootstrap": "One joint participant bootstrap shared by every statistic: 10,000 replicates drawn as numpy default_rng(42).integers(0, 200, 200) per replicate over the registered participant order, identical to score_v6.bootstrap_means. Percentile 95% intervals.",
+  "analyses": [
+    {"id": "A1", "name": "Registered results, as registered", "detail": "Condition means and both registered contrasts per model, pointwise intervals, no adjustment."},
+    {"id": "A2", "name": "Multiplicity sensitivity", "detail": "Holm adjustment across the four primary contrasts, using two-sided bootstrap p-values 2*min(P(delta*<=0), P(delta*>=0)). Labelled as a sensitivity analysis, not a registered test."},
+    {"id": "A3", "name": "Decomposition", "detail": "Per model, personal minus empty = (personal minus shuffled) + (shuffled minus empty): identity-specific part plus generic adapter part, each with intervals."},
+    {"id": "A4", "name": "Size comparisons", "detail": "Fixed in advance to three statistics for the identity effect (personal minus shuffled): the paired 8B minus 0.6B difference; the OLS slope on log10(nominal parameters in billions: 0.6, 1.7, 4, 8) across the four model means; the equal-weight mean across the four models. The same three statistics are reported for the generic adapter effect (shuffled minus empty) and for the empty-condition base score. Paired adjacent-size differences in the base score are descriptive."},
+    {"id": "A5", "name": "Per task", "detail": "Per model and task: means of the three conditions and the three contrasts. For personal minus shuffled per model: count of positive tasks and the drop-one-task minimum (equal 17-task weighting, as in the grader). Tasks with a single scored field (Dominator neglect, Omission bias, Outcome bias) are flagged."},
+    {"id": "A6", "name": "Floor and ceiling, paired", "detail": "Per model and condition: paired difference from the population lookup baseline and from human retest, with intervals; relative accuracy = model mean / human mean with intervals. Replaces the means-only LoRA comparison in docs/SCRATCH_BEHAVIOR_FOLLOWUPS.md."},
+    {"id": "A7", "name": "Person-level consistency", "detail": "Pearson correlations across the four models of per-person personal minus empty, of shuffled minus empty, of personal minus shuffled and of empty scores, with bootstrap intervals. The personal minus shuffled correlation is confounded by the shared donor map and is reported with that caveat."},
+    {"id": "A8", "name": "8B hardware disclosure", "detail": "8B personal minus shuffled and personal minus empty separately for the 45 participants whose adapters were trained on the A100 80GB and the 155 trained on the A100 40GB, with their difference. Low power; a disclosure, not evidence."},
+    {"id": "A9", "name": "Output validity", "detail": "Invalid question objects and zero-credit fields per run, from the grader's metadata and invalid_generation_records."}
+  ],
+  "not_done": [
+    "No equivalence test: no margin was registered, and none is invented after the fact. Interval upper bounds are reported as the largest effects the data allow.",
+    "No claim about whether adapters learned person-specific information: the registered support-loss positive control (scripts/lora_loss_check.py) has no saved results.",
+    "No parser change or re-grading for the comma-formatted anchoring replies."
+  ]
+}

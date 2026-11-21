@@ -1,0 +1,66 @@
+{
+  "validated": true,
+  "condition": "empty",
+  "model": "Qwen/Qwen3-0.6B",
+  "participant_count": 200,
+  "request_count": 12600,
+  "source_and_data_match_frozen_protocol": true,
+  "experiment_sha256": "3e7c1c041064c292dca3ed1709d6fa787641a394a14667993e08c9026c6cd42b",
+  "raw_sha256": "b4a5e683725ec23a59e124734b24920bf780ab5971eff153cf0fad88207c102e",
+  "files": [
+    {
+      "file": "all_field_scores.csv.gz",
+      "sha256": "0832ca354a7d92f32340a23632a8bc443efd62572554e809e14e3f6fa9943469",
+      "match": true
+    },
+    {
+      "file": "all_participant_task_scores.csv",
+      "sha256": "9885611aedba83c57d96a6006f7db4c16d1a60147dd7df4943f0dee491fdea7a",
+      "match": true
+    },
+    {
+      "file": "bootstrap_ci_v6.csv",
+      "sha256": "7d8dba2681c0a440806d7136b9b87741f7baa4193b4bb4abccb3e1f3a756f464",
+      "match": true
+    },
+    {
+      "file": "experiment_metadata.json",
+      "sha256": "22547372786f469cf9be8d8621ca956d7a88ce364049f6718a3f3ecd55baff3a",
+      "match": true
+    },
+    {
+      "file": "invalid_generation_records.csv",
+      "sha256": "f1166332a406eedabd1a7ba549e5ba4122c9ef3f2b9a5fbe855b462aba12a4b0",
+      "match": true
+    },
+    {
+      "file": "participant_summary.csv",
+      "sha256": "ef7336f73194465482512035f32e8036dcd9a15f107054ebff79de10e6b52fd3",
+      "match": true
+    },
+    {
+      "file": "scoring_protocol_frozen.json",
+      "sha256": "49ad9a64598f63441e3020f31fb73406ed1c264a99f03b82370278f56c2827d7",
+      "match": true
+    },
+    {
+      "file": "task_summary.csv",
+      "sha256": "9b0fa2fda7f10823c28df05e910e960d0c56268af2196741ec375c4acd48c038",
+      "match": true
+    }
+  ],
+  "accuracy_percent": 57.17191176470588,
+  "ci95_percent": [
+    56.19314428104576,
+    58.19043464052287
+  ],
+  "coverage": {
+    "scored_fields": 18792,
+    "zero_credit_unconvertible_fields": 0,
+    "invalid_question_objects": 0,
+    "participants_with_missing_fields": 0,
+    "duplicate_replies_in_raw_jsonl": 0,
+    "replies_outside_participant_questions": 0
+  },
+  "staging_marker_sha256": "49d248f00388420cd14217151dad98abfda3336e1d6d8cbbbbc3661bb8a213c4"
+}
