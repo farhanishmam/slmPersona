@@ -1,0 +1,10 @@
+pid,condition,request_order,qid,question_type,reason,raw,column
+1050,persona_summary_zero_shot,22,QID290,Slider,"{'valid': False, 'reason': 'could_not_parse_slider'}","100  
+20  
+30  
+100  
+100  
+100  
+100  
+100  
+100",
