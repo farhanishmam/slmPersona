@@ -1,0 +1,8 @@
+{
+  "run_id": "qwen3-8b_rich_self_report_grounding_summary_colab-a100-v2",
+  "complete": true,
+  "new_responses": 98964,
+  "previous_responses": 94500,
+  "expected_responses": 193464,
+  "stop_reason": null
+}
