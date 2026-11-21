@@ -1,0 +1,60 @@
+{
+  "run_id": "qwen3-0.6b_persona_summary_zero_shot_colab-a100-v2",
+  "model": "Qwen/Qwen3-0.6B",
+  "condition": "persona_summary_zero_shot",
+  "variant": "persona_summary",
+  "backend": "vllm",
+  "max_new_tokens": "per question type (prompts_v6.max_tokens_for)",
+  "temperature": 0.0,
+  "n_pids": 2058,
+  "reflections": false,
+  "cot": false,
+  "elicitation": "v6_per_question",
+  "prompt_renderer": "src/prompts_v6.py (Jay's question_to_text, verbatim)",
+  "model_revision": null,
+  "engine": {
+    "vllm": {
+      "max_model_len": 49152,
+      "gpu_memory_utilization": 0.92,
+      "dtype": "float16",
+      "enforce_eager": true,
+      "enable_chunked_prefill": true,
+      "enable_prefix_caching": true,
+      "max_num_batched_tokens": 8192,
+      "max_num_seqs": {
+        "default": 16,
+        "Qwen/Qwen3-0.6B": 32,
+        "Qwen/Qwen3-1.7B": 32
+      },
+      "seed": 0
+    },
+    "transformers": {
+      "dtype": "float16"
+    }
+  },
+  "shuffled_seed": null,
+  "provenance": {
+    "git_commit": "f424ceee5f6f5bd6fc1e6a25775a169cdd46a2db",
+    "gpu": [
+      "NVIDIA A100-SXM4-40GB"
+    ],
+    "packages": {
+      "torch": "2.13.0",
+      "transformers": "5.16.1",
+      "vllm": "0.27.1"
+    },
+    "python": "3.12",
+    "git_dirty": false,
+    "details": "provenance.jsonl, environment.txt"
+  },
+  "selected_item_ids": null,
+  "fresh_routing": false,
+  "psii": null,
+  "durable_results_s3_uri": null,
+  "deadline_epoch": null,
+  "package_versions": {
+    "torch": "2.13.0",
+    "transformers": "5.16.1",
+    "pandas": "2.3.3"
+  }
+}

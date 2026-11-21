@@ -1,0 +1,8 @@
+{
+  "run_id": "qwen3-0.6b_persona_summary_zero_shot_colab-a100-v2",
+  "complete": true,
+  "new_responses": 129654,
+  "previous_responses": 0,
+  "expected_responses": 129654,
+  "stop_reason": null
+}

@@ -1,0 +1,8 @@
+{
+  "run_id": "qwen3-8b_persona_summary_zero_shot_percol-colab-a100-v2",
+  "complete": true,
+  "new_responses": 193464,
+  "previous_responses": 0,
+  "expected_responses": 193464,
+  "stop_reason": null
+}
