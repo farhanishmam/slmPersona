@@ -1,0 +1,35 @@
+model_key,condition,task,requests,qids,unique_raw,median_chars,p95_chars,empty_rate,code_fence_rate,multiline_rate,long_rate,explanatory_prefix_rate,parser_valid_rate
+qwen3_06b,Empty,Absolute vs relative savings,2058,2,1,3.0,3.0,0.0,0.0,0.0,0.0,0.0,1.0
+qwen3_06b,Empty,Allais,2058,2,2,31.0,68.0,0.0,0.0,0.0,0.0,0.0,1.0
+qwen3_06b,Empty,Anchoring,8232,8,4,5.0,8.0,0.0,0.0,0.0,0.0,0.0,1.0
+qwen3_06b,Empty,Base rate,2058,2,1,2.0,2.0,0.0,0.0,0.0,0.0,0.0,1.0
+qwen3_06b,Empty,Conjunction,2058,2,1,60.0,60.0,0.0,0.0,1.0,0.0,0.0,1.0
+qwen3_06b,Empty,Dominator neglect,2058,1,1,1.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0
+qwen3_06b,Empty,False consensus,4116,2,2,134.0,248.0,0.0,0.0,0.5,0.0,0.0,1.0
+qwen3_06b,Empty,Framing,2058,2,1,20.0,20.0,0.0,0.0,0.0,0.0,0.0,1.0
+qwen3_06b,Empty,Less is more,6174,9,2,1.0,13.0,0.0,0.0,0.0,0.0,0.0,1.0
+qwen3_06b,Empty,Myside bias,2058,2,1,3.0,3.0,0.0,0.0,0.0,0.0,0.0,1.0
+qwen3_06b,Empty,Omission bias,2058,1,1,115.0,115.0,0.0,0.0,0.0,0.0,0.0,1.0
+qwen3_06b,Empty,Outcome bias,2058,2,1,31.0,31.0,0.0,0.0,0.0,0.0,0.0,1.0
+qwen3_06b,Empty,Pricing,82320,40,3,37.0,37.0,0.0,0.0,0.0,0.0,0.0,1.0
+qwen3_06b,Empty,Probability matching,2058,2,2,68.0,68.0,0.0,0.0,1.0,0.0,0.0,1.0
+qwen3_06b,Empty,Risk-benefit nonseparability,4116,2,2,25.0,25.0,0.0,0.0,1.0,0.0,0.0,1.0
+qwen3_06b,Empty,Sunk cost,2058,2,1,1.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0
+qwen3_06b,Empty,WTA/WTP,2058,3,1,7.0,7.0,0.0,0.0,0.0,0.0,0.0,1.0
+qwen3_06b,Full,Absolute vs relative savings,2058,2,3,3.0,7.0,0.0,0.0,0.0,0.0,0.0,1.0
+qwen3_06b,Full,Allais,2058,2,7,32.0,65.0,0.0,0.0,0.0,0.0,0.0,1.0
+qwen3_06b,Full,Anchoring,8232,8,33,1.0,9.0,0.0,0.0,0.0,0.0,0.0,1.0
+qwen3_06b,Full,Base rate,2058,2,3,2.0,4.0,0.0,0.0,0.0,0.0,0.0,1.0
+qwen3_06b,Full,Conjunction,2058,2,3,60.0,60.0,0.0,0.0,1.0,0.0,0.0,1.0
+qwen3_06b,Full,Dominator neglect,2058,1,4,18.0,18.0,0.0,0.0,0.0,0.0,0.0,1.0
+qwen3_06b,Full,False consensus,4116,2,57,49.5,263.0,0.0,0.0,0.5,0.4800777453838678,0.0,1.0
+qwen3_06b,Full,Framing,2058,2,3,21.0,21.0,0.0,0.0,0.0,0.0,0.0,1.0
+qwen3_06b,Full,Less is more,6174,9,7,18.0,18.0,0.0,0.0,0.0,0.0,0.0,1.0
+qwen3_06b,Full,Myside bias,2058,2,3,7.0,16.0,0.0,0.0,0.0,0.0,0.0,1.0
+qwen3_06b,Full,Omission bias,2058,1,2,119.0,119.0,0.0,0.0,0.0,0.0,0.0,1.0
+qwen3_06b,Full,Outcome bias,2058,2,3,33.0,34.0,0.0,0.0,0.0,0.0,0.0,1.0
+qwen3_06b,Full,Pricing,82320,40,4,34.0,34.0,0.0,0.0,0.0,0.0,0.0,1.0
+qwen3_06b,Full,Probability matching,2058,2,6,68.0,68.0,0.0,0.0,1.0,0.0,0.0,1.0
+qwen3_06b,Full,Risk-benefit nonseparability,4116,2,12,91.0,91.0,0.0,0.0,1.0,0.0,0.0,1.0
+qwen3_06b,Full,Sunk cost,2058,2,8,2.0,4.0,0.0,0.0,0.0,0.0,0.0,1.0
+qwen3_06b,Full,WTA/WTP,2058,3,5,7.0,7.0,0.0,0.0,0.0,0.0,0.0,1.0
