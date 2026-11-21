@@ -1,0 +1,16 @@
+population,dfs,parsed_share,categorical_items
+human retest,0.9757,1.0,104
+population prior,0.5015,1.0,104
+GPT-4.1-mini,0.7177,1.0,104
+Summary 0.6B,0.3696,1.0,104
+Summary 1.7B,0.5235,0.9999,104
+Summary 4B,0.5153,1.0,104
+Summary 8B,0.5126,1.0,104
+PSII 0.6B,0.6304,0.9671,104
+PSII 1.7B,0.6283,0.8894,104
+PSII 4B,0.7216,0.9054,104
+PSII 8B,0.6576,0.9852,104
+Grounded 0.6B,0.445,0.9968,104
+Grounded 1.7B,0.6474,0.9847,104
+Grounded 4B,0.683,0.9999,104
+Grounded 8B,0.741,0.9951,104
