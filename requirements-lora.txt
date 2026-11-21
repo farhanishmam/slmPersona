@@ -1,0 +1,17 @@
+# Separate HF/PEFT environment for LoRA, Python 3.11 recommended.
+# Declared package constraints checked on PyPI; GPU execution still needs a smoke test.
+# These are direct dependency pins, not a fully hashed transitive lock.
+# Use one identical environment for every experimental condition.
+torch==2.8.0
+transformers==4.57.1
+peft==0.17.1
+accelerate==1.10.1
+huggingface-hub==0.35.3
+tokenizers==0.22.1
+safetensors==0.6.2
+numpy==2.2.6
+pandas==2.3.3
+pyarrow==21.0.0
+PyYAML==6.0.2
+tqdm==4.67.1
+pytest==8.4.2

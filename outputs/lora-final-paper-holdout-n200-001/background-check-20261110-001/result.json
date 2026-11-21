@@ -1,0 +1,29 @@
+{
+  "baseline_observed_utc": "2026-11-10 19:58:33 UTC",
+  "return_observed_utc": "2026-11-10 20:50:04 UTC",
+  "baseline_completed_targets": 30,
+  "latest_validated_completed_targets": 46,
+  "last_training_target": "Qwen/Qwen3-0.6B/personal/1455",
+  "last_recorded_job_start_utc": "2026-11-10T20:26:00.613442+00:00",
+  "runner_log_modified_utc": "2026-11-10T20:27:56.726Z",
+  "same_runner_pid": 6659,
+  "runtime_observation": "VS Code reports no assigned servers, zero active sessions, and Final200 removed outside extension or due to inactivity.",
+  "observed_failure": "FileNotFoundError reading 1455/training_config.json during validation after trainer subprocess completed.",
+  "artifact_audit": {
+    "config_found_in_drive": true,
+    "config_canonical_sha256": "5ac6d30b9355daa6426c2e44ae60fa2325760f1fd786ef23e0c4c56e611b64a1",
+    "tokenization_report_found": true,
+    "checkpoint_folder_present": true,
+    "checkpoint_folder_empty": true,
+    "final_adapter_present": false,
+    "training_result_present": false
+  },
+  "conclusion": "Training advanced after the baseline, but the session did not survive the full absence. This test does not establish reliable unattended execution for the existing VS Code runtime.",
+  "cause": "Unconfirmed. Runtime removal and temporary loss of mounted Drive paths may be related; timing alone does not prove the initiating cause.",
+  "recovery_plan": "Fresh Pro+ browser runtime with original source/environment; preserve metadata-only interrupted attempt; rerun same participant with same fixed recipe and seed; validate and skip completed adapters.",
+  "deviations": [
+    "Observed absence was approximately 52 minutes from baseline to readback, longer than the planned five-minute sleep test.",
+    "Exact sleep/wake timestamps were not independently measured.",
+    "No experiment parameters or participant selections changed."
+  ]
+}

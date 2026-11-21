@@ -67,7 +67,9 @@ models/
 !/results/final_analysis_summary-a100-v3/
 /results/final_analysis_summary-a100-v3/*.zip
 !/results/qwen3-*_persona_summary_zero_shot_percol-a100-v3/
-/outputs/
+/outputs/*
+# LoRA campaign outputs: the LoRA code reads them at these paths (see methods/lora/README.md).
+!/outputs/lora-*/
 /reflections/
 /routing/
 # no trailing slash: on Colab psii_vectors is a symlink to Drive, and git treats a symlink as a file
