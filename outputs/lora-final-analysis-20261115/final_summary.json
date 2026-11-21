@@ -1,0 +1,189 @@
+{
+  "analysis": {
+    "bootstrap_samples": 10000,
+    "bootstrap_seed": 42,
+    "confidence_level": 0.95,
+    "interval_scope": "pointwise",
+    "model_reporting": "Report all four model sizes; no selection using final evaluation results",
+    "multiplicity_correction": null,
+    "pairing": "Same frozen participants and one frozen stranger-adapter permutation across every model",
+    "primary_contrast": "personal-minus-shuffled",
+    "secondary_contrast": "personal-minus-empty",
+    "unit": "participant"
+  },
+  "completed_models": [
+    "Qwen/Qwen3-0.6B",
+    "Qwen/Qwen3-1.7B",
+    "Qwen/Qwen3-4B",
+    "Qwen/Qwen3-8B"
+  ],
+  "completed_targets": 800,
+  "deviations": [
+    "Supervised personal LoRA extension of the original zero-shot protocol",
+    "A registered 200-person subset, not the full 1,858-person paper holdout",
+    "Independent 20-person LoRA development cohort; all recorded tuning participants excluded",
+    "Matched regenerated empty/personal/shuffled controls with the unchanged v6 grader",
+    "One seed; pointwise participant bootstrap intervals are not multiplicity-adjusted",
+    "8B first155 adapters trained onA10040GB, remaining45 onA10080GB; all8B conditions generated onA10080GB"
+  ],
+  "evaluations": {
+    "Qwen/Qwen3-0.6B": {
+      "comparison": "/content/drive/MyDrive/twin2k-lora/lora-final-paper-holdout-n200-001/Qwen3-0.6B/evaluation/comparison.json",
+      "comparison_sha256": "beb6671f262dce58a0bbb888befdde578b806d9fc65e8b5607625c50226b7a01",
+      "report": {
+        "conditions": {
+          "empty": 57.17191176470588,
+          "personal": 60.62000980392157,
+          "shuffled": 60.466601307189535
+        },
+        "mock": false,
+        "n": 200,
+        "notes": [
+          "Results describe the registered held-out evaluation cohort; they are not full-cohort estimates.",
+          "Personal adapters use evaluation participants' permitted support responses; benchmark targets are excluded.",
+          "Frozen v6 targets Wave1-3 answers; Wave4 responses provide the human retest benchmark.",
+          "Pointwise participant bootstrap CIs; not corrected for multiple comparisons."
+        ],
+        "paired_contrasts": [
+          {
+            "ci95_high_pp": 4.10330829248366,
+            "ci95_low_pp": 2.7866891339869264,
+            "delta_pp": 3.4480980392156857,
+            "left": "personal",
+            "n": 200,
+            "right": "empty"
+          },
+          {
+            "ci95_high_pp": 0.7640924428104575,
+            "ci95_low_pp": -0.46859150326797283,
+            "delta_pp": 0.1534084967320266,
+            "left": "personal",
+            "n": 200,
+            "right": "shuffled"
+          }
+        ]
+      }
+    },
+    "Qwen/Qwen3-1.7B": {
+      "comparison": "/content/drive/MyDrive/twin2k-lora/lora-final-paper-holdout-n200-001/Qwen3-1.7B/evaluation/comparison.json",
+      "comparison_sha256": "f099097f8cc47d33035a3c6f91657f2294a65ccdbb354bb3b104fcb1ae8758c9",
+      "report": {
+        "conditions": {
+          "empty": 61.422973856209154,
+          "personal": 59.98791993464052,
+          "shuffled": 59.09229901960784
+        },
+        "mock": false,
+        "n": 200,
+        "notes": [
+          "Results describe the registered held-out evaluation cohort; they are not full-cohort estimates.",
+          "Personal adapters use evaluation participants' permitted support responses; benchmark targets are excluded.",
+          "Frozen v6 targets Wave1-3 answers; Wave4 responses provide the human retest benchmark.",
+          "Pointwise participant bootstrap CIs; not corrected for multiple comparisons."
+        ],
+        "paired_contrasts": [
+          {
+            "ci95_high_pp": -0.3718570261437912,
+            "ci95_low_pp": -2.517469607843136,
+            "delta_pp": -1.4350539215686262,
+            "left": "personal",
+            "n": 200,
+            "right": "empty"
+          },
+          {
+            "ci95_high_pp": 1.8937832924836608,
+            "ci95_low_pp": -0.0887621732026144,
+            "delta_pp": 0.8956209150326799,
+            "left": "personal",
+            "n": 200,
+            "right": "shuffled"
+          }
+        ]
+      }
+    },
+    "Qwen/Qwen3-4B": {
+      "comparison": "/content/drive/MyDrive/twin2k-lora/lora-final-paper-holdout-n200-001/Qwen3-4B/evaluation/comparison.json",
+      "comparison_sha256": "5aac00e194961dda9d5a94f1ee69e567eedaa7d6a18ba8bf7257339ab92a077a",
+      "report": {
+        "conditions": {
+          "empty": 65.50888888888889,
+          "personal": 64.35736928104575,
+          "shuffled": 63.72360130718954
+        },
+        "mock": false,
+        "n": 200,
+        "notes": [
+          "Results describe the registered held-out evaluation cohort; they are not full-cohort estimates.",
+          "Personal adapters use evaluation participants' permitted support responses; benchmark targets are excluded.",
+          "Frozen v6 targets Wave1-3 answers; Wave4 responses provide the human retest benchmark.",
+          "Pointwise participant bootstrap CIs; not corrected for multiple comparisons."
+        ],
+        "paired_contrasts": [
+          {
+            "ci95_high_pp": -0.11487528594771362,
+            "ci95_low_pp": -2.177710498366013,
+            "delta_pp": -1.1515196078431376,
+            "left": "personal",
+            "n": 200,
+            "right": "empty"
+          },
+          {
+            "ci95_high_pp": 1.7321698120915014,
+            "ci95_low_pp": -0.46777005718954373,
+            "delta_pp": 0.6337679738562085,
+            "left": "personal",
+            "n": 200,
+            "right": "shuffled"
+          }
+        ]
+      }
+    },
+    "Qwen/Qwen3-8B": {
+      "comparison": "/content/drive/MyDrive/twin2k-lora/lora-final-paper-holdout-n200-001/Qwen3-8B/evaluation/comparison.json",
+      "comparison_sha256": "6c4f33f3be35c0f0aa5cd8a54db19fe7de2402049f37760988e1919f42df50c6",
+      "report": {
+        "conditions": {
+          "empty": 65.22665359477125,
+          "personal": 64.67265359477125,
+          "shuffled": 62.96698366013073
+        },
+        "mock": false,
+        "n": 200,
+        "notes": [
+          "Results describe the registered held-out evaluation cohort; they are not full-cohort estimates.",
+          "Personal adapters use evaluation participants' permitted support responses; benchmark targets are excluded.",
+          "Frozen v6 targets Wave1-3 answers; Wave4 responses provide the human retest benchmark.",
+          "Pointwise participant bootstrap CIs; not corrected for multiple comparisons."
+        ],
+        "paired_contrasts": [
+          {
+            "ci95_high_pp": 0.5928650326797371,
+            "ci95_low_pp": -1.6668116421568644,
+            "delta_pp": -0.5540000000000017,
+            "left": "personal",
+            "n": 200,
+            "right": "empty"
+          },
+          {
+            "ci95_high_pp": 2.7457205065359465,
+            "ci95_low_pp": 0.6309872957516329,
+            "delta_pp": 1.7056699346405222,
+            "left": "personal",
+            "n": 200,
+            "right": "shuffled"
+          }
+        ]
+      }
+    }
+  },
+  "expected_targets": 800,
+  "final_test_evaluated": true,
+  "final_test_evaluation_complete": true,
+  "hardware_migration": "/content/drive/MyDrive/twin2k-lora/lora-final-paper-holdout-n200-001/hardware_migrations/a100-40gb-to-80gb-20261114/migration.json",
+  "hardware_migration_sha256": "8242eb7416d7fa2d8a26ddfecb1175542e13ef3bd03941fb27c22c05a220e39d",
+  "max_wall_hours_this_invocation": 10.0,
+  "note": "Frozen scientific settings unchanged; original protocols and755fit artifacts preserved",
+  "pid": 5900,
+  "status": "complete",
+  "updated_at": "2026-11-15T05:18:05.983234+00:00"
+}

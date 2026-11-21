@@ -1,0 +1,32 @@
+{
+  "notebook": "twin2k_lora_final_resume_20261110.ipynb",
+  "sha256": "2a29efd4f96ba5fb2ba0e2a0f496b94f5e3984d65cb7f6dd84303ea080438c10",
+  "drive_id": "1A0VoZz5b4zEzodwGBD4DqMpUkNZfx1XU",
+  "drive_parent_id": "1afc1hXOTLd3mz-fbFa8lv1CZLmU4b6C0",
+  "upload_authorized": true,
+  "shared": false,
+  "uploaded_utc": "2026-11-10T21:24:27.577Z",
+  "launch_verified": true,
+  "runner_pid": 3769,
+  "launched_utc": "2026-11-11T20:06:09.723Z",
+  "gpu": {
+    "name": "NVIDIA A100-SXM4-40GB",
+    "memory_mib": 40960,
+    "driver": "580.82.07"
+  },
+  "environment": {
+    "python": "3.11.15",
+    "torch": "2.8.0+cu128",
+    "transformers": "4.57.1",
+    "peft": "0.17.1"
+  },
+  "preparation_verified": true,
+  "recovery_archive": "recovery/20261110-runtime-loss/1455",
+  "training_progress_verified": true,
+  "completed_targets": 47,
+  "recovered_pid": "1455",
+  "recovered_fit_train_runtime_seconds": 97.4877,
+  "current_training_pid": "1466",
+  "verified_status_updated_utc": "2026-11-11T20:17:09.808782+00:00",
+  "verified_progress_modified_utc": "2026-11-11T20:17:20.585Z"
+}

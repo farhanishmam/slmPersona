@@ -1,0 +1,1420 @@
+{
+  "created_utc": "2026-09-21T02:17:12.660551+00:00",
+  "protocol": "layer_selection_content_split_differential_identifiability_v1",
+  "dataset": "LLM-Digital-Twin/Twin-2K-500",
+  "dataset_revision": "f883165a3026fde855dfd448e0cd16443ab257b6",
+  "persona_corpus_sha256": "3552ecf0331fd2d92c36854b0534ec5fb9b011e277e608ce1d89818fd0d2f63c",
+  "persona_source": "wave1_3_persona_text",
+  "uses_wave4_outcomes": false,
+  "n_total": 2058,
+  "n_layer": 200,
+  "seed": 42,
+  "length_metric": "unicode_character_count_wave1_3_persona_text",
+  "decile_method": "ordered_rank_floor_10r_over_N",
+  "per_decile": 20,
+  "pids": [
+    "138",
+    "77",
+    "1883",
+    "1699",
+    "395",
+    "1617",
+    "866",
+    "702",
+    "441",
+    "453",
+    "1716",
+    "1526",
+    "418",
+    "1917",
+    "1713",
+    "1314",
+    "312",
+    "1900",
+    "1864",
+    "23",
+    "141",
+    "1603",
+    "1086",
+    "937",
+    "100",
+    "490",
+    "539",
+    "239",
+    "1484",
+    "450",
+    "211",
+    "169",
+    "1580",
+    "38",
+    "1875",
+    "1539",
+    "1813",
+    "667",
+    "1624",
+    "1691",
+    "1275",
+    "311",
+    "137",
+    "813",
+    "1894",
+    "408",
+    "324",
+    "1244",
+    "1966",
+    "109",
+    "384",
+    "276",
+    "413",
+    "176",
+    "1514",
+    "143",
+    "1122",
+    "760",
+    "1039",
+    "1679",
+    "601",
+    "1970",
+    "403",
+    "1240",
+    "2037",
+    "72",
+    "1891",
+    "656",
+    "1294",
+    "723",
+    "726",
+    "1271",
+    "1318",
+    "886",
+    "1899",
+    "2056",
+    "818",
+    "1613",
+    "1822",
+    "1191",
+    "1222",
+    "1159",
+    "1689",
+    "174",
+    "970",
+    "1481",
+    "1008",
+    "695",
+    "1887",
+    "2036",
+    "532",
+    "1338",
+    "1300",
+    "1562",
+    "634",
+    "739",
+    "1756",
+    "758",
+    "429",
+    "862",
+    "943",
+    "955",
+    "697",
+    "1885",
+    "1934",
+    "924",
+    "481",
+    "1672",
+    "485",
+    "1804",
+    "1673",
+    "1776",
+    "1849",
+    "1194",
+    "1525",
+    "1171",
+    "935",
+    "933",
+    "825",
+    "1341",
+    "1794",
+    "1005",
+    "2049",
+    "732",
+    "1972",
+    "345",
+    "1272",
+    "120",
+    "1860",
+    "1465",
+    "5",
+    "1298",
+    "219",
+    "1980",
+    "856",
+    "1286",
+    "1234",
+    "447",
+    "974",
+    "522",
+    "290",
+    "149",
+    "1992",
+    "557",
+    "435",
+    "635",
+    "1173",
+    "1088",
+    "701",
+    "1750",
+    "1802",
+    "1312",
+    "1382",
+    "1652",
+    "703",
+    "299",
+    "1769",
+    "281",
+    "934",
+    "1556",
+    "579",
+    "309",
+    "1833",
+    "633",
+    "2023",
+    "552",
+    "1519",
+    "1293",
+    "1091",
+    "1524",
+    "618",
+    "454",
+    "853",
+    "994",
+    "617",
+    "972",
+    "1445",
+    "968",
+    "1749",
+    "2014",
+    "304",
+    "1152",
+    "1143",
+    "1515",
+    "1595",
+    "2011",
+    "1132",
+    "273",
+    "2057",
+    "1508",
+    "1343",
+    "478",
+    "1954",
+    "677",
+    "1551",
+    "1482",
+    "1301",
+    "1957",
+    "1094",
+    "888"
+  ],
+  "rows": [
+    {
+      "pid": "702",
+      "persona_char_length": 94089,
+      "length_decile": 0,
+      "ordered_rank": 16
+    },
+    {
+      "pid": "1713",
+      "persona_char_length": 94106,
+      "length_decile": 0,
+      "ordered_rank": 18
+    },
+    {
+      "pid": "866",
+      "persona_char_length": 94197,
+      "length_decile": 0,
+      "ordered_rank": 26
+    },
+    {
+      "pid": "1883",
+      "persona_char_length": 94295,
+      "length_decile": 0,
+      "ordered_rank": 39
+    },
+    {
+      "pid": "1716",
+      "persona_char_length": 94462,
+      "length_decile": 0,
+      "ordered_rank": 82
+    },
+    {
+      "pid": "1900",
+      "persona_char_length": 94466,
+      "length_decile": 0,
+      "ordered_rank": 83
+    },
+    {
+      "pid": "418",
+      "persona_char_length": 94482,
+      "length_decile": 0,
+      "ordered_rank": 92
+    },
+    {
+      "pid": "23",
+      "persona_char_length": 94505,
+      "length_decile": 0,
+      "ordered_rank": 103
+    },
+    {
+      "pid": "453",
+      "persona_char_length": 94509,
+      "length_decile": 0,
+      "ordered_rank": 104
+    },
+    {
+      "pid": "441",
+      "persona_char_length": 94544,
+      "length_decile": 0,
+      "ordered_rank": 123
+    },
+    {
+      "pid": "1864",
+      "persona_char_length": 94571,
+      "length_decile": 0,
+      "ordered_rank": 135
+    },
+    {
+      "pid": "77",
+      "persona_char_length": 94588,
+      "length_decile": 0,
+      "ordered_rank": 144
+    },
+    {
+      "pid": "138",
+      "persona_char_length": 94590,
+      "length_decile": 0,
+      "ordered_rank": 145
+    },
+    {
+      "pid": "1314",
+      "persona_char_length": 94591,
+      "length_decile": 0,
+      "ordered_rank": 146
+    },
+    {
+      "pid": "1617",
+      "persona_char_length": 94597,
+      "length_decile": 0,
+      "ordered_rank": 152
+    },
+    {
+      "pid": "312",
+      "persona_char_length": 94601,
+      "length_decile": 0,
+      "ordered_rank": 158
+    },
+    {
+      "pid": "1917",
+      "persona_char_length": 94605,
+      "length_decile": 0,
+      "ordered_rank": 164
+    },
+    {
+      "pid": "395",
+      "persona_char_length": 94612,
+      "length_decile": 0,
+      "ordered_rank": 172
+    },
+    {
+      "pid": "1526",
+      "persona_char_length": 94630,
+      "length_decile": 0,
+      "ordered_rank": 192
+    },
+    {
+      "pid": "1699",
+      "persona_char_length": 94630,
+      "length_decile": 0,
+      "ordered_rank": 193
+    },
+    {
+      "pid": "1875",
+      "persona_char_length": 94648,
+      "length_decile": 1,
+      "ordered_rank": 214
+    },
+    {
+      "pid": "1086",
+      "persona_char_length": 94652,
+      "length_decile": 1,
+      "ordered_rank": 219
+    },
+    {
+      "pid": "239",
+      "persona_char_length": 94677,
+      "length_decile": 1,
+      "ordered_rank": 237
+    },
+    {
+      "pid": "450",
+      "persona_char_length": 94690,
+      "length_decile": 1,
+      "ordered_rank": 244
+    },
+    {
+      "pid": "38",
+      "persona_char_length": 94727,
+      "length_decile": 1,
+      "ordered_rank": 273
+    },
+    {
+      "pid": "1691",
+      "persona_char_length": 94728,
+      "length_decile": 1,
+      "ordered_rank": 278
+    },
+    {
+      "pid": "1484",
+      "persona_char_length": 94738,
+      "length_decile": 1,
+      "ordered_rank": 292
+    },
+    {
+      "pid": "100",
+      "persona_char_length": 94744,
+      "length_decile": 1,
+      "ordered_rank": 299
+    },
+    {
+      "pid": "1539",
+      "persona_char_length": 94746,
+      "length_decile": 1,
+      "ordered_rank": 306
+    },
+    {
+      "pid": "1624",
+      "persona_char_length": 94757,
+      "length_decile": 1,
+      "ordered_rank": 317
+    },
+    {
+      "pid": "211",
+      "persona_char_length": 94763,
+      "length_decile": 1,
+      "ordered_rank": 324
+    },
+    {
+      "pid": "141",
+      "persona_char_length": 94780,
+      "length_decile": 1,
+      "ordered_rank": 338
+    },
+    {
+      "pid": "539",
+      "persona_char_length": 94780,
+      "length_decile": 1,
+      "ordered_rank": 339
+    },
+    {
+      "pid": "1603",
+      "persona_char_length": 94789,
+      "length_decile": 1,
+      "ordered_rank": 349
+    },
+    {
+      "pid": "1580",
+      "persona_char_length": 94795,
+      "length_decile": 1,
+      "ordered_rank": 356
+    },
+    {
+      "pid": "490",
+      "persona_char_length": 94796,
+      "length_decile": 1,
+      "ordered_rank": 359
+    },
+    {
+      "pid": "937",
+      "persona_char_length": 94811,
+      "length_decile": 1,
+      "ordered_rank": 380
+    },
+    {
+      "pid": "1813",
+      "persona_char_length": 94821,
+      "length_decile": 1,
+      "ordered_rank": 393
+    },
+    {
+      "pid": "169",
+      "persona_char_length": 94834,
+      "length_decile": 1,
+      "ordered_rank": 410
+    },
+    {
+      "pid": "667",
+      "persona_char_length": 94835,
+      "length_decile": 1,
+      "ordered_rank": 411
+    },
+    {
+      "pid": "1275",
+      "persona_char_length": 94847,
+      "length_decile": 2,
+      "ordered_rank": 430
+    },
+    {
+      "pid": "109",
+      "persona_char_length": 94860,
+      "length_decile": 2,
+      "ordered_rank": 442
+    },
+    {
+      "pid": "1244",
+      "persona_char_length": 94868,
+      "length_decile": 2,
+      "ordered_rank": 461
+    },
+    {
+      "pid": "311",
+      "persona_char_length": 94871,
+      "length_decile": 2,
+      "ordered_rank": 470
+    },
+    {
+      "pid": "276",
+      "persona_char_length": 94873,
+      "length_decile": 2,
+      "ordered_rank": 473
+    },
+    {
+      "pid": "1894",
+      "persona_char_length": 94889,
+      "length_decile": 2,
+      "ordered_rank": 490
+    },
+    {
+      "pid": "1122",
+      "persona_char_length": 94891,
+      "length_decile": 2,
+      "ordered_rank": 495
+    },
+    {
+      "pid": "1679",
+      "persona_char_length": 94891,
+      "length_decile": 2,
+      "ordered_rank": 498
+    },
+    {
+      "pid": "1514",
+      "persona_char_length": 94905,
+      "length_decile": 2,
+      "ordered_rank": 517
+    },
+    {
+      "pid": "1966",
+      "persona_char_length": 94910,
+      "length_decile": 2,
+      "ordered_rank": 533
+    },
+    {
+      "pid": "137",
+      "persona_char_length": 94914,
+      "length_decile": 2,
+      "ordered_rank": 537
+    },
+    {
+      "pid": "384",
+      "persona_char_length": 94920,
+      "length_decile": 2,
+      "ordered_rank": 547
+    },
+    {
+      "pid": "143",
+      "persona_char_length": 94927,
+      "length_decile": 2,
+      "ordered_rank": 552
+    },
+    {
+      "pid": "413",
+      "persona_char_length": 94935,
+      "length_decile": 2,
+      "ordered_rank": 563
+    },
+    {
+      "pid": "324",
+      "persona_char_length": 94942,
+      "length_decile": 2,
+      "ordered_rank": 571
+    },
+    {
+      "pid": "813",
+      "persona_char_length": 94943,
+      "length_decile": 2,
+      "ordered_rank": 572
+    },
+    {
+      "pid": "176",
+      "persona_char_length": 94945,
+      "length_decile": 2,
+      "ordered_rank": 576
+    },
+    {
+      "pid": "760",
+      "persona_char_length": 94947,
+      "length_decile": 2,
+      "ordered_rank": 581
+    },
+    {
+      "pid": "1039",
+      "persona_char_length": 94953,
+      "length_decile": 2,
+      "ordered_rank": 589
+    },
+    {
+      "pid": "408",
+      "persona_char_length": 94954,
+      "length_decile": 2,
+      "ordered_rank": 594
+    },
+    {
+      "pid": "1970",
+      "persona_char_length": 94980,
+      "length_decile": 3,
+      "ordered_rank": 633
+    },
+    {
+      "pid": "403",
+      "persona_char_length": 94982,
+      "length_decile": 3,
+      "ordered_rank": 636
+    },
+    {
+      "pid": "723",
+      "persona_char_length": 94983,
+      "length_decile": 3,
+      "ordered_rank": 639
+    },
+    {
+      "pid": "1191",
+      "persona_char_length": 94987,
+      "length_decile": 3,
+      "ordered_rank": 644
+    },
+    {
+      "pid": "72",
+      "persona_char_length": 95000,
+      "length_decile": 3,
+      "ordered_rank": 664
+    },
+    {
+      "pid": "1240",
+      "persona_char_length": 95008,
+      "length_decile": 3,
+      "ordered_rank": 680
+    },
+    {
+      "pid": "2056",
+      "persona_char_length": 95021,
+      "length_decile": 3,
+      "ordered_rank": 701
+    },
+    {
+      "pid": "1822",
+      "persona_char_length": 95025,
+      "length_decile": 3,
+      "ordered_rank": 708
+    },
+    {
+      "pid": "601",
+      "persona_char_length": 95038,
+      "length_decile": 3,
+      "ordered_rank": 728
+    },
+    {
+      "pid": "2037",
+      "persona_char_length": 95039,
+      "length_decile": 3,
+      "ordered_rank": 729
+    },
+    {
+      "pid": "656",
+      "persona_char_length": 95039,
+      "length_decile": 3,
+      "ordered_rank": 731
+    },
+    {
+      "pid": "726",
+      "persona_char_length": 95046,
+      "length_decile": 3,
+      "ordered_rank": 742
+    },
+    {
+      "pid": "886",
+      "persona_char_length": 95046,
+      "length_decile": 3,
+      "ordered_rank": 743
+    },
+    {
+      "pid": "1318",
+      "persona_char_length": 95047,
+      "length_decile": 3,
+      "ordered_rank": 744
+    },
+    {
+      "pid": "1899",
+      "persona_char_length": 95047,
+      "length_decile": 3,
+      "ordered_rank": 745
+    },
+    {
+      "pid": "1271",
+      "persona_char_length": 95060,
+      "length_decile": 3,
+      "ordered_rank": 768
+    },
+    {
+      "pid": "1294",
+      "persona_char_length": 95068,
+      "length_decile": 3,
+      "ordered_rank": 780
+    },
+    {
+      "pid": "1613",
+      "persona_char_length": 95069,
+      "length_decile": 3,
+      "ordered_rank": 783
+    },
+    {
+      "pid": "1891",
+      "persona_char_length": 95087,
+      "length_decile": 3,
+      "ordered_rank": 817
+    },
+    {
+      "pid": "818",
+      "persona_char_length": 95088,
+      "length_decile": 3,
+      "ordered_rank": 820
+    },
+    {
+      "pid": "174",
+      "persona_char_length": 95093,
+      "length_decile": 4,
+      "ordered_rank": 828
+    },
+    {
+      "pid": "739",
+      "persona_char_length": 95100,
+      "length_decile": 4,
+      "ordered_rank": 842
+    },
+    {
+      "pid": "862",
+      "persona_char_length": 95101,
+      "length_decile": 4,
+      "ordered_rank": 845
+    },
+    {
+      "pid": "1222",
+      "persona_char_length": 95103,
+      "length_decile": 4,
+      "ordered_rank": 847
+    },
+    {
+      "pid": "1159",
+      "persona_char_length": 95107,
+      "length_decile": 4,
+      "ordered_rank": 856
+    },
+    {
+      "pid": "1481",
+      "persona_char_length": 95120,
+      "length_decile": 4,
+      "ordered_rank": 886
+    },
+    {
+      "pid": "695",
+      "persona_char_length": 95123,
+      "length_decile": 4,
+      "ordered_rank": 890
+    },
+    {
+      "pid": "1562",
+      "persona_char_length": 95127,
+      "length_decile": 4,
+      "ordered_rank": 902
+    },
+    {
+      "pid": "1756",
+      "persona_char_length": 95127,
+      "length_decile": 4,
+      "ordered_rank": 905
+    },
+    {
+      "pid": "634",
+      "persona_char_length": 95132,
+      "length_decile": 4,
+      "ordered_rank": 918
+    },
+    {
+      "pid": "2036",
+      "persona_char_length": 95140,
+      "length_decile": 4,
+      "ordered_rank": 928
+    },
+    {
+      "pid": "1338",
+      "persona_char_length": 95154,
+      "length_decile": 4,
+      "ordered_rank": 950
+    },
+    {
+      "pid": "1887",
+      "persona_char_length": 95163,
+      "length_decile": 4,
+      "ordered_rank": 966
+    },
+    {
+      "pid": "970",
+      "persona_char_length": 95164,
+      "length_decile": 4,
+      "ordered_rank": 970
+    },
+    {
+      "pid": "429",
+      "persona_char_length": 95166,
+      "length_decile": 4,
+      "ordered_rank": 972
+    },
+    {
+      "pid": "758",
+      "persona_char_length": 95175,
+      "length_decile": 4,
+      "ordered_rank": 979
+    },
+    {
+      "pid": "1300",
+      "persona_char_length": 95177,
+      "length_decile": 4,
+      "ordered_rank": 982
+    },
+    {
+      "pid": "532",
+      "persona_char_length": 95192,
+      "length_decile": 4,
+      "ordered_rank": 1013
+    },
+    {
+      "pid": "1689",
+      "persona_char_length": 95194,
+      "length_decile": 4,
+      "ordered_rank": 1016
+    },
+    {
+      "pid": "1008",
+      "persona_char_length": 95203,
+      "length_decile": 4,
+      "ordered_rank": 1028
+    },
+    {
+      "pid": "697",
+      "persona_char_length": 95216,
+      "length_decile": 5,
+      "ordered_rank": 1045
+    },
+    {
+      "pid": "1776",
+      "persona_char_length": 95218,
+      "length_decile": 5,
+      "ordered_rank": 1051
+    },
+    {
+      "pid": "485",
+      "persona_char_length": 95233,
+      "length_decile": 5,
+      "ordered_rank": 1081
+    },
+    {
+      "pid": "825",
+      "persona_char_length": 95243,
+      "length_decile": 5,
+      "ordered_rank": 1093
+    },
+    {
+      "pid": "1341",
+      "persona_char_length": 95249,
+      "length_decile": 5,
+      "ordered_rank": 1099
+    },
+    {
+      "pid": "1849",
+      "persona_char_length": 95263,
+      "length_decile": 5,
+      "ordered_rank": 1118
+    },
+    {
+      "pid": "933",
+      "persona_char_length": 95265,
+      "length_decile": 5,
+      "ordered_rank": 1121
+    },
+    {
+      "pid": "935",
+      "persona_char_length": 95269,
+      "length_decile": 5,
+      "ordered_rank": 1125
+    },
+    {
+      "pid": "943",
+      "persona_char_length": 95300,
+      "length_decile": 5,
+      "ordered_rank": 1165
+    },
+    {
+      "pid": "1673",
+      "persona_char_length": 95306,
+      "length_decile": 5,
+      "ordered_rank": 1174
+    },
+    {
+      "pid": "1934",
+      "persona_char_length": 95308,
+      "length_decile": 5,
+      "ordered_rank": 1180
+    },
+    {
+      "pid": "1171",
+      "persona_char_length": 95313,
+      "length_decile": 5,
+      "ordered_rank": 1185
+    },
+    {
+      "pid": "1525",
+      "persona_char_length": 95314,
+      "length_decile": 5,
+      "ordered_rank": 1189
+    },
+    {
+      "pid": "1194",
+      "persona_char_length": 95325,
+      "length_decile": 5,
+      "ordered_rank": 1204
+    },
+    {
+      "pid": "1672",
+      "persona_char_length": 95329,
+      "length_decile": 5,
+      "ordered_rank": 1212
+    },
+    {
+      "pid": "1804",
+      "persona_char_length": 95331,
+      "length_decile": 5,
+      "ordered_rank": 1218
+    },
+    {
+      "pid": "481",
+      "persona_char_length": 95332,
+      "length_decile": 5,
+      "ordered_rank": 1221
+    },
+    {
+      "pid": "1885",
+      "persona_char_length": 95338,
+      "length_decile": 5,
+      "ordered_rank": 1228
+    },
+    {
+      "pid": "924",
+      "persona_char_length": 95338,
+      "length_decile": 5,
+      "ordered_rank": 1230
+    },
+    {
+      "pid": "955",
+      "persona_char_length": 95340,
+      "length_decile": 5,
+      "ordered_rank": 1234
+    },
+    {
+      "pid": "219",
+      "persona_char_length": 95351,
+      "length_decile": 6,
+      "ordered_rank": 1243
+    },
+    {
+      "pid": "1980",
+      "persona_char_length": 95354,
+      "length_decile": 6,
+      "ordered_rank": 1251
+    },
+    {
+      "pid": "856",
+      "persona_char_length": 95354,
+      "length_decile": 6,
+      "ordered_rank": 1253
+    },
+    {
+      "pid": "1972",
+      "persona_char_length": 95363,
+      "length_decile": 6,
+      "ordered_rank": 1262
+    },
+    {
+      "pid": "732",
+      "persona_char_length": 95368,
+      "length_decile": 6,
+      "ordered_rank": 1271
+    },
+    {
+      "pid": "1286",
+      "persona_char_length": 95369,
+      "length_decile": 6,
+      "ordered_rank": 1273
+    },
+    {
+      "pid": "1005",
+      "persona_char_length": 95383,
+      "length_decile": 6,
+      "ordered_rank": 1293
+    },
+    {
+      "pid": "120",
+      "persona_char_length": 95387,
+      "length_decile": 6,
+      "ordered_rank": 1302
+    },
+    {
+      "pid": "1298",
+      "persona_char_length": 95398,
+      "length_decile": 6,
+      "ordered_rank": 1317
+    },
+    {
+      "pid": "522",
+      "persona_char_length": 95398,
+      "length_decile": 6,
+      "ordered_rank": 1318
+    },
+    {
+      "pid": "2049",
+      "persona_char_length": 95404,
+      "length_decile": 6,
+      "ordered_rank": 1327
+    },
+    {
+      "pid": "1272",
+      "persona_char_length": 95407,
+      "length_decile": 6,
+      "ordered_rank": 1335
+    },
+    {
+      "pid": "345",
+      "persona_char_length": 95415,
+      "length_decile": 6,
+      "ordered_rank": 1348
+    },
+    {
+      "pid": "1860",
+      "persona_char_length": 95419,
+      "length_decile": 6,
+      "ordered_rank": 1355
+    },
+    {
+      "pid": "5",
+      "persona_char_length": 95420,
+      "length_decile": 6,
+      "ordered_rank": 1358
+    },
+    {
+      "pid": "974",
+      "persona_char_length": 95420,
+      "length_decile": 6,
+      "ordered_rank": 1360
+    },
+    {
+      "pid": "1465",
+      "persona_char_length": 95424,
+      "length_decile": 6,
+      "ordered_rank": 1362
+    },
+    {
+      "pid": "1234",
+      "persona_char_length": 95432,
+      "length_decile": 6,
+      "ordered_rank": 1370
+    },
+    {
+      "pid": "447",
+      "persona_char_length": 95440,
+      "length_decile": 6,
+      "ordered_rank": 1385
+    },
+    {
+      "pid": "1794",
+      "persona_char_length": 95444,
+      "length_decile": 6,
+      "ordered_rank": 1393
+    },
+    {
+      "pid": "290",
+      "persona_char_length": 95489,
+      "length_decile": 7,
+      "ordered_rank": 1453
+    },
+    {
+      "pid": "1556",
+      "persona_char_length": 95492,
+      "length_decile": 7,
+      "ordered_rank": 1456
+    },
+    {
+      "pid": "1802",
+      "persona_char_length": 95510,
+      "length_decile": 7,
+      "ordered_rank": 1473
+    },
+    {
+      "pid": "299",
+      "persona_char_length": 95524,
+      "length_decile": 7,
+      "ordered_rank": 1494
+    },
+    {
+      "pid": "557",
+      "persona_char_length": 95524,
+      "length_decile": 7,
+      "ordered_rank": 1495
+    },
+    {
+      "pid": "1088",
+      "persona_char_length": 95542,
+      "length_decile": 7,
+      "ordered_rank": 1519
+    },
+    {
+      "pid": "1992",
+      "persona_char_length": 95549,
+      "length_decile": 7,
+      "ordered_rank": 1528
+    },
+    {
+      "pid": "635",
+      "persona_char_length": 95550,
+      "length_decile": 7,
+      "ordered_rank": 1529
+    },
+    {
+      "pid": "1173",
+      "persona_char_length": 95554,
+      "length_decile": 7,
+      "ordered_rank": 1532
+    },
+    {
+      "pid": "1750",
+      "persona_char_length": 95555,
+      "length_decile": 7,
+      "ordered_rank": 1535
+    },
+    {
+      "pid": "934",
+      "persona_char_length": 95555,
+      "length_decile": 7,
+      "ordered_rank": 1537
+    },
+    {
+      "pid": "435",
+      "persona_char_length": 95565,
+      "length_decile": 7,
+      "ordered_rank": 1550
+    },
+    {
+      "pid": "1769",
+      "persona_char_length": 95569,
+      "length_decile": 7,
+      "ordered_rank": 1555
+    },
+    {
+      "pid": "281",
+      "persona_char_length": 95582,
+      "length_decile": 7,
+      "ordered_rank": 1572
+    },
+    {
+      "pid": "703",
+      "persona_char_length": 95600,
+      "length_decile": 7,
+      "ordered_rank": 1590
+    },
+    {
+      "pid": "1312",
+      "persona_char_length": 95624,
+      "length_decile": 7,
+      "ordered_rank": 1605
+    },
+    {
+      "pid": "1652",
+      "persona_char_length": 95635,
+      "length_decile": 7,
+      "ordered_rank": 1620
+    },
+    {
+      "pid": "701",
+      "persona_char_length": 95642,
+      "length_decile": 7,
+      "ordered_rank": 1627
+    },
+    {
+      "pid": "149",
+      "persona_char_length": 95656,
+      "length_decile": 7,
+      "ordered_rank": 1637
+    },
+    {
+      "pid": "1382",
+      "persona_char_length": 95659,
+      "length_decile": 7,
+      "ordered_rank": 1643
+    },
+    {
+      "pid": "1749",
+      "persona_char_length": 95672,
+      "length_decile": 8,
+      "ordered_rank": 1654
+    },
+    {
+      "pid": "309",
+      "persona_char_length": 95689,
+      "length_decile": 8,
+      "ordered_rank": 1668
+    },
+    {
+      "pid": "633",
+      "persona_char_length": 95689,
+      "length_decile": 8,
+      "ordered_rank": 1669
+    },
+    {
+      "pid": "579",
+      "persona_char_length": 95694,
+      "length_decile": 8,
+      "ordered_rank": 1675
+    },
+    {
+      "pid": "994",
+      "persona_char_length": 95712,
+      "length_decile": 8,
+      "ordered_rank": 1693
+    },
+    {
+      "pid": "1091",
+      "persona_char_length": 95713,
+      "length_decile": 8,
+      "ordered_rank": 1694
+    },
+    {
+      "pid": "1519",
+      "persona_char_length": 95717,
+      "length_decile": 8,
+      "ordered_rank": 1699
+    },
+    {
+      "pid": "968",
+      "persona_char_length": 95728,
+      "length_decile": 8,
+      "ordered_rank": 1709
+    },
+    {
+      "pid": "1524",
+      "persona_char_length": 95753,
+      "length_decile": 8,
+      "ordered_rank": 1723
+    },
+    {
+      "pid": "972",
+      "persona_char_length": 95808,
+      "length_decile": 8,
+      "ordered_rank": 1759
+    },
+    {
+      "pid": "2023",
+      "persona_char_length": 95811,
+      "length_decile": 8,
+      "ordered_rank": 1760
+    },
+    {
+      "pid": "1833",
+      "persona_char_length": 95817,
+      "length_decile": 8,
+      "ordered_rank": 1768
+    },
+    {
+      "pid": "618",
+      "persona_char_length": 95824,
+      "length_decile": 8,
+      "ordered_rank": 1772
+    },
+    {
+      "pid": "617",
+      "persona_char_length": 95836,
+      "length_decile": 8,
+      "ordered_rank": 1786
+    },
+    {
+      "pid": "454",
+      "persona_char_length": 95848,
+      "length_decile": 8,
+      "ordered_rank": 1796
+    },
+    {
+      "pid": "2014",
+      "persona_char_length": 95896,
+      "length_decile": 8,
+      "ordered_rank": 1828
+    },
+    {
+      "pid": "552",
+      "persona_char_length": 95921,
+      "length_decile": 8,
+      "ordered_rank": 1838
+    },
+    {
+      "pid": "853",
+      "persona_char_length": 95927,
+      "length_decile": 8,
+      "ordered_rank": 1841
+    },
+    {
+      "pid": "1293",
+      "persona_char_length": 95934,
+      "length_decile": 8,
+      "ordered_rank": 1844
+    },
+    {
+      "pid": "1445",
+      "persona_char_length": 95935,
+      "length_decile": 8,
+      "ordered_rank": 1846
+    },
+    {
+      "pid": "2011",
+      "persona_char_length": 95956,
+      "length_decile": 9,
+      "ordered_rank": 1857
+    },
+    {
+      "pid": "1343",
+      "persona_char_length": 95974,
+      "length_decile": 9,
+      "ordered_rank": 1861
+    },
+    {
+      "pid": "1094",
+      "persona_char_length": 95985,
+      "length_decile": 9,
+      "ordered_rank": 1870
+    },
+    {
+      "pid": "888",
+      "persona_char_length": 95997,
+      "length_decile": 9,
+      "ordered_rank": 1876
+    },
+    {
+      "pid": "1595",
+      "persona_char_length": 96012,
+      "length_decile": 9,
+      "ordered_rank": 1881
+    },
+    {
+      "pid": "1551",
+      "persona_char_length": 96059,
+      "length_decile": 9,
+      "ordered_rank": 1897
+    },
+    {
+      "pid": "1482",
+      "persona_char_length": 96094,
+      "length_decile": 9,
+      "ordered_rank": 1908
+    },
+    {
+      "pid": "273",
+      "persona_char_length": 96119,
+      "length_decile": 9,
+      "ordered_rank": 1916
+    },
+    {
+      "pid": "1132",
+      "persona_char_length": 96138,
+      "length_decile": 9,
+      "ordered_rank": 1921
+    },
+    {
+      "pid": "1143",
+      "persona_char_length": 96171,
+      "length_decile": 9,
+      "ordered_rank": 1934
+    },
+    {
+      "pid": "1301",
+      "persona_char_length": 96205,
+      "length_decile": 9,
+      "ordered_rank": 1947
+    },
+    {
+      "pid": "1515",
+      "persona_char_length": 96259,
+      "length_decile": 9,
+      "ordered_rank": 1956
+    },
+    {
+      "pid": "2057",
+      "persona_char_length": 96487,
+      "length_decile": 9,
+      "ordered_rank": 1998
+    },
+    {
+      "pid": "304",
+      "persona_char_length": 96583,
+      "length_decile": 9,
+      "ordered_rank": 2010
+    },
+    {
+      "pid": "1508",
+      "persona_char_length": 96645,
+      "length_decile": 9,
+      "ordered_rank": 2017
+    },
+    {
+      "pid": "1957",
+      "persona_char_length": 96756,
+      "length_decile": 9,
+      "ordered_rank": 2024
+    },
+    {
+      "pid": "677",
+      "persona_char_length": 96794,
+      "length_decile": 9,
+      "ordered_rank": 2027
+    },
+    {
+      "pid": "1152",
+      "persona_char_length": 96827,
+      "length_decile": 9,
+      "ordered_rank": 2029
+    },
+    {
+      "pid": "478",
+      "persona_char_length": 96888,
+      "length_decile": 9,
+      "ordered_rank": 2036
+    },
+    {
+      "pid": "1954",
+      "persona_char_length": 97045,
+      "length_decile": 9,
+      "ordered_rank": 2041
+    }
+  ],
+  "payload_sha256_without_hash_field": "6293536eef473faedf6155f42b002b55002626f63b8d119bd4c4ff552bf3bf86"
+}

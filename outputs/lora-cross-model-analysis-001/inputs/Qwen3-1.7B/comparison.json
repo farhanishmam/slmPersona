@@ -1,0 +1,33 @@
+{
+  "conditions": {
+    "empty": 61.422973856209154,
+    "personal": 59.98791993464052,
+    "shuffled": 59.09229901960784
+  },
+  "mock": false,
+  "n": 200,
+  "notes": [
+    "Results describe the registered held-out evaluation cohort; they are not full-cohort estimates.",
+    "Personal adapters use evaluation participants' permitted support responses; benchmark targets are excluded.",
+    "Frozen v6 targets Wave1-3 answers; Wave4 responses provide the human retest benchmark.",
+    "Pointwise participant bootstrap CIs; not corrected for multiple comparisons."
+  ],
+  "paired_contrasts": [
+    {
+      "ci95_high_pp": -0.3718570261437912,
+      "ci95_low_pp": -2.517469607843136,
+      "delta_pp": -1.4350539215686262,
+      "left": "personal",
+      "n": 200,
+      "right": "empty"
+    },
+    {
+      "ci95_high_pp": 1.8937832924836608,
+      "ci95_low_pp": -0.0887621732026144,
+      "delta_pp": 0.8956209150326799,
+      "left": "personal",
+      "n": 200,
+      "right": "shuffled"
+    }
+  ]
+}

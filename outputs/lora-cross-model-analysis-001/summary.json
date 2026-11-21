@@ -1,0 +1,5269 @@
+{
+  "study": "lora-cross-model-analysis-001",
+  "status": "post hoc; see protocol.json",
+  "n": 200,
+  "gate": {
+    "reproduced": [
+      "Qwen3-0.6B personal-empty",
+      "Qwen3-0.6B personal-shuffled",
+      "Qwen3-1.7B personal-empty",
+      "Qwen3-1.7B personal-shuffled",
+      "Qwen3-4B personal-empty",
+      "Qwen3-4B personal-shuffled",
+      "Qwen3-8B personal-empty",
+      "Qwen3-8B personal-shuffled"
+    ],
+    "conditions_reproduced": 12,
+    "tolerance_pp": 1e-09
+  },
+  "condition_scores": {
+    "Qwen3-0.6B": {
+      "empty": {
+        "estimate": 57.17191176470588,
+        "ci95": [
+          56.183070996732035,
+          58.161160375817
+        ],
+        "p_boot_two_sided": 0.0,
+        "relative_to_human": {
+          "estimate": 0.6969541757521079,
+          "ci95": [
+            0.6828574012777324,
+            0.7112437814049876
+          ]
+        },
+        "minus_lookup": {
+          "estimate": -17.997428104575164,
+          "ci95": [
+            -19.452329656862748,
+            -16.51605098039216
+          ],
+          "p_boot_two_sided": 0.0
+        },
+        "minus_human": {
+          "estimate": -24.85917973856209,
+          "ci95": [
+            -26.195488725490197,
+            -23.524576593137255
+          ],
+          "p_boot_two_sided": 0.0
+        }
+      },
+      "personal": {
+        "estimate": 60.62000980392157,
+        "ci95": [
+          59.64685494281046,
+          61.597928799019606
+        ],
+        "p_boot_two_sided": 0.0,
+        "relative_to_human": {
+          "estimate": 0.7389882140176883,
+          "ci95": [
+            0.724666890663055,
+            0.7533367183496835
+          ]
+        },
+        "minus_lookup": {
+          "estimate": -14.549330065359477,
+          "ci95": [
+            -16.008711192810456,
+            -13.084998284313723
+          ],
+          "p_boot_two_sided": 0.0
+        },
+        "minus_human": {
+          "estimate": -21.411081699346404,
+          "ci95": [
+            -22.74754950980392,
+            -20.08484285130719
+          ],
+          "p_boot_two_sided": 0.0
+        }
+      },
+      "shuffled": {
+        "estimate": 60.466601307189535,
+        "ci95": [
+          59.54151176470588,
+          61.395533537581706
+        ],
+        "p_boot_two_sided": 0.0,
+        "relative_to_human": {
+          "estimate": 0.7371180877774941,
+          "ci95": [
+            0.7232342662842004,
+            0.7512298383947745
+          ]
+        },
+        "minus_lookup": {
+          "estimate": -14.702738562091506,
+          "ci95": [
+            -16.097415727124183,
+            -13.29309236111111
+          ],
+          "p_boot_two_sided": 0.0
+        },
+        "minus_human": {
+          "estimate": -21.564490196078435,
+          "ci95": [
+            -22.88800151143791,
+            -20.249598978758172
+          ],
+          "p_boot_two_sided": 0.0
+        }
+      }
+    },
+    "Qwen3-1.7B": {
+      "empty": {
+        "estimate": 61.422973856209154,
+        "ci95": [
+          60.39550731209151,
+          62.426612949346406
+        ],
+        "p_boot_two_sided": 0.0,
+        "relative_to_human": {
+          "estimate": 0.7487767470918287,
+          "ci95": [
+            0.7339763033874203,
+            0.7634879419427959
+          ]
+        },
+        "minus_lookup": {
+          "estimate": -13.746366013071896,
+          "ci95": [
+            -15.139406454248366,
+            -12.347334722222223
+          ],
+          "p_boot_two_sided": 0.0
+        },
+        "minus_human": {
+          "estimate": -20.608117647058826,
+          "ci95": [
+            -21.977274183006536,
+            -19.253321813725492
+          ],
+          "p_boot_two_sided": 0.0
+        }
+      },
+      "personal": {
+        "estimate": 59.98791993464052,
+        "ci95": [
+          59.019766094771256,
+          60.950063643790855
+        ],
+        "p_boot_two_sided": 0.0,
+        "relative_to_human": {
+          "estimate": 0.7312827226278064,
+          "ci95": [
+            0.7171847153328501,
+            0.7450573992043136
+          ]
+        },
+        "minus_lookup": {
+          "estimate": -15.181419934640521,
+          "ci95": [
+            -16.495625980392155,
+            -13.855598120915037
+          ],
+          "p_boot_two_sided": 0.0
+        },
+        "minus_human": {
+          "estimate": -22.04317156862745,
+          "ci95": [
+            -23.36712299836601,
+            -20.769716870915033
+          ],
+          "p_boot_two_sided": 0.0
+        }
+      },
+      "shuffled": {
+        "estimate": 59.09229901960784,
+        "ci95": [
+          58.14425751633987,
+          60.05836915849672
+        ],
+        "p_boot_two_sided": 0.0,
+        "relative_to_human": {
+          "estimate": 0.7203646560920587,
+          "ci95": [
+            0.707343610484011,
+            0.7339776166278394
+          ]
+        },
+        "minus_lookup": {
+          "estimate": -16.077040849673203,
+          "ci95": [
+            -17.3313595996732,
+            -14.796638562091502
+          ],
+          "p_boot_two_sided": 0.0
+        },
+        "minus_human": {
+          "estimate": -22.93879248366013,
+          "ci95": [
+            -24.17207528594771,
+            -21.672309272875818
+          ],
+          "p_boot_two_sided": 0.0
+        }
+      }
+    },
+    "Qwen3-4B": {
+      "empty": {
+        "estimate": 65.50888888888889,
+        "ci95": [
+          64.56702491830065,
+          66.4249196486928
+        ],
+        "p_boot_two_sided": 0.0,
+        "relative_to_human": {
+          "estimate": 0.7985860932531799,
+          "ci95": [
+            0.7844018242587967,
+            0.8127517539487145
+          ]
+        },
+        "minus_lookup": {
+          "estimate": -9.660450980392158,
+          "ci95": [
+            -10.820365277777777,
+            -8.47261911764706
+          ],
+          "p_boot_two_sided": 0.0
+        },
+        "minus_human": {
+          "estimate": -16.522202614379083,
+          "ci95": [
+            -17.836772957516338,
+            -15.234171568627453
+          ],
+          "p_boot_two_sided": 0.0
+        }
+      },
+      "personal": {
+        "estimate": 64.35736928104575,
+        "ci95": [
+          63.35290012254903,
+          65.37771797385622
+        ],
+        "p_boot_two_sided": 0.0,
+        "relative_to_human": {
+          "estimate": 0.7845484937681447,
+          "ci95": [
+            0.7711248385511937,
+            0.7980941250694332
+          ]
+        },
+        "minus_lookup": {
+          "estimate": -10.811970588235296,
+          "ci95": [
+            -11.84065306372549,
+            -9.735031209150327
+          ],
+          "p_boot_two_sided": 0.0
+        },
+        "minus_human": {
+          "estimate": -17.673722222222224,
+          "ci95": [
+            -18.88804403594771,
+            -16.46562700163399
+          ],
+          "p_boot_two_sided": 0.0
+        }
+      },
+      "shuffled": {
+        "estimate": 63.72360130718954,
+        "ci95": [
+          62.791222794117644,
+          64.65417549019608
+        ],
+        "p_boot_two_sided": 0.0,
+        "relative_to_human": {
+          "estimate": 0.7768225454448682,
+          "ci95": [
+            0.7632421516877622,
+            0.7905994354906196
+          ]
+        },
+        "minus_lookup": {
+          "estimate": -11.445738562091503,
+          "ci95": [
+            -12.533151388888886,
+            -10.368467647058825
+          ],
+          "p_boot_two_sided": 0.0
+        },
+        "minus_human": {
+          "estimate": -18.307490196078433,
+          "ci95": [
+            -19.58703141339869,
+            -17.040257883986936
+          ],
+          "p_boot_two_sided": 0.0
+        }
+      }
+    },
+    "Qwen3-8B": {
+      "empty": {
+        "estimate": 65.22665359477125,
+        "ci95": [
+          64.33146094771242,
+          66.14559979575164
+        ],
+        "p_boot_two_sided": 0.0,
+        "relative_to_human": {
+          "estimate": 0.7951455039723898,
+          "ci95": [
+            0.781593739461516,
+            0.8091129192170146
+          ]
+        },
+        "minus_lookup": {
+          "estimate": -9.942686274509803,
+          "ci95": [
+            -11.090274836601308,
+            -8.757201879084967
+          ],
+          "p_boot_two_sided": 0.0
+        },
+        "minus_human": {
+          "estimate": -16.80443790849673,
+          "ci95": [
+            -18.064242483660127,
+            -15.5408618872549
+          ],
+          "p_boot_two_sided": 0.0
+        }
+      },
+      "personal": {
+        "estimate": 64.67265359477125,
+        "ci95": [
+          63.70988447712419,
+          65.62806278594772
+        ],
+        "p_boot_two_sided": 0.0,
+        "relative_to_human": {
+          "estimate": 0.7883919671140155,
+          "ci95": [
+            0.7739672748143394,
+            0.8025761987379123
+          ]
+        },
+        "minus_lookup": {
+          "estimate": -10.496686274509806,
+          "ci95": [
+            -11.629657066993467,
+            -9.321907230392158
+          ],
+          "p_boot_two_sided": 0.0
+        },
+        "minus_human": {
+          "estimate": -17.358437908496732,
+          "ci95": [
+            -18.681261846405228,
+            -16.078639991830066
+          ],
+          "p_boot_two_sided": 0.0
+        }
+      },
+      "shuffled": {
+        "estimate": 62.96698366013073,
+        "ci95": [
+          62.00576380718955,
+          63.930862540849674
+        ],
+        "p_boot_two_sided": 0.0,
+        "relative_to_human": {
+          "estimate": 0.767598998211821,
+          "ci95": [
+            0.7534086912901525,
+            0.781910439878488
+          ]
+        },
+        "minus_lookup": {
+          "estimate": -12.202356209150327,
+          "ci95": [
+            -13.388578676470589,
+            -11.005685620915035
+          ],
+          "p_boot_two_sided": 0.0
+        },
+        "minus_human": {
+          "estimate": -19.064107843137258,
+          "ci95": [
+            -20.369896119281044,
+            -17.769479044117652
+          ],
+          "p_boot_two_sided": 0.0
+        }
+      }
+    }
+  },
+  "contrasts": {
+    "Qwen3-0.6B": {
+      "P-S": {
+        "estimate": 0.1534084967320266,
+        "ci95": [
+          -0.46859150326797283,
+          0.7640924428104575
+        ],
+        "p_boot_two_sided": 0.6256
+      },
+      "S-E": {
+        "estimate": 3.294689542483659,
+        "ci95": [
+          2.695422344771241,
+          3.906696200980391
+        ],
+        "p_boot_two_sided": 0.0
+      },
+      "P-E": {
+        "estimate": 3.4480980392156857,
+        "ci95": [
+          2.7866891339869264,
+          4.10330829248366
+        ],
+        "p_boot_two_sided": 0.0
+      }
+    },
+    "Qwen3-1.7B": {
+      "P-S": {
+        "estimate": 0.8956209150326799,
+        "ci95": [
+          -0.0887621732026144,
+          1.8937832924836608
+        ],
+        "p_boot_two_sided": 0.0742
+      },
+      "S-E": {
+        "estimate": -2.330674836601306,
+        "ci95": [
+          -3.4632116830065356,
+          -1.1862987336601298
+        ],
+        "p_boot_two_sided": 0.0
+      },
+      "P-E": {
+        "estimate": -1.4350539215686262,
+        "ci95": [
+          -2.517469607843136,
+          -0.3718570261437912
+        ],
+        "p_boot_two_sided": 0.0094
+      }
+    },
+    "Qwen3-4B": {
+      "P-S": {
+        "estimate": 0.6337679738562085,
+        "ci95": [
+          -0.46777005718954373,
+          1.7321698120915014
+        ],
+        "p_boot_two_sided": 0.2592
+      },
+      "S-E": {
+        "estimate": -1.7852875816993463,
+        "ci95": [
+          -2.848440522875815,
+          -0.7467539215686276
+        ],
+        "p_boot_two_sided": 0.0008
+      },
+      "P-E": {
+        "estimate": -1.1515196078431376,
+        "ci95": [
+          -2.177710498366013,
+          -0.11487528594771362
+        ],
+        "p_boot_two_sided": 0.0328
+      }
+    },
+    "Qwen3-8B": {
+      "P-S": {
+        "estimate": 1.7056699346405222,
+        "ci95": [
+          0.6309872957516329,
+          2.7457205065359465
+        ],
+        "p_boot_two_sided": 0.0016
+      },
+      "S-E": {
+        "estimate": -2.259669934640524,
+        "ci95": [
+          -3.3524545751633985,
+          -1.1723979983660144
+        ],
+        "p_boot_two_sided": 0.0
+      },
+      "P-E": {
+        "estimate": -0.5540000000000017,
+        "ci95": [
+          -1.6668116421568644,
+          0.5928650326797371
+        ],
+        "p_boot_two_sided": 0.34
+      }
+    }
+  },
+  "human_retest": {
+    "estimate": 82.03109150326799,
+    "ci95": [
+      81.07453439542483,
+      83.0004489379085
+    ],
+    "p_boot_two_sided": 0.0
+  },
+  "lookup_baseline": {
+    "estimate": 75.16933986928105,
+    "ci95": [
+      74.25459076797385,
+      76.06024068627451
+    ],
+    "p_boot_two_sided": 0.0
+  },
+  "holm_primary": {
+    "p_boot": {
+      "Qwen3-0.6B": 0.6256,
+      "Qwen3-1.7B": 0.0742,
+      "Qwen3-4B": 0.2592,
+      "Qwen3-8B": 0.0016
+    },
+    "holm_adjusted": {
+      "Qwen3-8B": 0.0064,
+      "Qwen3-1.7B": 0.22260000000000002,
+      "Qwen3-4B": 0.5184,
+      "Qwen3-0.6B": 0.6256
+    },
+    "note": "Sensitivity analysis; the registered plan has no multiplicity correction."
+  },
+  "size_comparisons": {
+    "P-S": {
+      "model_means": {
+        "Qwen3-0.6B": 0.1534084967320266,
+        "Qwen3-1.7B": 0.8956209150326799,
+        "Qwen3-4B": 0.6337679738562085,
+        "Qwen3-8B": 1.7056699346405222
+      },
+      "8B_minus_0.6B": {
+        "estimate": 1.5522614379084958,
+        "ci95": [
+          0.44848153594771223,
+          2.6512288398692796
+        ],
+        "p_boot_two_sided": 0.0066
+      },
+      "slope_per_decade_params": {
+        "estimate": 1.1476534267836038,
+        "ci95": [
+          0.20326891388185775,
+          2.1111593555875365
+        ]
+      },
+      "equal_weight_mean": {
+        "estimate": 0.8471168300653593,
+        "ci95": [
+          0.18999213643790808,
+          1.5069007863562092
+        ],
+        "p_boot_two_sided": 0.0112
+      }
+    },
+    "S-E": {
+      "model_means": {
+        "Qwen3-0.6B": 3.294689542483659,
+        "Qwen3-1.7B": -2.330674836601306,
+        "Qwen3-4B": -1.7852875816993463,
+        "Qwen3-8B": -2.259669934640524
+      },
+      "8B_minus_0.6B": {
+        "estimate": -5.5543594771241835,
+        "ci95": [
+          -6.733414869281046,
+          -4.390018055555557
+        ],
+        "p_boot_two_sided": 0.0
+      },
+      "slope_per_decade_params": {
+        "estimate": -4.547792629519864,
+        "ci95": [
+          -5.5748587934877465,
+          -3.5493239368125815
+        ]
+      },
+      "equal_weight_mean": {
+        "estimate": -0.7702357026143793,
+        "ci95": [
+          -1.4745869281045754,
+          -0.08344258578431452
+        ],
+        "p_boot_two_sided": 0.0252
+      }
+    },
+    "P-E": {
+      "model_means": {
+        "Qwen3-0.6B": 3.4480980392156857,
+        "Qwen3-1.7B": -1.4350539215686262,
+        "Qwen3-4B": -1.1515196078431376,
+        "Qwen3-8B": -0.5540000000000017
+      },
+      "8B_minus_0.6B": {
+        "estimate": -4.002098039215687,
+        "ci95": [
+          -5.196991299019609,
+          -2.7900229575163404
+        ],
+        "p_boot_two_sided": 0.0
+      },
+      "slope_per_decade_params": {
+        "estimate": -3.40013920273626,
+        "ci95": [
+          -4.398270055521559,
+          -2.3918963038289545
+        ]
+      },
+      "equal_weight_mean": {
+        "estimate": 0.07688112745098001,
+        "ci95": [
+          -0.5786247242647065,
+          0.7331156147875809
+        ],
+        "p_boot_two_sided": 0.818
+      }
+    },
+    "empty": {
+      "model_means": {
+        "Qwen3-0.6B": 57.17191176470588,
+        "Qwen3-1.7B": 61.422973856209154,
+        "Qwen3-4B": 65.50888888888889,
+        "Qwen3-8B": 65.22665359477125
+      },
+      "8B_minus_0.6B": {
+        "estimate": 8.05474183006536,
+        "ci95": [
+          6.797345751633987,
+          9.307616013071893
+        ],
+        "p_boot_two_sided": 0.0
+      },
+      "slope_per_decade_params": {
+        "estimate": 7.71883833728099,
+        "ci95": [
+          6.49908473938129,
+          8.931905235959334
+        ]
+      },
+      "equal_weight_mean": {
+        "estimate": 62.33260702614379,
+        "ci95": [
+          61.61635962009805,
+          63.06174325980392
+        ],
+        "p_boot_two_sided": 0.0
+      }
+    },
+    "adjacent_differences": {
+      "empty: Qwen3-1.7B - Qwen3-0.6B": {
+        "estimate": 4.251062091503266,
+        "ci95": [
+          3.484385784313724,
+          5.019959232026142
+        ],
+        "p_boot_two_sided": 0.0
+      },
+      "personal: Qwen3-1.7B - Qwen3-0.6B": {
+        "estimate": -0.6320898692810449,
+        "ci95": [
+          -1.644024346405228,
+          0.363333782679739
+        ],
+        "p_boot_two_sided": 0.2084
+      },
+      "shuffled: Qwen3-1.7B - Qwen3-0.6B": {
+        "estimate": -1.3743022875816984,
+        "ci95": [
+          -2.4161035130718944,
+          -0.3155391748365993
+        ],
+        "p_boot_two_sided": 0.01
+      },
+      "empty: Qwen3-4B - Qwen3-1.7B": {
+        "estimate": 4.08591503267974,
+        "ci95": [
+          2.962987173202614,
+          5.228364950980392
+        ],
+        "p_boot_two_sided": 0.0
+      },
+      "personal: Qwen3-4B - Qwen3-1.7B": {
+        "estimate": 4.3694493464052275,
+        "ci95": [
+          3.1679846405228744,
+          5.579586315359475
+        ],
+        "p_boot_two_sided": 0.0
+      },
+      "shuffled: Qwen3-4B - Qwen3-1.7B": {
+        "estimate": 4.6313022875817,
+        "ci95": [
+          3.49409272875817,
+          5.772162785947712
+        ],
+        "p_boot_two_sided": 0.0
+      },
+      "empty: Qwen3-8B - Qwen3-4B": {
+        "estimate": -0.2822352941176462,
+        "ci95": [
+          -0.7709625816993452,
+          0.20083031045751631
+        ],
+        "p_boot_two_sided": 0.255
+      },
+      "personal: Qwen3-8B - Qwen3-4B": {
+        "estimate": 0.3152843137254898,
+        "ci95": [
+          -0.8396258986928112,
+          1.492003267973855
+        ],
+        "p_boot_two_sided": 0.5944
+      },
+      "shuffled: Qwen3-8B - Qwen3-4B": {
+        "estimate": -0.756617647058824,
+        "ci95": [
+          -1.8341468954248368,
+          0.30252741013071743
+        ],
+        "p_boot_two_sided": 0.166
+      }
+    }
+  },
+  "tasks": {
+    "rows": [
+      {
+        "model": "Qwen3-0.6B",
+        "contrast": "P-S",
+        "task": "Absolute vs relative savings",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": -2.5,
+        "ci_low": -8.0,
+        "ci_high": 3.0
+      },
+      {
+        "model": "Qwen3-0.6B",
+        "contrast": "P-S",
+        "task": "Allais",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 0.0,
+        "ci_low": -3.5000000000000004,
+        "ci_high": 3.5000000000000004
+      },
+      {
+        "model": "Qwen3-0.6B",
+        "contrast": "P-S",
+        "task": "Anchoring",
+        "single_field": false,
+        "n_fields": 2,
+        "estimate": 0.38888888888888873,
+        "ci_low": -0.6111111111111118,
+        "ci_high": 1.3888888888888893
+      },
+      {
+        "model": "Qwen3-0.6B",
+        "contrast": "P-S",
+        "task": "Base rate",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": -0.1499999999999998,
+        "ci_low": -0.9499999999999998,
+        "ci_high": 0.6000000000000005
+      },
+      {
+        "model": "Qwen3-0.6B",
+        "contrast": "P-S",
+        "task": "Conjunction",
+        "single_field": false,
+        "n_fields": 3,
+        "estimate": -0.9000000000000008,
+        "ci_low": -2.4666666666666677,
+        "ci_high": 0.6333333333333334
+      },
+      {
+        "model": "Qwen3-0.6B",
+        "contrast": "P-S",
+        "task": "Dominator neglect",
+        "single_field": true,
+        "n_fields": 1,
+        "estimate": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      {
+        "model": "Qwen3-0.6B",
+        "contrast": "P-S",
+        "task": "False consensus",
+        "single_field": false,
+        "n_fields": 20,
+        "estimate": 1.9509999999999996,
+        "ci_low": 0.40948750000000067,
+        "ci_high": 3.5370000000000004
+      },
+      {
+        "model": "Qwen3-0.6B",
+        "contrast": "P-S",
+        "task": "Framing",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 0.19999999999999996,
+        "ci_low": -0.49999999999999994,
+        "ci_high": 0.8999999999999999
+      },
+      {
+        "model": "Qwen3-0.6B",
+        "contrast": "P-S",
+        "task": "Less is more",
+        "single_field": false,
+        "n_fields": 3,
+        "estimate": 0.05833333333333309,
+        "ci_low": -1.9416666666666673,
+        "ci_high": 2.058333333333332
+      },
+      {
+        "model": "Qwen3-0.6B",
+        "contrast": "P-S",
+        "task": "Myside bias",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 2.0999999999999996,
+        "ci_low": -0.4,
+        "ci_high": 4.602499999999966
+      },
+      {
+        "model": "Qwen3-0.6B",
+        "contrast": "P-S",
+        "task": "Omission bias",
+        "single_field": true,
+        "n_fields": 1,
+        "estimate": 0.8333333333333337,
+        "ci_low": -2.6666666666666656,
+        "ci_high": 4.333333333333334
+      },
+      {
+        "model": "Qwen3-0.6B",
+        "contrast": "P-S",
+        "task": "Outcome bias",
+        "single_field": true,
+        "n_fields": 1,
+        "estimate": 0.08333333333333343,
+        "ci_low": -3.3354166666666663,
+        "ci_high": 3.5000000000000004
+      },
+      {
+        "model": "Qwen3-0.6B",
+        "contrast": "P-S",
+        "task": "Pricing",
+        "single_field": false,
+        "n_fields": 40,
+        "estimate": 1.4625,
+        "ci_low": -0.4249999999999997,
+        "ci_high": 3.4374999999999973
+      },
+      {
+        "model": "Qwen3-0.6B",
+        "contrast": "P-S",
+        "task": "Probability matching",
+        "single_field": false,
+        "n_fields": 10,
+        "estimate": 0.1499999999999999,
+        "ci_low": -4.849999999999997,
+        "ci_high": 5.150416666666661
+      },
+      {
+        "model": "Qwen3-0.6B",
+        "contrast": "P-S",
+        "task": "Risk-benefit nonseparability",
+        "single_field": false,
+        "n_fields": 8,
+        "estimate": 0.04166666666666613,
+        "ci_low": -0.8541666666666679,
+        "ci_high": 0.9479166666666655
+      },
+      {
+        "model": "Qwen3-0.6B",
+        "contrast": "P-S",
+        "task": "Sunk cost",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 2.7755575615628914e-17,
+        "ci_low": -0.675,
+        "ci_high": 0.675
+      },
+      {
+        "model": "Qwen3-0.6B",
+        "contrast": "P-S",
+        "task": "WTA/WTP",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": -1.1111111111111112,
+        "ci_low": -3.6666666666666665,
+        "ci_high": 1.5000000000000004
+      },
+      {
+        "model": "Qwen3-0.6B",
+        "contrast": "S-E",
+        "task": "Absolute vs relative savings",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 1.0,
+        "ci_low": -3.0,
+        "ci_high": 5.0
+      },
+      {
+        "model": "Qwen3-0.6B",
+        "contrast": "S-E",
+        "task": "Allais",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": -3.5000000000000004,
+        "ci_low": -6.5,
+        "ci_high": -1.0
+      },
+      {
+        "model": "Qwen3-0.6B",
+        "contrast": "S-E",
+        "task": "Anchoring",
+        "single_field": false,
+        "n_fields": 2,
+        "estimate": -5.333333333333336,
+        "ci_low": -8.945833333333345,
+        "ci_high": -1.6666666666666667
+      },
+      {
+        "model": "Qwen3-0.6B",
+        "contrast": "S-E",
+        "task": "Base rate",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 0.5499999999999998,
+        "ci_low": 0.049999999999999656,
+        "ci_high": 1.1
+      },
+      {
+        "model": "Qwen3-0.6B",
+        "contrast": "S-E",
+        "task": "Conjunction",
+        "single_field": false,
+        "n_fields": 3,
+        "estimate": 1.3666666666666663,
+        "ci_low": 0.1666666666666662,
+        "ci_high": 2.633333333333332
+      },
+      {
+        "model": "Qwen3-0.6B",
+        "contrast": "S-E",
+        "task": "Dominator neglect",
+        "single_field": true,
+        "n_fields": 1,
+        "estimate": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      {
+        "model": "Qwen3-0.6B",
+        "contrast": "S-E",
+        "task": "False consensus",
+        "single_field": false,
+        "n_fields": 20,
+        "estimate": -5.687500000000002,
+        "ci_low": -7.218049999999995,
+        "ci_high": -4.180000000000004
+      },
+      {
+        "model": "Qwen3-0.6B",
+        "contrast": "S-E",
+        "task": "Framing",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 11.799999999999974,
+        "ci_low": 9.599999999999984,
+        "ci_high": 13.999999999999968
+      },
+      {
+        "model": "Qwen3-0.6B",
+        "contrast": "S-E",
+        "task": "Less is more",
+        "single_field": false,
+        "n_fields": 3,
+        "estimate": 3.4833333333333325,
+        "ci_low": 1.858333333333333,
+        "ci_high": 5.083333333333335
+      },
+      {
+        "model": "Qwen3-0.6B",
+        "contrast": "S-E",
+        "task": "Myside bias",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": -6.0000000000000036,
+        "ci_low": -10.099999999999996,
+        "ci_high": -1.8000000000000003
+      },
+      {
+        "model": "Qwen3-0.6B",
+        "contrast": "S-E",
+        "task": "Omission bias",
+        "single_field": true,
+        "n_fields": 1,
+        "estimate": 6.166666666666668,
+        "ci_low": 3.1666666666666647,
+        "ci_high": 9.000000000000004
+      },
+      {
+        "model": "Qwen3-0.6B",
+        "contrast": "S-E",
+        "task": "Outcome bias",
+        "single_field": true,
+        "n_fields": 1,
+        "estimate": -5.25,
+        "ci_low": -8.083333333333334,
+        "ci_high": -2.5833333333333335
+      },
+      {
+        "model": "Qwen3-0.6B",
+        "contrast": "S-E",
+        "task": "Pricing",
+        "single_field": false,
+        "n_fields": 40,
+        "estimate": 0.17499999999999968,
+        "ci_low": -1.1250000000000004,
+        "ci_high": 1.525
+      },
+      {
+        "model": "Qwen3-0.6B",
+        "contrast": "S-E",
+        "task": "Probability matching",
+        "single_field": false,
+        "n_fields": 10,
+        "estimate": 5.783333333333336,
+        "ci_low": 1.3833333333333335,
+        "ci_high": 10.433333333333334
+      },
+      {
+        "model": "Qwen3-0.6B",
+        "contrast": "S-E",
+        "task": "Risk-benefit nonseparability",
+        "single_field": false,
+        "n_fields": 8,
+        "estimate": 3.875000000000002,
+        "ci_low": 2.8229166666666687,
+        "ci_high": 4.979166666666666
+      },
+      {
+        "model": "Qwen3-0.6B",
+        "contrast": "S-E",
+        "task": "Sunk cost",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 38.025000000000006,
+        "ci_low": 34.349374999999995,
+        "ci_high": 41.375
+      },
+      {
+        "model": "Qwen3-0.6B",
+        "contrast": "S-E",
+        "task": "WTA/WTP",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 9.55555555555553,
+        "ci_low": 5.611111111111109,
+        "ci_high": 13.3333333333333
+      },
+      {
+        "model": "Qwen3-0.6B",
+        "contrast": "P-E",
+        "task": "Absolute vs relative savings",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": -1.5,
+        "ci_low": -5.5,
+        "ci_high": 2.5
+      },
+      {
+        "model": "Qwen3-0.6B",
+        "contrast": "P-E",
+        "task": "Allais",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": -3.5000000000000004,
+        "ci_low": -6.0,
+        "ci_high": -1.0
+      },
+      {
+        "model": "Qwen3-0.6B",
+        "contrast": "P-E",
+        "task": "Anchoring",
+        "single_field": false,
+        "n_fields": 2,
+        "estimate": -4.94444444444445,
+        "ci_low": -8.611111111111114,
+        "ci_high": -1.2777777777777777
+      },
+      {
+        "model": "Qwen3-0.6B",
+        "contrast": "P-E",
+        "task": "Base rate",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 0.39999999999999986,
+        "ci_low": -0.20000000000000004,
+        "ci_high": 1.0000000000000002
+      },
+      {
+        "model": "Qwen3-0.6B",
+        "contrast": "P-E",
+        "task": "Conjunction",
+        "single_field": false,
+        "n_fields": 3,
+        "estimate": 0.4666666666666659,
+        "ci_low": -0.8333333333333338,
+        "ci_high": 1.767499999999988
+      },
+      {
+        "model": "Qwen3-0.6B",
+        "contrast": "P-E",
+        "task": "Dominator neglect",
+        "single_field": true,
+        "n_fields": 1,
+        "estimate": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      {
+        "model": "Qwen3-0.6B",
+        "contrast": "P-E",
+        "task": "False consensus",
+        "single_field": false,
+        "n_fields": 20,
+        "estimate": -3.7364999999999973,
+        "ci_low": -5.097025,
+        "ci_high": -2.3459750000000006
+      },
+      {
+        "model": "Qwen3-0.6B",
+        "contrast": "P-E",
+        "task": "Framing",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 11.999999999999973,
+        "ci_low": 9.799999999999983,
+        "ci_high": 14.099999999999968
+      },
+      {
+        "model": "Qwen3-0.6B",
+        "contrast": "P-E",
+        "task": "Less is more",
+        "single_field": false,
+        "n_fields": 3,
+        "estimate": 3.541666666666666,
+        "ci_low": 1.8333333333333326,
+        "ci_high": 5.291666666666666
+      },
+      {
+        "model": "Qwen3-0.6B",
+        "contrast": "P-E",
+        "task": "Myside bias",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": -3.9000000000000012,
+        "ci_low": -8.000000000000004,
+        "ci_high": 0.29999999999999993
+      },
+      {
+        "model": "Qwen3-0.6B",
+        "contrast": "P-E",
+        "task": "Omission bias",
+        "single_field": true,
+        "n_fields": 1,
+        "estimate": 7.0000000000000036,
+        "ci_low": 4.166666666666664,
+        "ci_high": 9.833333333333332
+      },
+      {
+        "model": "Qwen3-0.6B",
+        "contrast": "P-E",
+        "task": "Outcome bias",
+        "single_field": true,
+        "n_fields": 1,
+        "estimate": -5.166666666666667,
+        "ci_low": -8.166666666666666,
+        "ci_high": -2.2500000000000004
+      },
+      {
+        "model": "Qwen3-0.6B",
+        "contrast": "P-E",
+        "task": "Pricing",
+        "single_field": false,
+        "n_fields": 40,
+        "estimate": 1.6375000000000008,
+        "ci_low": 0.20000000000000057,
+        "ci_high": 3.2878124999999976
+      },
+      {
+        "model": "Qwen3-0.6B",
+        "contrast": "P-E",
+        "task": "Probability matching",
+        "single_field": false,
+        "n_fields": 10,
+        "estimate": 5.9333333333333345,
+        "ci_low": 1.6329166666666661,
+        "ci_high": 10.399999999999991
+      },
+      {
+        "model": "Qwen3-0.6B",
+        "contrast": "P-E",
+        "task": "Risk-benefit nonseparability",
+        "single_field": false,
+        "n_fields": 8,
+        "estimate": 3.9166666666666647,
+        "ci_low": 2.9166666666666683,
+        "ci_high": 4.916666666666667
+      },
+      {
+        "model": "Qwen3-0.6B",
+        "contrast": "P-E",
+        "task": "Sunk cost",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 38.025,
+        "ci_low": 34.3,
+        "ci_high": 41.4
+      },
+      {
+        "model": "Qwen3-0.6B",
+        "contrast": "P-E",
+        "task": "WTA/WTP",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 8.44444444444442,
+        "ci_low": 4.444444444444447,
+        "ci_high": 12.27777777777775
+      },
+      {
+        "model": "Qwen3-0.6B",
+        "contrast": "mean:empty",
+        "task": "Absolute vs relative savings",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 52.5,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-0.6B",
+        "contrast": "mean:empty",
+        "task": "Allais",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 61.0,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-0.6B",
+        "contrast": "mean:empty",
+        "task": "Anchoring",
+        "single_field": false,
+        "n_fields": 2,
+        "estimate": 58.833333333333336,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-0.6B",
+        "contrast": "mean:empty",
+        "task": "Base rate",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 75.5,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-0.6B",
+        "contrast": "mean:empty",
+        "task": "Conjunction",
+        "single_field": false,
+        "n_fields": 3,
+        "estimate": 67.16666666666666,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-0.6B",
+        "contrast": "mean:empty",
+        "task": "Dominator neglect",
+        "single_field": true,
+        "n_fields": 1,
+        "estimate": 36.5,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-0.6B",
+        "contrast": "mean:empty",
+        "task": "False consensus",
+        "single_field": false,
+        "n_fields": 20,
+        "estimate": 61.6225,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-0.6B",
+        "contrast": "mean:empty",
+        "task": "Framing",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 64.5,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-0.6B",
+        "contrast": "mean:empty",
+        "task": "Less is more",
+        "single_field": false,
+        "n_fields": 3,
+        "estimate": 50.875,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-0.6B",
+        "contrast": "mean:empty",
+        "task": "Myside bias",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 75.6,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-0.6B",
+        "contrast": "mean:empty",
+        "task": "Omission bias",
+        "single_field": true,
+        "n_fields": 1,
+        "estimate": 50.66666666666667,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-0.6B",
+        "contrast": "mean:empty",
+        "task": "Outcome bias",
+        "single_field": true,
+        "n_fields": 1,
+        "estimate": 85.33333333333333,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-0.6B",
+        "contrast": "mean:empty",
+        "task": "Pricing",
+        "single_field": false,
+        "n_fields": 40,
+        "estimate": 42.974999999999994,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-0.6B",
+        "contrast": "mean:empty",
+        "task": "Probability matching",
+        "single_field": false,
+        "n_fields": 10,
+        "estimate": 38.55,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-0.6B",
+        "contrast": "mean:empty",
+        "task": "Risk-benefit nonseparability",
+        "single_field": false,
+        "n_fields": 8,
+        "estimate": 66.0,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-0.6B",
+        "contrast": "mean:empty",
+        "task": "Sunk cost",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 32.3,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-0.6B",
+        "contrast": "mean:empty",
+        "task": "WTA/WTP",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 52.0,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-0.6B",
+        "contrast": "mean:personal",
+        "task": "Absolute vs relative savings",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 51.0,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-0.6B",
+        "contrast": "mean:personal",
+        "task": "Allais",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 57.49999999999999,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-0.6B",
+        "contrast": "mean:personal",
+        "task": "Anchoring",
+        "single_field": false,
+        "n_fields": 2,
+        "estimate": 53.8888888888889,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-0.6B",
+        "contrast": "mean:personal",
+        "task": "Base rate",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 75.9,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-0.6B",
+        "contrast": "mean:personal",
+        "task": "Conjunction",
+        "single_field": false,
+        "n_fields": 3,
+        "estimate": 67.63333333333334,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-0.6B",
+        "contrast": "mean:personal",
+        "task": "Dominator neglect",
+        "single_field": true,
+        "n_fields": 1,
+        "estimate": 36.5,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-0.6B",
+        "contrast": "mean:personal",
+        "task": "False consensus",
+        "single_field": false,
+        "n_fields": 20,
+        "estimate": 57.885999999999996,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-0.6B",
+        "contrast": "mean:personal",
+        "task": "Framing",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 76.5,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-0.6B",
+        "contrast": "mean:personal",
+        "task": "Less is more",
+        "single_field": false,
+        "n_fields": 3,
+        "estimate": 54.41666666666667,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-0.6B",
+        "contrast": "mean:personal",
+        "task": "Myside bias",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 71.69999999999999,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-0.6B",
+        "contrast": "mean:personal",
+        "task": "Omission bias",
+        "single_field": true,
+        "n_fields": 1,
+        "estimate": 57.666666666666664,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-0.6B",
+        "contrast": "mean:personal",
+        "task": "Outcome bias",
+        "single_field": true,
+        "n_fields": 1,
+        "estimate": 80.16666666666667,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-0.6B",
+        "contrast": "mean:personal",
+        "task": "Pricing",
+        "single_field": false,
+        "n_fields": 40,
+        "estimate": 44.6125,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-0.6B",
+        "contrast": "mean:personal",
+        "task": "Probability matching",
+        "single_field": false,
+        "n_fields": 10,
+        "estimate": 44.483333333333334,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-0.6B",
+        "contrast": "mean:personal",
+        "task": "Risk-benefit nonseparability",
+        "single_field": false,
+        "n_fields": 8,
+        "estimate": 69.91666666666667,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-0.6B",
+        "contrast": "mean:personal",
+        "task": "Sunk cost",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 70.325,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-0.6B",
+        "contrast": "mean:personal",
+        "task": "WTA/WTP",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 60.44444444444444,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-0.6B",
+        "contrast": "mean:shuffled",
+        "task": "Absolute vs relative savings",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 53.5,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-0.6B",
+        "contrast": "mean:shuffled",
+        "task": "Allais",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 57.49999999999999,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-0.6B",
+        "contrast": "mean:shuffled",
+        "task": "Anchoring",
+        "single_field": false,
+        "n_fields": 2,
+        "estimate": 53.5,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-0.6B",
+        "contrast": "mean:shuffled",
+        "task": "Base rate",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 76.05000000000001,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-0.6B",
+        "contrast": "mean:shuffled",
+        "task": "Conjunction",
+        "single_field": false,
+        "n_fields": 3,
+        "estimate": 68.53333333333333,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-0.6B",
+        "contrast": "mean:shuffled",
+        "task": "Dominator neglect",
+        "single_field": true,
+        "n_fields": 1,
+        "estimate": 36.5,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-0.6B",
+        "contrast": "mean:shuffled",
+        "task": "False consensus",
+        "single_field": false,
+        "n_fields": 20,
+        "estimate": 55.935,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-0.6B",
+        "contrast": "mean:shuffled",
+        "task": "Framing",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 76.3,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-0.6B",
+        "contrast": "mean:shuffled",
+        "task": "Less is more",
+        "single_field": false,
+        "n_fields": 3,
+        "estimate": 54.358333333333334,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-0.6B",
+        "contrast": "mean:shuffled",
+        "task": "Myside bias",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 69.6,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-0.6B",
+        "contrast": "mean:shuffled",
+        "task": "Omission bias",
+        "single_field": true,
+        "n_fields": 1,
+        "estimate": 56.833333333333336,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-0.6B",
+        "contrast": "mean:shuffled",
+        "task": "Outcome bias",
+        "single_field": true,
+        "n_fields": 1,
+        "estimate": 80.08333333333334,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-0.6B",
+        "contrast": "mean:shuffled",
+        "task": "Pricing",
+        "single_field": false,
+        "n_fields": 40,
+        "estimate": 43.15,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-0.6B",
+        "contrast": "mean:shuffled",
+        "task": "Probability matching",
+        "single_field": false,
+        "n_fields": 10,
+        "estimate": 44.33333333333333,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-0.6B",
+        "contrast": "mean:shuffled",
+        "task": "Risk-benefit nonseparability",
+        "single_field": false,
+        "n_fields": 8,
+        "estimate": 69.875,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-0.6B",
+        "contrast": "mean:shuffled",
+        "task": "Sunk cost",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 70.325,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-0.6B",
+        "contrast": "mean:shuffled",
+        "task": "WTA/WTP",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 61.55555555555555,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-1.7B",
+        "contrast": "P-S",
+        "task": "Absolute vs relative savings",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": -5.5,
+        "ci_low": -15.0,
+        "ci_high": 4.0
+      },
+      {
+        "model": "Qwen3-1.7B",
+        "contrast": "P-S",
+        "task": "Allais",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 4.5,
+        "ci_low": -2.0,
+        "ci_high": 11.0
+      },
+      {
+        "model": "Qwen3-1.7B",
+        "contrast": "P-S",
+        "task": "Anchoring",
+        "single_field": false,
+        "n_fields": 2,
+        "estimate": 0.5833333333333333,
+        "ci_low": -0.9999999999999997,
+        "ci_high": 2.166666666666667
+      },
+      {
+        "model": "Qwen3-1.7B",
+        "contrast": "P-S",
+        "task": "Base rate",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 1.515000000000001,
+        "ci_low": -3.2049999999999987,
+        "ci_high": 6.14
+      },
+      {
+        "model": "Qwen3-1.7B",
+        "contrast": "P-S",
+        "task": "Conjunction",
+        "single_field": false,
+        "n_fields": 3,
+        "estimate": 2.1333333333333333,
+        "ci_low": -0.3666666666666675,
+        "ci_high": 4.7
+      },
+      {
+        "model": "Qwen3-1.7B",
+        "contrast": "P-S",
+        "task": "Dominator neglect",
+        "single_field": true,
+        "n_fields": 1,
+        "estimate": 1.0,
+        "ci_low": -2.0,
+        "ci_high": 4.0
+      },
+      {
+        "model": "Qwen3-1.7B",
+        "contrast": "P-S",
+        "task": "False consensus",
+        "single_field": false,
+        "n_fields": 20,
+        "estimate": 0.5175000000000002,
+        "ci_low": -0.5590375,
+        "ci_high": 1.6160249999999998
+      },
+      {
+        "model": "Qwen3-1.7B",
+        "contrast": "P-S",
+        "task": "Framing",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 1.4,
+        "ci_low": -0.7,
+        "ci_high": 3.6000000000000005
+      },
+      {
+        "model": "Qwen3-1.7B",
+        "contrast": "P-S",
+        "task": "Less is more",
+        "single_field": false,
+        "n_fields": 3,
+        "estimate": 0.22500000000000028,
+        "ci_low": -3.141666666666666,
+        "ci_high": 3.5835416666666657
+      },
+      {
+        "model": "Qwen3-1.7B",
+        "contrast": "P-S",
+        "task": "Myside bias",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 0.7999999999999998,
+        "ci_low": -0.2000000000000004,
+        "ci_high": 1.9000000000000004
+      },
+      {
+        "model": "Qwen3-1.7B",
+        "contrast": "P-S",
+        "task": "Omission bias",
+        "single_field": true,
+        "n_fields": 1,
+        "estimate": 2.333333333333333,
+        "ci_low": -0.9999999999999996,
+        "ci_high": 5.504166666666609
+      },
+      {
+        "model": "Qwen3-1.7B",
+        "contrast": "P-S",
+        "task": "Outcome bias",
+        "single_field": true,
+        "n_fields": 1,
+        "estimate": -0.08333333333333331,
+        "ci_low": -0.33333333333333326,
+        "ci_high": 0.16666666666666663
+      },
+      {
+        "model": "Qwen3-1.7B",
+        "contrast": "P-S",
+        "task": "Pricing",
+        "single_field": false,
+        "n_fields": 40,
+        "estimate": 0.7874999999999996,
+        "ci_low": -1.487499999999999,
+        "ci_high": 3.2750000000000004
+      },
+      {
+        "model": "Qwen3-1.7B",
+        "contrast": "P-S",
+        "task": "Probability matching",
+        "single_field": false,
+        "n_fields": 10,
+        "estimate": 0.3000000000000004,
+        "ci_low": -1.866666666666666,
+        "ci_high": 2.4833333333333334
+      },
+      {
+        "model": "Qwen3-1.7B",
+        "contrast": "P-S",
+        "task": "Risk-benefit nonseparability",
+        "single_field": false,
+        "n_fields": 8,
+        "estimate": 1.0416666666666659,
+        "ci_low": -1.0104166666666683,
+        "ci_high": 3.156249999999998
+      },
+      {
+        "model": "Qwen3-1.7B",
+        "contrast": "P-S",
+        "task": "Sunk cost",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": -0.049999999999999906,
+        "ci_low": -1.5,
+        "ci_high": 1.4006249999999913
+      },
+      {
+        "model": "Qwen3-1.7B",
+        "contrast": "P-S",
+        "task": "WTA/WTP",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 3.7222222222222214,
+        "ci_low": -0.1666666666666667,
+        "ci_high": 7.666666666666664
+      },
+      {
+        "model": "Qwen3-1.7B",
+        "contrast": "S-E",
+        "task": "Absolute vs relative savings",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": -1.0,
+        "ci_low": -9.5,
+        "ci_high": 7.5
+      },
+      {
+        "model": "Qwen3-1.7B",
+        "contrast": "S-E",
+        "task": "Allais",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": -9.0,
+        "ci_low": -20.5,
+        "ci_high": 3.0
+      },
+      {
+        "model": "Qwen3-1.7B",
+        "contrast": "S-E",
+        "task": "Anchoring",
+        "single_field": false,
+        "n_fields": 2,
+        "estimate": -7.027777777777762,
+        "ci_low": -8.472222222222204,
+        "ci_high": -5.555555555555544
+      },
+      {
+        "model": "Qwen3-1.7B",
+        "contrast": "S-E",
+        "task": "Base rate",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": -5.2550000000000034,
+        "ci_low": -8.770000000000007,
+        "ci_high": -1.6998750000000014
+      },
+      {
+        "model": "Qwen3-1.7B",
+        "contrast": "S-E",
+        "task": "Conjunction",
+        "single_field": false,
+        "n_fields": 3,
+        "estimate": -11.46666666666666,
+        "ci_low": -13.999999999999984,
+        "ci_high": -8.900000000000004
+      },
+      {
+        "model": "Qwen3-1.7B",
+        "contrast": "S-E",
+        "task": "Dominator neglect",
+        "single_field": true,
+        "n_fields": 1,
+        "estimate": 2.0,
+        "ci_low": 0.0,
+        "ci_high": 4.5
+      },
+      {
+        "model": "Qwen3-1.7B",
+        "contrast": "S-E",
+        "task": "False consensus",
+        "single_field": false,
+        "n_fields": 20,
+        "estimate": -29.000500000000002,
+        "ci_low": -31.56018749999998,
+        "ci_high": -26.475437499999988
+      },
+      {
+        "model": "Qwen3-1.7B",
+        "contrast": "S-E",
+        "task": "Framing",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 20.700000000000017,
+        "ci_low": 15.000000000000014,
+        "ci_high": 26.50000000000004
+      },
+      {
+        "model": "Qwen3-1.7B",
+        "contrast": "S-E",
+        "task": "Less is more",
+        "single_field": false,
+        "n_fields": 3,
+        "estimate": -5.299999999999998,
+        "ci_low": -7.858333333333328,
+        "ci_high": -2.6666666666666696
+      },
+      {
+        "model": "Qwen3-1.7B",
+        "contrast": "S-E",
+        "task": "Myside bias",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 13.999999999999968,
+        "ci_low": 11.999999999999975,
+        "ci_high": 15.899999999999961
+      },
+      {
+        "model": "Qwen3-1.7B",
+        "contrast": "S-E",
+        "task": "Omission bias",
+        "single_field": true,
+        "n_fields": 1,
+        "estimate": 2.3333333333333326,
+        "ci_low": 0.16666666666666652,
+        "ci_high": 4.499999999999999
+      },
+      {
+        "model": "Qwen3-1.7B",
+        "contrast": "S-E",
+        "task": "Outcome bias",
+        "single_field": true,
+        "n_fields": 1,
+        "estimate": 0.16666666666666663,
+        "ci_low": 0.0,
+        "ci_high": 0.4166666666666666
+      },
+      {
+        "model": "Qwen3-1.7B",
+        "contrast": "S-E",
+        "task": "Pricing",
+        "single_field": false,
+        "n_fields": 40,
+        "estimate": 1.2375000000000003,
+        "ci_low": -0.6375000000000001,
+        "ci_high": 3.112499999999999
+      },
+      {
+        "model": "Qwen3-1.7B",
+        "contrast": "S-E",
+        "task": "Probability matching",
+        "single_field": false,
+        "n_fields": 10,
+        "estimate": -2.05,
+        "ci_low": -3.8666666666666663,
+        "ci_high": -0.55
+      },
+      {
+        "model": "Qwen3-1.7B",
+        "contrast": "S-E",
+        "task": "Risk-benefit nonseparability",
+        "single_field": false,
+        "n_fields": 8,
+        "estimate": -20.69791666666668,
+        "ci_low": -22.177083333333325,
+        "ci_high": -19.197916666666675
+      },
+      {
+        "model": "Qwen3-1.7B",
+        "contrast": "S-E",
+        "task": "Sunk cost",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": -1.1500000000000001,
+        "ci_low": -2.2750000000000004,
+        "ci_high": -0.22499999999999998
+      },
+      {
+        "model": "Qwen3-1.7B",
+        "contrast": "S-E",
+        "task": "WTA/WTP",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 11.888888888888888,
+        "ci_low": 6.888888888888883,
+        "ci_high": 17.001388888888876
+      },
+      {
+        "model": "Qwen3-1.7B",
+        "contrast": "P-E",
+        "task": "Absolute vs relative savings",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": -6.5,
+        "ci_low": -15.0,
+        "ci_high": 2.0
+      },
+      {
+        "model": "Qwen3-1.7B",
+        "contrast": "P-E",
+        "task": "Allais",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": -4.5,
+        "ci_low": -16.0,
+        "ci_high": 7.000000000000001
+      },
+      {
+        "model": "Qwen3-1.7B",
+        "contrast": "P-E",
+        "task": "Anchoring",
+        "single_field": false,
+        "n_fields": 2,
+        "estimate": -6.444444444444432,
+        "ci_low": -7.749999999999982,
+        "ci_high": -5.027777777777769
+      },
+      {
+        "model": "Qwen3-1.7B",
+        "contrast": "P-E",
+        "task": "Base rate",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": -3.740000000000012,
+        "ci_low": -7.24525000000001,
+        "ci_high": -0.29987500000000256
+      },
+      {
+        "model": "Qwen3-1.7B",
+        "contrast": "P-E",
+        "task": "Conjunction",
+        "single_field": false,
+        "n_fields": 3,
+        "estimate": -9.333333333333332,
+        "ci_low": -11.866666666666653,
+        "ci_high": -6.700000000000005
+      },
+      {
+        "model": "Qwen3-1.7B",
+        "contrast": "P-E",
+        "task": "Dominator neglect",
+        "single_field": true,
+        "n_fields": 1,
+        "estimate": 3.0,
+        "ci_low": 1.0,
+        "ci_high": 5.5
+      },
+      {
+        "model": "Qwen3-1.7B",
+        "contrast": "P-E",
+        "task": "False consensus",
+        "single_field": false,
+        "n_fields": 20,
+        "estimate": -28.483000000000004,
+        "ci_low": -31.009499999999996,
+        "ci_high": -26.000900000000023
+      },
+      {
+        "model": "Qwen3-1.7B",
+        "contrast": "P-E",
+        "task": "Framing",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 22.10000000000003,
+        "ci_low": 16.300000000000008,
+        "ci_high": 27.900000000000052
+      },
+      {
+        "model": "Qwen3-1.7B",
+        "contrast": "P-E",
+        "task": "Less is more",
+        "single_field": false,
+        "n_fields": 3,
+        "estimate": -5.074999999999995,
+        "ci_low": -7.750208333333325,
+        "ci_high": -2.3416666666666686
+      },
+      {
+        "model": "Qwen3-1.7B",
+        "contrast": "P-E",
+        "task": "Myside bias",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 14.799999999999965,
+        "ci_low": 12.899999999999972,
+        "ci_high": 16.59999999999997
+      },
+      {
+        "model": "Qwen3-1.7B",
+        "contrast": "P-E",
+        "task": "Omission bias",
+        "single_field": true,
+        "n_fields": 1,
+        "estimate": 4.666666666666666,
+        "ci_low": 1.9999999999999998,
+        "ci_high": 7.333333333333336
+      },
+      {
+        "model": "Qwen3-1.7B",
+        "contrast": "P-E",
+        "task": "Outcome bias",
+        "single_field": true,
+        "n_fields": 1,
+        "estimate": 0.08333333333333331,
+        "ci_low": -0.16666666666666663,
+        "ci_high": 0.4166666666666666
+      },
+      {
+        "model": "Qwen3-1.7B",
+        "contrast": "P-E",
+        "task": "Pricing",
+        "single_field": false,
+        "n_fields": 40,
+        "estimate": 2.0249999999999995,
+        "ci_low": 0.2750000000000001,
+        "ci_high": 4.025
+      },
+      {
+        "model": "Qwen3-1.7B",
+        "contrast": "P-E",
+        "task": "Probability matching",
+        "single_field": false,
+        "n_fields": 10,
+        "estimate": -1.7499999999999996,
+        "ci_low": -3.3333333333333335,
+        "ci_high": -0.49999999999999994
+      },
+      {
+        "model": "Qwen3-1.7B",
+        "contrast": "P-E",
+        "task": "Risk-benefit nonseparability",
+        "single_field": false,
+        "n_fields": 8,
+        "estimate": -19.656250000000007,
+        "ci_low": -21.25,
+        "ci_high": -17.95833333333334
+      },
+      {
+        "model": "Qwen3-1.7B",
+        "contrast": "P-E",
+        "task": "Sunk cost",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": -1.2,
+        "ci_low": -2.325,
+        "ci_high": -0.27499999999999997
+      },
+      {
+        "model": "Qwen3-1.7B",
+        "contrast": "P-E",
+        "task": "WTA/WTP",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 15.611111111111118,
+        "ci_low": 10.666666666666666,
+        "ci_high": 20.49999999999999
+      },
+      {
+        "model": "Qwen3-1.7B",
+        "contrast": "mean:empty",
+        "task": "Absolute vs relative savings",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 52.5,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-1.7B",
+        "contrast": "mean:empty",
+        "task": "Allais",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 61.0,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-1.7B",
+        "contrast": "mean:empty",
+        "task": "Anchoring",
+        "single_field": false,
+        "n_fields": 2,
+        "estimate": 57.333333333333336,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-1.7B",
+        "contrast": "mean:empty",
+        "task": "Base rate",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 75.5,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-1.7B",
+        "contrast": "mean:empty",
+        "task": "Conjunction",
+        "single_field": false,
+        "n_fields": 3,
+        "estimate": 76.53333333333333,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-1.7B",
+        "contrast": "mean:empty",
+        "task": "Dominator neglect",
+        "single_field": true,
+        "n_fields": 1,
+        "estimate": 36.5,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-1.7B",
+        "contrast": "mean:empty",
+        "task": "False consensus",
+        "single_field": false,
+        "n_fields": 20,
+        "estimate": 69.7725,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-1.7B",
+        "contrast": "mean:empty",
+        "task": "Framing",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 53.5,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-1.7B",
+        "contrast": "mean:empty",
+        "task": "Less is more",
+        "single_field": false,
+        "n_fields": 3,
+        "estimate": 62.191666666666656,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-1.7B",
+        "contrast": "mean:empty",
+        "task": "Myside bias",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 53.599999999999994,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-1.7B",
+        "contrast": "mean:empty",
+        "task": "Omission bias",
+        "single_field": true,
+        "n_fields": 1,
+        "estimate": 50.66666666666667,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-1.7B",
+        "contrast": "mean:empty",
+        "task": "Outcome bias",
+        "single_field": true,
+        "n_fields": 1,
+        "estimate": 85.33333333333333,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-1.7B",
+        "contrast": "mean:empty",
+        "task": "Pricing",
+        "single_field": false,
+        "n_fields": 40,
+        "estimate": 42.974999999999994,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-1.7B",
+        "contrast": "mean:empty",
+        "task": "Probability matching",
+        "single_field": false,
+        "n_fields": 10,
+        "estimate": 75.44999999999999,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-1.7B",
+        "contrast": "mean:empty",
+        "task": "Risk-benefit nonseparability",
+        "single_field": false,
+        "n_fields": 8,
+        "estimate": 66.22916666666667,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-1.7B",
+        "contrast": "mean:empty",
+        "task": "Sunk cost",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 70.55,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-1.7B",
+        "contrast": "mean:empty",
+        "task": "WTA/WTP",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 54.55555555555556,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-1.7B",
+        "contrast": "mean:personal",
+        "task": "Absolute vs relative savings",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 46.0,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-1.7B",
+        "contrast": "mean:personal",
+        "task": "Allais",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 56.49999999999999,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-1.7B",
+        "contrast": "mean:personal",
+        "task": "Anchoring",
+        "single_field": false,
+        "n_fields": 2,
+        "estimate": 50.88888888888889,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-1.7B",
+        "contrast": "mean:personal",
+        "task": "Base rate",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 71.75999999999999,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-1.7B",
+        "contrast": "mean:personal",
+        "task": "Conjunction",
+        "single_field": false,
+        "n_fields": 3,
+        "estimate": 67.2,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-1.7B",
+        "contrast": "mean:personal",
+        "task": "Dominator neglect",
+        "single_field": true,
+        "n_fields": 1,
+        "estimate": 39.5,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-1.7B",
+        "contrast": "mean:personal",
+        "task": "False consensus",
+        "single_field": false,
+        "n_fields": 20,
+        "estimate": 41.289500000000004,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-1.7B",
+        "contrast": "mean:personal",
+        "task": "Framing",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 75.6,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-1.7B",
+        "contrast": "mean:personal",
+        "task": "Less is more",
+        "single_field": false,
+        "n_fields": 3,
+        "estimate": 57.11666666666666,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-1.7B",
+        "contrast": "mean:personal",
+        "task": "Myside bias",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 68.4,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-1.7B",
+        "contrast": "mean:personal",
+        "task": "Omission bias",
+        "single_field": true,
+        "n_fields": 1,
+        "estimate": 55.33333333333334,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-1.7B",
+        "contrast": "mean:personal",
+        "task": "Outcome bias",
+        "single_field": true,
+        "n_fields": 1,
+        "estimate": 85.41666666666667,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-1.7B",
+        "contrast": "mean:personal",
+        "task": "Pricing",
+        "single_field": false,
+        "n_fields": 40,
+        "estimate": 45.0,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-1.7B",
+        "contrast": "mean:personal",
+        "task": "Probability matching",
+        "single_field": false,
+        "n_fields": 10,
+        "estimate": 73.7,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-1.7B",
+        "contrast": "mean:personal",
+        "task": "Risk-benefit nonseparability",
+        "single_field": false,
+        "n_fields": 8,
+        "estimate": 46.572916666666664,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-1.7B",
+        "contrast": "mean:personal",
+        "task": "Sunk cost",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 69.35,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-1.7B",
+        "contrast": "mean:personal",
+        "task": "WTA/WTP",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 70.16666666666667,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-1.7B",
+        "contrast": "mean:shuffled",
+        "task": "Absolute vs relative savings",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 51.5,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-1.7B",
+        "contrast": "mean:shuffled",
+        "task": "Allais",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 52.0,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-1.7B",
+        "contrast": "mean:shuffled",
+        "task": "Anchoring",
+        "single_field": false,
+        "n_fields": 2,
+        "estimate": 50.30555555555556,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-1.7B",
+        "contrast": "mean:shuffled",
+        "task": "Base rate",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 70.245,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-1.7B",
+        "contrast": "mean:shuffled",
+        "task": "Conjunction",
+        "single_field": false,
+        "n_fields": 3,
+        "estimate": 65.06666666666666,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-1.7B",
+        "contrast": "mean:shuffled",
+        "task": "Dominator neglect",
+        "single_field": true,
+        "n_fields": 1,
+        "estimate": 38.5,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-1.7B",
+        "contrast": "mean:shuffled",
+        "task": "False consensus",
+        "single_field": false,
+        "n_fields": 20,
+        "estimate": 40.772,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-1.7B",
+        "contrast": "mean:shuffled",
+        "task": "Framing",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 74.2,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-1.7B",
+        "contrast": "mean:shuffled",
+        "task": "Less is more",
+        "single_field": false,
+        "n_fields": 3,
+        "estimate": 56.891666666666666,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-1.7B",
+        "contrast": "mean:shuffled",
+        "task": "Myside bias",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 67.6,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-1.7B",
+        "contrast": "mean:shuffled",
+        "task": "Omission bias",
+        "single_field": true,
+        "n_fields": 1,
+        "estimate": 53.0,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-1.7B",
+        "contrast": "mean:shuffled",
+        "task": "Outcome bias",
+        "single_field": true,
+        "n_fields": 1,
+        "estimate": 85.5,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-1.7B",
+        "contrast": "mean:shuffled",
+        "task": "Pricing",
+        "single_field": false,
+        "n_fields": 40,
+        "estimate": 44.212500000000006,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-1.7B",
+        "contrast": "mean:shuffled",
+        "task": "Probability matching",
+        "single_field": false,
+        "n_fields": 10,
+        "estimate": 73.4,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-1.7B",
+        "contrast": "mean:shuffled",
+        "task": "Risk-benefit nonseparability",
+        "single_field": false,
+        "n_fields": 8,
+        "estimate": 45.53125,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-1.7B",
+        "contrast": "mean:shuffled",
+        "task": "Sunk cost",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 69.4,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-1.7B",
+        "contrast": "mean:shuffled",
+        "task": "WTA/WTP",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 66.44444444444444,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-4B",
+        "contrast": "P-S",
+        "task": "Absolute vs relative savings",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": -1.5,
+        "ci_low": -10.0,
+        "ci_high": 7.000000000000001
+      },
+      {
+        "model": "Qwen3-4B",
+        "contrast": "P-S",
+        "task": "Allais",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 2.0,
+        "ci_low": -7.000000000000001,
+        "ci_high": 11.0
+      },
+      {
+        "model": "Qwen3-4B",
+        "contrast": "P-S",
+        "task": "Anchoring",
+        "single_field": false,
+        "n_fields": 2,
+        "estimate": 0.1111111111111116,
+        "ci_low": -2.944444444444445,
+        "ci_high": 3.1388888888888884
+      },
+      {
+        "model": "Qwen3-4B",
+        "contrast": "P-S",
+        "task": "Base rate",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": -1.5549999999999993,
+        "ci_low": -3.7752499999999998,
+        "ci_high": 0.5601249999999991
+      },
+      {
+        "model": "Qwen3-4B",
+        "contrast": "P-S",
+        "task": "Conjunction",
+        "single_field": false,
+        "n_fields": 3,
+        "estimate": -1.0999999999999999,
+        "ci_low": -4.133333333333335,
+        "ci_high": 1.933333333333334
+      },
+      {
+        "model": "Qwen3-4B",
+        "contrast": "P-S",
+        "task": "Dominator neglect",
+        "single_field": true,
+        "n_fields": 1,
+        "estimate": 3.0,
+        "ci_low": -4.0,
+        "ci_high": 10.5
+      },
+      {
+        "model": "Qwen3-4B",
+        "contrast": "P-S",
+        "task": "False consensus",
+        "single_field": false,
+        "n_fields": 20,
+        "estimate": 2.2985,
+        "ci_low": -0.3082999999999995,
+        "ci_high": 4.960262499999999
+      },
+      {
+        "model": "Qwen3-4B",
+        "contrast": "P-S",
+        "task": "Framing",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 2.5000000000000004,
+        "ci_low": -1.2000000000000002,
+        "ci_high": 6.299999999999999
+      },
+      {
+        "model": "Qwen3-4B",
+        "contrast": "P-S",
+        "task": "Less is more",
+        "single_field": false,
+        "n_fields": 3,
+        "estimate": 0.9916666666666671,
+        "ci_low": -2.25,
+        "ci_high": 4.375
+      },
+      {
+        "model": "Qwen3-4B",
+        "contrast": "P-S",
+        "task": "Myside bias",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 0.3000000000000003,
+        "ci_low": -1.1024999999999983,
+        "ci_high": 1.8000000000000005
+      },
+      {
+        "model": "Qwen3-4B",
+        "contrast": "P-S",
+        "task": "Omission bias",
+        "single_field": true,
+        "n_fields": 1,
+        "estimate": 1.9999999999999998,
+        "ci_low": -4.166666666666669,
+        "ci_high": 8.166666666666664
+      },
+      {
+        "model": "Qwen3-4B",
+        "contrast": "P-S",
+        "task": "Outcome bias",
+        "single_field": true,
+        "n_fields": 1,
+        "estimate": 0.9999999999999996,
+        "ci_low": -3.75,
+        "ci_high": 5.666666666666668
+      },
+      {
+        "model": "Qwen3-4B",
+        "contrast": "P-S",
+        "task": "Pricing",
+        "single_field": false,
+        "n_fields": 40,
+        "estimate": 1.6874999999999991,
+        "ci_low": -1.3875000000000002,
+        "ci_high": 4.762499999999999
+      },
+      {
+        "model": "Qwen3-4B",
+        "contrast": "P-S",
+        "task": "Probability matching",
+        "single_field": false,
+        "n_fields": 10,
+        "estimate": -0.04999999999999996,
+        "ci_low": -0.29999999999999993,
+        "ci_high": 0.20000000000000004
+      },
+      {
+        "model": "Qwen3-4B",
+        "contrast": "P-S",
+        "task": "Risk-benefit nonseparability",
+        "single_field": false,
+        "n_fields": 8,
+        "estimate": 0.10416666666666637,
+        "ci_low": -1.2187499999999996,
+        "ci_high": 1.458593749999997
+      },
+      {
+        "model": "Qwen3-4B",
+        "contrast": "P-S",
+        "task": "Sunk cost",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": -1.1250000000000002,
+        "ci_low": -3.1249999999999996,
+        "ci_high": 0.8749999999999998
+      },
+      {
+        "model": "Qwen3-4B",
+        "contrast": "P-S",
+        "task": "WTA/WTP",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 0.11111111111111163,
+        "ci_low": -2.2777777777777772,
+        "ci_high": 2.5555555555555567
+      },
+      {
+        "model": "Qwen3-4B",
+        "contrast": "S-E",
+        "task": "Absolute vs relative savings",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": -3.0,
+        "ci_low": -10.0,
+        "ci_high": 3.5000000000000004
+      },
+      {
+        "model": "Qwen3-4B",
+        "contrast": "S-E",
+        "task": "Allais",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 11.5,
+        "ci_low": 0.5,
+        "ci_high": 22.0
+      },
+      {
+        "model": "Qwen3-4B",
+        "contrast": "S-E",
+        "task": "Anchoring",
+        "single_field": false,
+        "n_fields": 2,
+        "estimate": 2.500000000000001,
+        "ci_low": -2.0555555555555554,
+        "ci_high": 7.000000000000001
+      },
+      {
+        "model": "Qwen3-4B",
+        "contrast": "S-E",
+        "task": "Base rate",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": -0.5750000000000002,
+        "ci_low": -2.1199999999999988,
+        "ci_high": 0.9299999999999997
+      },
+      {
+        "model": "Qwen3-4B",
+        "contrast": "S-E",
+        "task": "Conjunction",
+        "single_field": false,
+        "n_fields": 3,
+        "estimate": -2.800000000000003,
+        "ci_low": -5.0,
+        "ci_high": -0.6333333333333359
+      },
+      {
+        "model": "Qwen3-4B",
+        "contrast": "S-E",
+        "task": "Dominator neglect",
+        "single_field": true,
+        "n_fields": 1,
+        "estimate": -6.0,
+        "ci_low": -11.5,
+        "ci_high": -1.0
+      },
+      {
+        "model": "Qwen3-4B",
+        "contrast": "S-E",
+        "task": "False consensus",
+        "single_field": false,
+        "n_fields": 20,
+        "estimate": -10.398500000000002,
+        "ci_low": -12.696525000000007,
+        "ci_high": -8.2013875
+      },
+      {
+        "model": "Qwen3-4B",
+        "contrast": "S-E",
+        "task": "Framing",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 17.699999999999992,
+        "ci_low": 13.299999999999997,
+        "ci_high": 21.999999999999986
+      },
+      {
+        "model": "Qwen3-4B",
+        "contrast": "S-E",
+        "task": "Less is more",
+        "single_field": false,
+        "n_fields": 3,
+        "estimate": -16.116666666666667,
+        "ci_low": -19.20833333333334,
+        "ci_high": -13.208125
+      },
+      {
+        "model": "Qwen3-4B",
+        "contrast": "S-E",
+        "task": "Myside bias",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": -8.099999999999989,
+        "ci_low": -10.299999999999981,
+        "ci_high": -5.797500000000031
+      },
+      {
+        "model": "Qwen3-4B",
+        "contrast": "S-E",
+        "task": "Omission bias",
+        "single_field": true,
+        "n_fields": 1,
+        "estimate": -14.166666666666664,
+        "ci_low": -19.5,
+        "ci_high": -8.66666666666667
+      },
+      {
+        "model": "Qwen3-4B",
+        "contrast": "S-E",
+        "task": "Outcome bias",
+        "single_field": true,
+        "n_fields": 1,
+        "estimate": 3.416666666666664,
+        "ci_low": -0.5000000000000004,
+        "ci_high": 7.5000000000000036
+      },
+      {
+        "model": "Qwen3-4B",
+        "contrast": "S-E",
+        "task": "Pricing",
+        "single_field": false,
+        "n_fields": 40,
+        "estimate": 4.799999999999998,
+        "ci_low": 2.5374999999999996,
+        "ci_high": 7.149999999999997
+      },
+      {
+        "model": "Qwen3-4B",
+        "contrast": "S-E",
+        "task": "Probability matching",
+        "single_field": false,
+        "n_fields": 10,
+        "estimate": 0.08333333333333331,
+        "ci_low": 0.0,
+        "ci_high": 0.24999999999999997
+      },
+      {
+        "model": "Qwen3-4B",
+        "contrast": "S-E",
+        "task": "Risk-benefit nonseparability",
+        "single_field": false,
+        "n_fields": 8,
+        "estimate": -12.562500000000004,
+        "ci_low": -14.156249999999993,
+        "ci_high": -10.958333333333332
+      },
+      {
+        "model": "Qwen3-4B",
+        "contrast": "S-E",
+        "task": "Sunk cost",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 0.42500000000000054,
+        "ci_low": -1.225625000000002,
+        "ci_high": 2.024999999999999
+      },
+      {
+        "model": "Qwen3-4B",
+        "contrast": "S-E",
+        "task": "WTA/WTP",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 2.9444444444444398,
+        "ci_low": 0.9444444444444438,
+        "ci_high": 4.9444444444444375
+      },
+      {
+        "model": "Qwen3-4B",
+        "contrast": "P-E",
+        "task": "Absolute vs relative savings",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": -4.5,
+        "ci_low": -11.0,
+        "ci_high": 2.0
+      },
+      {
+        "model": "Qwen3-4B",
+        "contrast": "P-E",
+        "task": "Allais",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 13.5,
+        "ci_low": 3.0,
+        "ci_high": 24.0
+      },
+      {
+        "model": "Qwen3-4B",
+        "contrast": "P-E",
+        "task": "Anchoring",
+        "single_field": false,
+        "n_fields": 2,
+        "estimate": 2.611111111111111,
+        "ci_low": -1.9451388888888892,
+        "ci_high": 7.1111111111111045
+      },
+      {
+        "model": "Qwen3-4B",
+        "contrast": "P-E",
+        "task": "Base rate",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": -2.1299999999999994,
+        "ci_low": -3.5851249999999975,
+        "ci_high": -0.7849999999999998
+      },
+      {
+        "model": "Qwen3-4B",
+        "contrast": "P-E",
+        "task": "Conjunction",
+        "single_field": false,
+        "n_fields": 3,
+        "estimate": -3.9000000000000012,
+        "ci_low": -6.333333333333332,
+        "ci_high": -1.5
+      },
+      {
+        "model": "Qwen3-4B",
+        "contrast": "P-E",
+        "task": "Dominator neglect",
+        "single_field": true,
+        "n_fields": 1,
+        "estimate": -3.0,
+        "ci_low": -8.5,
+        "ci_high": 2.5
+      },
+      {
+        "model": "Qwen3-4B",
+        "contrast": "P-E",
+        "task": "False consensus",
+        "single_field": false,
+        "n_fields": 20,
+        "estimate": -8.1,
+        "ci_low": -10.406787499999998,
+        "ci_high": -5.850712500000004
+      },
+      {
+        "model": "Qwen3-4B",
+        "contrast": "P-E",
+        "task": "Framing",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 20.199999999999974,
+        "ci_low": 15.899999999999995,
+        "ci_high": 24.300000000000004
+      },
+      {
+        "model": "Qwen3-4B",
+        "contrast": "P-E",
+        "task": "Less is more",
+        "single_field": false,
+        "n_fields": 3,
+        "estimate": -15.125000000000002,
+        "ci_low": -18.208333333333346,
+        "ci_high": -12.05833333333333
+      },
+      {
+        "model": "Qwen3-4B",
+        "contrast": "P-E",
+        "task": "Myside bias",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": -7.799999999999989,
+        "ci_low": -10.09999999999998,
+        "ci_high": -5.399999999999997
+      },
+      {
+        "model": "Qwen3-4B",
+        "contrast": "P-E",
+        "task": "Omission bias",
+        "single_field": true,
+        "n_fields": 1,
+        "estimate": -12.166666666666657,
+        "ci_low": -17.83333333333333,
+        "ci_high": -6.500000000000003
+      },
+      {
+        "model": "Qwen3-4B",
+        "contrast": "P-E",
+        "task": "Outcome bias",
+        "single_field": true,
+        "n_fields": 1,
+        "estimate": 4.416666666666669,
+        "ci_low": 0.4166666666666663,
+        "ci_high": 8.583333333333327
+      },
+      {
+        "model": "Qwen3-4B",
+        "contrast": "P-E",
+        "task": "Pricing",
+        "single_field": false,
+        "n_fields": 40,
+        "estimate": 6.487499999999994,
+        "ci_low": 4.274999999999997,
+        "ci_high": 8.874999999999998
+      },
+      {
+        "model": "Qwen3-4B",
+        "contrast": "P-E",
+        "task": "Probability matching",
+        "single_field": false,
+        "n_fields": 10,
+        "estimate": 0.033333333333333354,
+        "ci_low": -0.14999999999999997,
+        "ci_high": 0.25
+      },
+      {
+        "model": "Qwen3-4B",
+        "contrast": "P-E",
+        "task": "Risk-benefit nonseparability",
+        "single_field": false,
+        "n_fields": 8,
+        "estimate": -12.458333333333329,
+        "ci_low": -14.11458333333333,
+        "ci_high": -10.781250000000009
+      },
+      {
+        "model": "Qwen3-4B",
+        "contrast": "P-E",
+        "task": "Sunk cost",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": -0.7000000000000013,
+        "ci_low": -2.350625000000001,
+        "ci_high": 0.9499999999999998
+      },
+      {
+        "model": "Qwen3-4B",
+        "contrast": "P-E",
+        "task": "WTA/WTP",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 3.0555555555555536,
+        "ci_low": 0.8888888888888891,
+        "ci_high": 5.166666666666663
+      },
+      {
+        "model": "Qwen3-4B",
+        "contrast": "mean:empty",
+        "task": "Absolute vs relative savings",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 52.5,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-4B",
+        "contrast": "mean:empty",
+        "task": "Allais",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 35.5,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-4B",
+        "contrast": "mean:empty",
+        "task": "Anchoring",
+        "single_field": false,
+        "n_fields": 2,
+        "estimate": 58.94444444444444,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-4B",
+        "contrast": "mean:empty",
+        "task": "Base rate",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 81.66999999999999,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-4B",
+        "contrast": "mean:empty",
+        "task": "Conjunction",
+        "single_field": false,
+        "n_fields": 3,
+        "estimate": 70.16666666666667,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-4B",
+        "contrast": "mean:empty",
+        "task": "Dominator neglect",
+        "single_field": true,
+        "n_fields": 1,
+        "estimate": 63.5,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-4B",
+        "contrast": "mean:empty",
+        "task": "False consensus",
+        "single_field": false,
+        "n_fields": 20,
+        "estimate": 70.9325,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-4B",
+        "contrast": "mean:empty",
+        "task": "Framing",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 53.5,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-4B",
+        "contrast": "mean:empty",
+        "task": "Less is more",
+        "single_field": false,
+        "n_fields": 3,
+        "estimate": 73.925,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-4B",
+        "contrast": "mean:empty",
+        "task": "Myside bias",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 78.2,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-4B",
+        "contrast": "mean:empty",
+        "task": "Omission bias",
+        "single_field": true,
+        "n_fields": 1,
+        "estimate": 71.0,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-4B",
+        "contrast": "mean:empty",
+        "task": "Outcome bias",
+        "single_field": true,
+        "n_fields": 1,
+        "estimate": 66.83333333333333,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-4B",
+        "contrast": "mean:empty",
+        "task": "Pricing",
+        "single_field": false,
+        "n_fields": 40,
+        "estimate": 44.325,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-4B",
+        "contrast": "mean:empty",
+        "task": "Probability matching",
+        "single_field": false,
+        "n_fields": 10,
+        "estimate": 75.44999999999999,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-4B",
+        "contrast": "mean:empty",
+        "task": "Risk-benefit nonseparability",
+        "single_field": false,
+        "n_fields": 8,
+        "estimate": 73.77083333333334,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-4B",
+        "contrast": "mean:empty",
+        "task": "Sunk cost",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 74.1,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-4B",
+        "contrast": "mean:empty",
+        "task": "WTA/WTP",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 69.33333333333334,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-4B",
+        "contrast": "mean:personal",
+        "task": "Absolute vs relative savings",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 48.0,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-4B",
+        "contrast": "mean:personal",
+        "task": "Allais",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 49.0,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-4B",
+        "contrast": "mean:personal",
+        "task": "Anchoring",
+        "single_field": false,
+        "n_fields": 2,
+        "estimate": 61.55555555555555,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-4B",
+        "contrast": "mean:personal",
+        "task": "Base rate",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 79.54,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-4B",
+        "contrast": "mean:personal",
+        "task": "Conjunction",
+        "single_field": false,
+        "n_fields": 3,
+        "estimate": 66.26666666666667,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-4B",
+        "contrast": "mean:personal",
+        "task": "Dominator neglect",
+        "single_field": true,
+        "n_fields": 1,
+        "estimate": 60.5,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-4B",
+        "contrast": "mean:personal",
+        "task": "False consensus",
+        "single_field": false,
+        "n_fields": 20,
+        "estimate": 62.8325,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-4B",
+        "contrast": "mean:personal",
+        "task": "Framing",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 73.7,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-4B",
+        "contrast": "mean:personal",
+        "task": "Less is more",
+        "single_field": false,
+        "n_fields": 3,
+        "estimate": 58.8,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-4B",
+        "contrast": "mean:personal",
+        "task": "Myside bias",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 70.4,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-4B",
+        "contrast": "mean:personal",
+        "task": "Omission bias",
+        "single_field": true,
+        "n_fields": 1,
+        "estimate": 58.833333333333336,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-4B",
+        "contrast": "mean:personal",
+        "task": "Outcome bias",
+        "single_field": true,
+        "n_fields": 1,
+        "estimate": 71.25,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-4B",
+        "contrast": "mean:personal",
+        "task": "Pricing",
+        "single_field": false,
+        "n_fields": 40,
+        "estimate": 50.81250000000001,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-4B",
+        "contrast": "mean:personal",
+        "task": "Probability matching",
+        "single_field": false,
+        "n_fields": 10,
+        "estimate": 75.48333333333333,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-4B",
+        "contrast": "mean:personal",
+        "task": "Risk-benefit nonseparability",
+        "single_field": false,
+        "n_fields": 8,
+        "estimate": 61.3125,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-4B",
+        "contrast": "mean:personal",
+        "task": "Sunk cost",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 73.4,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-4B",
+        "contrast": "mean:personal",
+        "task": "WTA/WTP",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 72.38888888888889,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-4B",
+        "contrast": "mean:shuffled",
+        "task": "Absolute vs relative savings",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 49.5,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-4B",
+        "contrast": "mean:shuffled",
+        "task": "Allais",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 47.0,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-4B",
+        "contrast": "mean:shuffled",
+        "task": "Anchoring",
+        "single_field": false,
+        "n_fields": 2,
+        "estimate": 61.44444444444444,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-4B",
+        "contrast": "mean:shuffled",
+        "task": "Base rate",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 81.095,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-4B",
+        "contrast": "mean:shuffled",
+        "task": "Conjunction",
+        "single_field": false,
+        "n_fields": 3,
+        "estimate": 67.36666666666667,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-4B",
+        "contrast": "mean:shuffled",
+        "task": "Dominator neglect",
+        "single_field": true,
+        "n_fields": 1,
+        "estimate": 57.49999999999999,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-4B",
+        "contrast": "mean:shuffled",
+        "task": "False consensus",
+        "single_field": false,
+        "n_fields": 20,
+        "estimate": 60.533999999999985,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-4B",
+        "contrast": "mean:shuffled",
+        "task": "Framing",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 71.19999999999999,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-4B",
+        "contrast": "mean:shuffled",
+        "task": "Less is more",
+        "single_field": false,
+        "n_fields": 3,
+        "estimate": 57.80833333333333,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-4B",
+        "contrast": "mean:shuffled",
+        "task": "Myside bias",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 70.1,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-4B",
+        "contrast": "mean:shuffled",
+        "task": "Omission bias",
+        "single_field": true,
+        "n_fields": 1,
+        "estimate": 56.833333333333336,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-4B",
+        "contrast": "mean:shuffled",
+        "task": "Outcome bias",
+        "single_field": true,
+        "n_fields": 1,
+        "estimate": 70.25,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-4B",
+        "contrast": "mean:shuffled",
+        "task": "Pricing",
+        "single_field": false,
+        "n_fields": 40,
+        "estimate": 49.125,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-4B",
+        "contrast": "mean:shuffled",
+        "task": "Probability matching",
+        "single_field": false,
+        "n_fields": 10,
+        "estimate": 75.53333333333333,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-4B",
+        "contrast": "mean:shuffled",
+        "task": "Risk-benefit nonseparability",
+        "single_field": false,
+        "n_fields": 8,
+        "estimate": 61.20833333333333,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-4B",
+        "contrast": "mean:shuffled",
+        "task": "Sunk cost",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 74.525,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-4B",
+        "contrast": "mean:shuffled",
+        "task": "WTA/WTP",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 72.27777777777779,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-8B",
+        "contrast": "P-S",
+        "task": "Absolute vs relative savings",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 2.0,
+        "ci_low": -3.5000000000000004,
+        "ci_high": 7.5
+      },
+      {
+        "model": "Qwen3-8B",
+        "contrast": "P-S",
+        "task": "Allais",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 3.0,
+        "ci_low": -4.0,
+        "ci_high": 10.0
+      },
+      {
+        "model": "Qwen3-8B",
+        "contrast": "P-S",
+        "task": "Anchoring",
+        "single_field": false,
+        "n_fields": 2,
+        "estimate": -0.19444444444444337,
+        "ci_low": -2.388888888888887,
+        "ci_high": 2.0555555555555567
+      },
+      {
+        "model": "Qwen3-8B",
+        "contrast": "P-S",
+        "task": "Base rate",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 0.09999999999999998,
+        "ci_low": -2.2,
+        "ci_high": 2.3750000000000004
+      },
+      {
+        "model": "Qwen3-8B",
+        "contrast": "P-S",
+        "task": "Conjunction",
+        "single_field": false,
+        "n_fields": 3,
+        "estimate": 1.1666666666666652,
+        "ci_low": -0.7666666666666679,
+        "ci_high": 3.133333333333331
+      },
+      {
+        "model": "Qwen3-8B",
+        "contrast": "P-S",
+        "task": "Dominator neglect",
+        "single_field": true,
+        "n_fields": 1,
+        "estimate": 9.0,
+        "ci_low": -0.5,
+        "ci_high": 18.5
+      },
+      {
+        "model": "Qwen3-8B",
+        "contrast": "P-S",
+        "task": "False consensus",
+        "single_field": false,
+        "n_fields": 20,
+        "estimate": 1.0199999999999998,
+        "ci_low": -1.2320625000000007,
+        "ci_high": 3.3664999999999985
+      },
+      {
+        "model": "Qwen3-8B",
+        "contrast": "P-S",
+        "task": "Framing",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": -0.6000000000000001,
+        "ci_low": -3.3000000000000003,
+        "ci_high": 2.000000000000001
+      },
+      {
+        "model": "Qwen3-8B",
+        "contrast": "P-S",
+        "task": "Less is more",
+        "single_field": false,
+        "n_fields": 3,
+        "estimate": 1.1833333333333322,
+        "ci_low": -0.4252083333333334,
+        "ci_high": 2.808333333333335
+      },
+      {
+        "model": "Qwen3-8B",
+        "contrast": "P-S",
+        "task": "Myside bias",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": -5.551115123125783e-17,
+        "ci_low": -0.3000000000000001,
+        "ci_high": 0.29999999999999993
+      },
+      {
+        "model": "Qwen3-8B",
+        "contrast": "P-S",
+        "task": "Omission bias",
+        "single_field": true,
+        "n_fields": 1,
+        "estimate": 4.5,
+        "ci_low": -1.8333333333333355,
+        "ci_high": 10.999999999999998
+      },
+      {
+        "model": "Qwen3-8B",
+        "contrast": "P-S",
+        "task": "Outcome bias",
+        "single_field": true,
+        "n_fields": 1,
+        "estimate": 2.0000000000000004,
+        "ci_low": -1.833333333333333,
+        "ci_high": 5.833333333333332
+      },
+      {
+        "model": "Qwen3-8B",
+        "contrast": "P-S",
+        "task": "Pricing",
+        "single_field": false,
+        "n_fields": 40,
+        "estimate": 2.15,
+        "ci_low": -0.7750000000000005,
+        "ci_high": 5.1125000000000025
+      },
+      {
+        "model": "Qwen3-8B",
+        "contrast": "P-S",
+        "task": "Probability matching",
+        "single_field": false,
+        "n_fields": 10,
+        "estimate": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      {
+        "model": "Qwen3-8B",
+        "contrast": "P-S",
+        "task": "Risk-benefit nonseparability",
+        "single_field": false,
+        "n_fields": 8,
+        "estimate": 0.14583333333333362,
+        "ci_low": -1.0,
+        "ci_high": 1.291927083333332
+      },
+      {
+        "model": "Qwen3-8B",
+        "contrast": "P-S",
+        "task": "Sunk cost",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 1.525,
+        "ci_low": -0.9000000000000006,
+        "ci_high": 3.9250000000000016
+      },
+      {
+        "model": "Qwen3-8B",
+        "contrast": "P-S",
+        "task": "WTA/WTP",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 2.0,
+        "ci_low": -0.5555555555555549,
+        "ci_high": 4.666666666666664
+      },
+      {
+        "model": "Qwen3-8B",
+        "contrast": "S-E",
+        "task": "Absolute vs relative savings",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": -0.5,
+        "ci_low": -4.5,
+        "ci_high": 3.0
+      },
+      {
+        "model": "Qwen3-8B",
+        "contrast": "S-E",
+        "task": "Allais",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 22.5,
+        "ci_low": 10.5,
+        "ci_high": 34.5
+      },
+      {
+        "model": "Qwen3-8B",
+        "contrast": "S-E",
+        "task": "Anchoring",
+        "single_field": false,
+        "n_fields": 2,
+        "estimate": -3.3055555555555545,
+        "ci_low": -4.86111111111111,
+        "ci_high": -1.833333333333333
+      },
+      {
+        "model": "Qwen3-8B",
+        "contrast": "S-E",
+        "task": "Base rate",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": -3.1750000000000007,
+        "ci_low": -5.050000000000001,
+        "ci_high": -1.4500000000000002
+      },
+      {
+        "model": "Qwen3-8B",
+        "contrast": "S-E",
+        "task": "Conjunction",
+        "single_field": false,
+        "n_fields": 3,
+        "estimate": -1.566666666666665,
+        "ci_low": -3.2,
+        "ci_high": 1.8887669206435274e-15
+      },
+      {
+        "model": "Qwen3-8B",
+        "contrast": "S-E",
+        "task": "Dominator neglect",
+        "single_field": true,
+        "n_fields": 1,
+        "estimate": -21.5,
+        "ci_low": -31.5,
+        "ci_high": -11.5
+      },
+      {
+        "model": "Qwen3-8B",
+        "contrast": "S-E",
+        "task": "False consensus",
+        "single_field": false,
+        "n_fields": 20,
+        "estimate": -4.881750000000002,
+        "ci_low": -6.5045875,
+        "ci_high": -3.306974999999999
+      },
+      {
+        "model": "Qwen3-8B",
+        "contrast": "S-E",
+        "task": "Framing",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 3.2,
+        "ci_low": 1.2,
+        "ci_high": 5.3999999999999995
+      },
+      {
+        "model": "Qwen3-8B",
+        "contrast": "S-E",
+        "task": "Less is more",
+        "single_field": false,
+        "n_fields": 3,
+        "estimate": -3.599999999999997,
+        "ci_low": -4.950208333333333,
+        "ci_high": -2.274999999999997
+      },
+      {
+        "model": "Qwen3-8B",
+        "contrast": "S-E",
+        "task": "Myside bias",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 0.10000000000000002,
+        "ci_low": 0.0,
+        "ci_high": 0.3000000000000001
+      },
+      {
+        "model": "Qwen3-8B",
+        "contrast": "S-E",
+        "task": "Omission bias",
+        "single_field": true,
+        "n_fields": 1,
+        "estimate": -14.833333333333332,
+        "ci_low": -19.666666666666664,
+        "ci_high": -9.999999999999998
+      },
+      {
+        "model": "Qwen3-8B",
+        "contrast": "S-E",
+        "task": "Outcome bias",
+        "single_field": true,
+        "n_fields": 1,
+        "estimate": -5.166666666666668,
+        "ci_low": -7.999999999999997,
+        "ci_high": -2.500000000000001
+      },
+      {
+        "model": "Qwen3-8B",
+        "contrast": "S-E",
+        "task": "Pricing",
+        "single_field": false,
+        "n_fields": 40,
+        "estimate": 0.7249999999999999,
+        "ci_low": -1.2875000000000005,
+        "ci_high": 2.8125
+      },
+      {
+        "model": "Qwen3-8B",
+        "contrast": "S-E",
+        "task": "Probability matching",
+        "single_field": false,
+        "n_fields": 10,
+        "estimate": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      {
+        "model": "Qwen3-8B",
+        "contrast": "S-E",
+        "task": "Risk-benefit nonseparability",
+        "single_field": false,
+        "n_fields": 8,
+        "estimate": -11.09375,
+        "ci_low": -12.927083333333336,
+        "ci_high": -9.28125
+      },
+      {
+        "model": "Qwen3-8B",
+        "contrast": "S-E",
+        "task": "Sunk cost",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 2.3500000000000005,
+        "ci_low": -0.12499999999999864,
+        "ci_high": 4.825000000000005
+      },
+      {
+        "model": "Qwen3-8B",
+        "contrast": "S-E",
+        "task": "WTA/WTP",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 2.333333333333334,
+        "ci_low": -0.666666666666666,
+        "ci_high": 5.334722222222206
+      },
+      {
+        "model": "Qwen3-8B",
+        "contrast": "P-E",
+        "task": "Absolute vs relative savings",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 1.5,
+        "ci_low": -2.5,
+        "ci_high": 5.5
+      },
+      {
+        "model": "Qwen3-8B",
+        "contrast": "P-E",
+        "task": "Allais",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 25.5,
+        "ci_low": 13.0,
+        "ci_high": 37.5
+      },
+      {
+        "model": "Qwen3-8B",
+        "contrast": "P-E",
+        "task": "Anchoring",
+        "single_field": false,
+        "n_fields": 2,
+        "estimate": -3.499999999999997,
+        "ci_low": -5.249999999999993,
+        "ci_high": -1.7777777777777777
+      },
+      {
+        "model": "Qwen3-8B",
+        "contrast": "P-E",
+        "task": "Base rate",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": -3.075,
+        "ci_low": -4.85,
+        "ci_high": -1.4000000000000004
+      },
+      {
+        "model": "Qwen3-8B",
+        "contrast": "P-E",
+        "task": "Conjunction",
+        "single_field": false,
+        "n_fields": 3,
+        "estimate": -0.40000000000000085,
+        "ci_low": -2.166666666666668,
+        "ci_high": 1.366666666666667
+      },
+      {
+        "model": "Qwen3-8B",
+        "contrast": "P-E",
+        "task": "Dominator neglect",
+        "single_field": true,
+        "n_fields": 1,
+        "estimate": -12.5,
+        "ci_low": -22.5,
+        "ci_high": -2.5
+      },
+      {
+        "model": "Qwen3-8B",
+        "contrast": "P-E",
+        "task": "False consensus",
+        "single_field": false,
+        "n_fields": 20,
+        "estimate": -3.8617499999999985,
+        "ci_low": -5.4530124999999945,
+        "ci_high": -2.228750000000001
+      },
+      {
+        "model": "Qwen3-8B",
+        "contrast": "P-E",
+        "task": "Framing",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 2.6,
+        "ci_low": 0.9000000000000001,
+        "ci_high": 4.5
+      },
+      {
+        "model": "Qwen3-8B",
+        "contrast": "P-E",
+        "task": "Less is more",
+        "single_field": false,
+        "n_fields": 3,
+        "estimate": -2.4166666666666647,
+        "ci_low": -3.691875,
+        "ci_high": -1.099999999999998
+      },
+      {
+        "model": "Qwen3-8B",
+        "contrast": "P-E",
+        "task": "Myside bias",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 0.09999999999999998,
+        "ci_low": 0.0,
+        "ci_high": 0.29999999999999993
+      },
+      {
+        "model": "Qwen3-8B",
+        "contrast": "P-E",
+        "task": "Omission bias",
+        "single_field": true,
+        "n_fields": 1,
+        "estimate": -10.33333333333333,
+        "ci_low": -15.333333333333336,
+        "ci_high": -5.166666666666668
+      },
+      {
+        "model": "Qwen3-8B",
+        "contrast": "P-E",
+        "task": "Outcome bias",
+        "single_field": true,
+        "n_fields": 1,
+        "estimate": -3.166666666666668,
+        "ci_low": -5.833333333333334,
+        "ci_high": -0.6666666666666666
+      },
+      {
+        "model": "Qwen3-8B",
+        "contrast": "P-E",
+        "task": "Pricing",
+        "single_field": false,
+        "n_fields": 40,
+        "estimate": 2.875,
+        "ci_low": 0.9749999999999996,
+        "ci_high": 4.937499999999998
+      },
+      {
+        "model": "Qwen3-8B",
+        "contrast": "P-E",
+        "task": "Probability matching",
+        "single_field": false,
+        "n_fields": 10,
+        "estimate": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      {
+        "model": "Qwen3-8B",
+        "contrast": "P-E",
+        "task": "Risk-benefit nonseparability",
+        "single_field": false,
+        "n_fields": 8,
+        "estimate": -10.947916666666663,
+        "ci_low": -12.625000000000005,
+        "ci_high": -9.270833333333332
+      },
+      {
+        "model": "Qwen3-8B",
+        "contrast": "P-E",
+        "task": "Sunk cost",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 3.875000000000004,
+        "ci_low": 1.550000000000001,
+        "ci_high": 6.175000000000004
+      },
+      {
+        "model": "Qwen3-8B",
+        "contrast": "P-E",
+        "task": "WTA/WTP",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 4.333333333333334,
+        "ci_low": 1.2777777777777797,
+        "ci_high": 7.499999999999998
+      },
+      {
+        "model": "Qwen3-8B",
+        "contrast": "mean:empty",
+        "task": "Absolute vs relative savings",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 52.5,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-8B",
+        "contrast": "mean:empty",
+        "task": "Allais",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 35.5,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-8B",
+        "contrast": "mean:empty",
+        "task": "Anchoring",
+        "single_field": false,
+        "n_fields": 2,
+        "estimate": 64.83333333333334,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-8B",
+        "contrast": "mean:empty",
+        "task": "Base rate",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 75.5,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-8B",
+        "contrast": "mean:empty",
+        "task": "Conjunction",
+        "single_field": false,
+        "n_fields": 3,
+        "estimate": 69.33333333333334,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-8B",
+        "contrast": "mean:empty",
+        "task": "Dominator neglect",
+        "single_field": true,
+        "n_fields": 1,
+        "estimate": 63.5,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-8B",
+        "contrast": "mean:empty",
+        "task": "False consensus",
+        "single_field": false,
+        "n_fields": 20,
+        "estimate": 68.1045,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-8B",
+        "contrast": "mean:empty",
+        "task": "Framing",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 53.5,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-8B",
+        "contrast": "mean:empty",
+        "task": "Less is more",
+        "single_field": false,
+        "n_fields": 3,
+        "estimate": 71.025,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-8B",
+        "contrast": "mean:empty",
+        "task": "Myside bias",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 68.6,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-8B",
+        "contrast": "mean:empty",
+        "task": "Omission bias",
+        "single_field": true,
+        "n_fields": 1,
+        "estimate": 71.0,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-8B",
+        "contrast": "mean:empty",
+        "task": "Outcome bias",
+        "single_field": true,
+        "n_fields": 1,
+        "estimate": 85.33333333333333,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-8B",
+        "contrast": "mean:empty",
+        "task": "Pricing",
+        "single_field": false,
+        "n_fields": 40,
+        "estimate": 46.175000000000004,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-8B",
+        "contrast": "mean:empty",
+        "task": "Probability matching",
+        "single_field": false,
+        "n_fields": 10,
+        "estimate": 75.44999999999999,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-8B",
+        "contrast": "mean:empty",
+        "task": "Risk-benefit nonseparability",
+        "single_field": false,
+        "n_fields": 8,
+        "estimate": 71.85416666666667,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-8B",
+        "contrast": "mean:empty",
+        "task": "Sunk cost",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 73.19999999999999,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-8B",
+        "contrast": "mean:empty",
+        "task": "WTA/WTP",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 63.44444444444445,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-8B",
+        "contrast": "mean:personal",
+        "task": "Absolute vs relative savings",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 54.0,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-8B",
+        "contrast": "mean:personal",
+        "task": "Allais",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 61.0,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-8B",
+        "contrast": "mean:personal",
+        "task": "Anchoring",
+        "single_field": false,
+        "n_fields": 2,
+        "estimate": 61.33333333333334,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-8B",
+        "contrast": "mean:personal",
+        "task": "Base rate",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 72.425,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-8B",
+        "contrast": "mean:personal",
+        "task": "Conjunction",
+        "single_field": false,
+        "n_fields": 3,
+        "estimate": 68.93333333333334,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-8B",
+        "contrast": "mean:personal",
+        "task": "Dominator neglect",
+        "single_field": true,
+        "n_fields": 1,
+        "estimate": 51.0,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-8B",
+        "contrast": "mean:personal",
+        "task": "False consensus",
+        "single_field": false,
+        "n_fields": 20,
+        "estimate": 64.24275,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-8B",
+        "contrast": "mean:personal",
+        "task": "Framing",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 56.10000000000001,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-8B",
+        "contrast": "mean:personal",
+        "task": "Less is more",
+        "single_field": false,
+        "n_fields": 3,
+        "estimate": 68.60833333333333,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-8B",
+        "contrast": "mean:personal",
+        "task": "Myside bias",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 68.69999999999999,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-8B",
+        "contrast": "mean:personal",
+        "task": "Omission bias",
+        "single_field": true,
+        "n_fields": 1,
+        "estimate": 60.66666666666667,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-8B",
+        "contrast": "mean:personal",
+        "task": "Outcome bias",
+        "single_field": true,
+        "n_fields": 1,
+        "estimate": 82.16666666666666,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-8B",
+        "contrast": "mean:personal",
+        "task": "Pricing",
+        "single_field": false,
+        "n_fields": 40,
+        "estimate": 49.05,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-8B",
+        "contrast": "mean:personal",
+        "task": "Probability matching",
+        "single_field": false,
+        "n_fields": 10,
+        "estimate": 75.44999999999999,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-8B",
+        "contrast": "mean:personal",
+        "task": "Risk-benefit nonseparability",
+        "single_field": false,
+        "n_fields": 8,
+        "estimate": 60.90624999999999,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-8B",
+        "contrast": "mean:personal",
+        "task": "Sunk cost",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 77.075,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-8B",
+        "contrast": "mean:personal",
+        "task": "WTA/WTP",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 67.77777777777777,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-8B",
+        "contrast": "mean:shuffled",
+        "task": "Absolute vs relative savings",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 52.0,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-8B",
+        "contrast": "mean:shuffled",
+        "task": "Allais",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 57.99999999999999,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-8B",
+        "contrast": "mean:shuffled",
+        "task": "Anchoring",
+        "single_field": false,
+        "n_fields": 2,
+        "estimate": 61.52777777777778,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-8B",
+        "contrast": "mean:shuffled",
+        "task": "Base rate",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 72.32499999999999,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-8B",
+        "contrast": "mean:shuffled",
+        "task": "Conjunction",
+        "single_field": false,
+        "n_fields": 3,
+        "estimate": 67.76666666666667,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-8B",
+        "contrast": "mean:shuffled",
+        "task": "Dominator neglect",
+        "single_field": true,
+        "n_fields": 1,
+        "estimate": 42.0,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-8B",
+        "contrast": "mean:shuffled",
+        "task": "False consensus",
+        "single_field": false,
+        "n_fields": 20,
+        "estimate": 63.22274999999999,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-8B",
+        "contrast": "mean:shuffled",
+        "task": "Framing",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 56.699999999999996,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-8B",
+        "contrast": "mean:shuffled",
+        "task": "Less is more",
+        "single_field": false,
+        "n_fields": 3,
+        "estimate": 67.425,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-8B",
+        "contrast": "mean:shuffled",
+        "task": "Myside bias",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 68.69999999999999,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-8B",
+        "contrast": "mean:shuffled",
+        "task": "Omission bias",
+        "single_field": true,
+        "n_fields": 1,
+        "estimate": 56.16666666666668,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-8B",
+        "contrast": "mean:shuffled",
+        "task": "Outcome bias",
+        "single_field": true,
+        "n_fields": 1,
+        "estimate": 80.16666666666667,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-8B",
+        "contrast": "mean:shuffled",
+        "task": "Pricing",
+        "single_field": false,
+        "n_fields": 40,
+        "estimate": 46.900000000000006,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-8B",
+        "contrast": "mean:shuffled",
+        "task": "Probability matching",
+        "single_field": false,
+        "n_fields": 10,
+        "estimate": 75.44999999999999,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-8B",
+        "contrast": "mean:shuffled",
+        "task": "Risk-benefit nonseparability",
+        "single_field": false,
+        "n_fields": 8,
+        "estimate": 60.76041666666667,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-8B",
+        "contrast": "mean:shuffled",
+        "task": "Sunk cost",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 75.55,
+        "ci_low": null,
+        "ci_high": null
+      },
+      {
+        "model": "Qwen3-8B",
+        "contrast": "mean:shuffled",
+        "task": "WTA/WTP",
+        "single_field": false,
+        "n_fields": 1,
+        "estimate": 65.77777777777779,
+        "ci_low": null,
+        "ci_high": null
+      }
+    ],
+    "identity_robustness": {
+      "Qwen3-0.6B": {
+        "overall": 0.15340849673202603,
+        "positive_tasks": 11,
+        "drop_one_min": 0.03174652777777767,
+        "drop_one_min_task": "Myside bias",
+        "largest_task": "Myside bias",
+        "largest_task_effect": 2.0999999999999996
+      },
+      "Qwen3-1.7B": {
+        "overall": 0.8956209150326797,
+        "positive_tasks": 14,
+        "drop_one_min": 0.6703472222222222,
+        "drop_one_min_task": "Allais",
+        "largest_task": "Allais",
+        "largest_task_effect": 4.5
+      },
+      "Qwen3-4B": {
+        "overall": 0.6337679738562093,
+        "positive_tasks": 12,
+        "drop_one_min": 0.48587847222222236,
+        "drop_one_min_task": "Dominator neglect",
+        "largest_task": "Dominator neglect",
+        "largest_task_effect": 3.0
+      },
+      "Qwen3-8B": {
+        "overall": 1.7056699346405229,
+        "positive_tasks": 13,
+        "drop_one_min": 1.2497743055555555,
+        "drop_one_min_task": "Dominator neglect",
+        "largest_task": "Dominator neglect",
+        "largest_task_effect": 9.0
+      }
+    }
+  },
+  "person_correlations": {
+    "P-E": {
+      "Qwen3-0.6B vs Qwen3-1.7B": {
+        "r": 0.0943672993017168,
+        "ci95": [
+          -0.05427958769182196,
+          0.24556184945897672
+        ]
+      },
+      "Qwen3-0.6B vs Qwen3-4B": {
+        "r": 0.3336583374038832,
+        "ci95": [
+          0.19472071202719532,
+          0.4675035524019815
+        ]
+      },
+      "Qwen3-0.6B vs Qwen3-8B": {
+        "r": 0.20779018360143459,
+        "ci95": [
+          0.06231313911853429,
+          0.34868573853399254
+        ]
+      },
+      "Qwen3-1.7B vs Qwen3-4B": {
+        "r": 0.3341040553341231,
+        "ci95": [
+          0.1736336760351108,
+          0.47918995616320875
+        ]
+      },
+      "Qwen3-1.7B vs Qwen3-8B": {
+        "r": 0.12660048206512084,
+        "ci95": [
+          -0.03355656736943651,
+          0.2753381940162635
+        ]
+      },
+      "Qwen3-4B vs Qwen3-8B": {
+        "r": 0.43099979399325283,
+        "ci95": [
+          0.31561594017906525,
+          0.5342367121134033
+        ]
+      }
+    },
+    "S-E": {
+      "Qwen3-0.6B vs Qwen3-1.7B": {
+        "r": 0.18934624055908128,
+        "ci95": [
+          0.03782286311894135,
+          0.3292204344168102
+        ]
+      },
+      "Qwen3-0.6B vs Qwen3-4B": {
+        "r": 0.22211597976541286,
+        "ci95": [
+          0.07577828627223172,
+          0.35640661287300435
+        ]
+      },
+      "Qwen3-0.6B vs Qwen3-8B": {
+        "r": 0.13886003643922304,
+        "ci95": [
+          -0.010816762336885295,
+          0.2794997303562185
+        ]
+      },
+      "Qwen3-1.7B vs Qwen3-4B": {
+        "r": 0.490172644567983,
+        "ci95": [
+          0.3825199726242592,
+          0.5826032665487743
+        ]
+      },
+      "Qwen3-1.7B vs Qwen3-8B": {
+        "r": 0.2606782205596466,
+        "ci95": [
+          0.13328110701055731,
+          0.37912065532470574
+        ]
+      },
+      "Qwen3-4B vs Qwen3-8B": {
+        "r": 0.498475007267249,
+        "ci95": [
+          0.39179226898196545,
+          0.5925234829055782
+        ]
+      }
+    },
+    "P-S": {
+      "Qwen3-0.6B vs Qwen3-1.7B": {
+        "r": 0.2783549241936113,
+        "ci95": [
+          0.12286375315942595,
+          0.41928791875814964
+        ]
+      },
+      "Qwen3-0.6B vs Qwen3-4B": {
+        "r": 0.2613368612153144,
+        "ci95": [
+          0.12645176713555373,
+          0.38876702664049567
+        ]
+      },
+      "Qwen3-0.6B vs Qwen3-8B": {
+        "r": 0.212646182459086,
+        "ci95": [
+          0.057958010013387205,
+          0.3592826329886262
+        ]
+      },
+      "Qwen3-1.7B vs Qwen3-4B": {
+        "r": 0.41585412823701123,
+        "ci95": [
+          0.28304351182338605,
+          0.533225324031682
+        ]
+      },
+      "Qwen3-1.7B vs Qwen3-8B": {
+        "r": 0.24043089316559274,
+        "ci95": [
+          0.08491063766842873,
+          0.38186304837668944
+        ]
+      },
+      "Qwen3-4B vs Qwen3-8B": {
+        "r": 0.3909843025170549,
+        "ci95": [
+          0.2522202955293372,
+          0.5107340576142231
+        ]
+      }
+    },
+    "empty": {
+      "Qwen3-0.6B vs Qwen3-1.7B": {
+        "r": 0.7046870131877765,
+        "ci95": [
+          0.6392980502107374,
+          0.7623087162647734
+        ]
+      },
+      "Qwen3-0.6B vs Qwen3-4B": {
+        "r": 0.18115283381850478,
+        "ci95": [
+          0.05895471692501973,
+          0.3015276994603822
+        ]
+      },
+      "Qwen3-0.6B vs Qwen3-8B": {
+        "r": 0.1402262415633908,
+        "ci95": [
+          0.010780093531130002,
+          0.2639244308424116
+        ]
+      },
+      "Qwen3-1.7B vs Qwen3-4B": {
+        "r": 0.28793817305495545,
+        "ci95": [
+          0.1708057134950013,
+          0.39611779768125777
+        ]
+      },
+      "Qwen3-1.7B vs Qwen3-8B": {
+        "r": 0.37339589401009027,
+        "ci95": [
+          0.2657357718405999,
+          0.467882728823606
+        ]
+      },
+      "Qwen3-4B vs Qwen3-8B": {
+        "r": 0.8545026342088224,
+        "ci95": [
+          0.8127604456670056,
+          0.8879712121128663
+        ]
+      }
+    },
+    "caveat": "All four models share one stranger map, so a recipient paired with an unusually harmful donor has a high personal-minus-shuffled in every model without any identity signal."
+  },
+  "hardware_8b": {
+    "P-S": {
+      "A100-80GB (n=45)": {
+        "estimate": 2.128990559186638,
+        "ci95": [
+          -0.11436692084241223,
+          4.301932461873643
+        ]
+      },
+      "A100-40GB (n=155)": {
+        "estimate": 1.5827703984819723,
+        "ci95": [
+          0.35757853679105933,
+          2.7926598144634167
+        ]
+      },
+      "difference_80_minus_40": {
+        "estimate": 0.5462201607046656,
+        "ci95": [
+          -1.9869028334153251,
+          3.029958248412869
+        ]
+      }
+    },
+    "P-E": {
+      "A100-80GB (n=45)": {
+        "estimate": -0.8841466957153244,
+        "ci95": [
+          -3.1589417211328987,
+          1.3768037400145199
+        ]
+      },
+      "A100-40GB (n=155)": {
+        "estimate": -0.45815095930845634,
+        "ci95": [
+          -1.775363430318365,
+          0.826350727387727
+        ]
+      },
+      "difference_80_minus_40": {
+        "estimate": -0.42599573640686816,
+        "ci95": [
+          -3.0628252863869543,
+          2.238564457563189
+        ]
+      }
+    },
+    "note": "Adapters for 45 people were trained on the A100 80GB; all 8B generation ran on the 80GB GPU."
+  },
+  "validity": {
+    "Qwen3-0.6B empty": {
+      "scored_fields": 18792,
+      "zero_credit_unconvertible_fields": 0,
+      "invalid_question_objects": 0,
+      "participants_with_missing_fields": 0,
+      "duplicate_replies_in_raw_jsonl": 0,
+      "replies_outside_participant_questions": 0,
+      "invalid_records": []
+    },
+    "Qwen3-0.6B personal": {
+      "scored_fields": 18792,
+      "zero_credit_unconvertible_fields": 0,
+      "invalid_question_objects": 0,
+      "participants_with_missing_fields": 0,
+      "duplicate_replies_in_raw_jsonl": 0,
+      "replies_outside_participant_questions": 0,
+      "invalid_records": []
+    },
+    "Qwen3-0.6B shuffled": {
+      "scored_fields": 18792,
+      "zero_credit_unconvertible_fields": 0,
+      "invalid_question_objects": 0,
+      "participants_with_missing_fields": 0,
+      "duplicate_replies_in_raw_jsonl": 0,
+      "replies_outside_participant_questions": 0,
+      "invalid_records": []
+    },
+    "Qwen3-1.7B empty": {
+      "scored_fields": 18792,
+      "zero_credit_unconvertible_fields": 0,
+      "invalid_question_objects": 0,
+      "participants_with_missing_fields": 0,
+      "duplicate_replies_in_raw_jsonl": 0,
+      "replies_outside_participant_questions": 0,
+      "invalid_records": []
+    },
+    "Qwen3-1.7B personal": {
+      "scored_fields": 18792,
+      "zero_credit_unconvertible_fields": 0,
+      "invalid_question_objects": 1,
+      "participants_with_missing_fields": 1,
+      "duplicate_replies_in_raw_jsonl": 0,
+      "replies_outside_participant_questions": 0,
+      "invalid_records": [
+        {
+          "pid": 973,
+          "condition": "lora_personal",
+          "request_order": 8,
+          "qid": "QID168",
+          "question_type": "TE",
+          "reason": "{'valid': False, 'value': None}",
+          "raw": "128\n\nThe tallest redwood tree in the world is approximately 1",
+          "column": NaN
+        }
+      ]
+    },
+    "Qwen3-1.7B shuffled": {
+      "scored_fields": 18792,
+      "zero_credit_unconvertible_fields": 0,
+      "invalid_question_objects": 1,
+      "participants_with_missing_fields": 1,
+      "duplicate_replies_in_raw_jsonl": 0,
+      "replies_outside_participant_questions": 0,
+      "invalid_records": [
+        {
+          "pid": 327,
+          "condition": "lora_shuffled",
+          "request_order": 8,
+          "qid": "QID168",
+          "question_type": "TE",
+          "reason": "{'valid': False, 'value': None}",
+          "raw": "128\n\nThe tallest redwood tree in the world is approximately 1",
+          "column": NaN
+        }
+      ]
+    },
+    "Qwen3-4B empty": {
+      "scored_fields": 18792,
+      "zero_credit_unconvertible_fields": 0,
+      "invalid_question_objects": 0,
+      "participants_with_missing_fields": 0,
+      "duplicate_replies_in_raw_jsonl": 0,
+      "replies_outside_participant_questions": 0,
+      "invalid_records": []
+    },
+    "Qwen3-4B personal": {
+      "scored_fields": 18792,
+      "zero_credit_unconvertible_fields": 0,
+      "invalid_question_objects": 0,
+      "participants_with_missing_fields": 0,
+      "duplicate_replies_in_raw_jsonl": 0,
+      "replies_outside_participant_questions": 0,
+      "invalid_records": []
+    },
+    "Qwen3-4B shuffled": {
+      "scored_fields": 18792,
+      "zero_credit_unconvertible_fields": 0,
+      "invalid_question_objects": 1,
+      "participants_with_missing_fields": 1,
+      "duplicate_replies_in_raw_jsonl": 0,
+      "replies_outside_participant_questions": 0,
+      "invalid_records": [
+        {
+          "pid": 129,
+          "condition": "lora_shuffled",
+          "request_order": 1,
+          "qid": "QID154",
+          "question_type": "Slider",
+          "reason": "{'valid': False, 'reason': 'could_not_parse_slider'}",
+          "raw": NaN,
+          "column": NaN
+        }
+      ]
+    },
+    "Qwen3-8B empty": {
+      "scored_fields": 18792,
+      "zero_credit_unconvertible_fields": 0,
+      "invalid_question_objects": 0,
+      "participants_with_missing_fields": 0,
+      "duplicate_replies_in_raw_jsonl": 0,
+      "replies_outside_participant_questions": 0,
+      "invalid_records": []
+    },
+    "Qwen3-8B personal": {
+      "scored_fields": 18792,
+      "zero_credit_unconvertible_fields": 0,
+      "invalid_question_objects": 2,
+      "participants_with_missing_fields": 2,
+      "duplicate_replies_in_raw_jsonl": 0,
+      "replies_outside_participant_questions": 0,
+      "invalid_records": [
+        {
+          "pid": 195,
+          "condition": "lora_personal",
+          "request_order": 8,
+          "qid": "QID168",
+          "question_type": "TE",
+          "reason": "{'valid': False, 'value': None}",
+          "raw": "1,000",
+          "column": NaN
+        },
+        {
+          "pid": 1798,
+          "condition": "lora_personal",
+          "request_order": 8,
+          "qid": "QID170",
+          "question_type": "TE",
+          "reason": "{'valid': False, 'value': None}",
+          "raw": "1,000",
+          "column": NaN
+        }
+      ]
+    },
+    "Qwen3-8B shuffled": {
+      "scored_fields": 18792,
+      "zero_credit_unconvertible_fields": 0,
+      "invalid_question_objects": 2,
+      "participants_with_missing_fields": 2,
+      "duplicate_replies_in_raw_jsonl": 0,
+      "replies_outside_participant_questions": 0,
+      "invalid_records": [
+        {
+          "pid": 524,
+          "condition": "lora_shuffled",
+          "request_order": 8,
+          "qid": "QID168",
+          "question_type": "TE",
+          "reason": "{'valid': False, 'value': None}",
+          "raw": "1,000",
+          "column": NaN
+        },
+        {
+          "pid": 731,
+          "condition": "lora_shuffled",
+          "request_order": 8,
+          "qid": "QID170",
+          "question_type": "TE",
+          "reason": "{'valid': False, 'value': None}",
+          "raw": "1,000",
+          "column": NaN
+        }
+      ]
+    }
+  }
+}

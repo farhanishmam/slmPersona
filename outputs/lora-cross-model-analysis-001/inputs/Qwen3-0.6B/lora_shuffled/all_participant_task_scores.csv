@@ -1,0 +1,3401 @@
+pid,condition,task,n_fields,model_accuracy,human_accuracy
+1869,lora_shuffled,Absolute vs relative savings,1,1.0,1.0
+1869,lora_shuffled,Allais,1,0.0,0.0
+1869,lora_shuffled,Anchoring,2,0.5,0.8888888888888888
+1869,lora_shuffled,Base rate,1,0.8,0.75
+1869,lora_shuffled,Conjunction,3,0.7333333333333334,0.8666666666666667
+1869,lora_shuffled,Dominator neglect,1,0.0,1.0
+1869,lora_shuffled,False consensus,20,0.44749999999999995,0.9625
+1869,lora_shuffled,Framing,1,0.6,1.0
+1869,lora_shuffled,Less is more,3,0.3333333333333333,0.8333333333333334
+1869,lora_shuffled,Myside bias,1,0.4,1.0
+1869,lora_shuffled,Omission bias,1,1.0,1.0
+1869,lora_shuffled,Outcome bias,1,1.0,1.0
+1869,lora_shuffled,Pricing,40,0.375,0.6
+1869,lora_shuffled,Probability matching,10,0.0,1.0
+1869,lora_shuffled,Risk-benefit nonseparability,8,0.75,0.9583333333333334
+1869,lora_shuffled,Sunk cost,1,0.75,0.75
+1869,lora_shuffled,WTA/WTP,1,0.5555555555555556,1.0
+440,lora_shuffled,Absolute vs relative savings,1,1.0,0.0
+440,lora_shuffled,Allais,1,0.0,1.0
+440,lora_shuffled,Anchoring,2,0.5,0.8888888888888888
+440,lora_shuffled,Base rate,1,0.79,0.99
+440,lora_shuffled,Conjunction,3,1.0,0.8000000000000002
+440,lora_shuffled,Dominator neglect,1,0.0,0.0
+440,lora_shuffled,False consensus,20,0.617,0.9155
+440,lora_shuffled,Framing,1,0.8,0.8
+440,lora_shuffled,Less is more,3,0.3833333333333333,0.9333333333333332
+440,lora_shuffled,Myside bias,1,0.6,0.8
+440,lora_shuffled,Omission bias,1,1.0,1.0
+440,lora_shuffled,Outcome bias,1,1.0,1.0
+440,lora_shuffled,Pricing,40,0.425,0.875
+440,lora_shuffled,Probability matching,10,0.0,0.8
+440,lora_shuffled,Risk-benefit nonseparability,8,0.6875,0.7708333333333334
+440,lora_shuffled,Sunk cost,1,0.6,1.0
+440,lora_shuffled,WTA/WTP,1,0.4444444444444444,0.8888888888888888
+258,lora_shuffled,Absolute vs relative savings,1,1.0,1.0
+258,lora_shuffled,Allais,1,0.0,0.0
+258,lora_shuffled,Anchoring,2,0.6666666666666666,0.9444444444444444
+258,lora_shuffled,Base rate,1,0.55,0.92
+258,lora_shuffled,Conjunction,3,0.6666666666666666,0.8000000000000002
+258,lora_shuffled,Dominator neglect,1,0.0,1.0
+258,lora_shuffled,False consensus,20,0.5825,0.799
+258,lora_shuffled,Framing,1,1.0,1.0
+258,lora_shuffled,Less is more,3,0.6666666666666666,1.0
+258,lora_shuffled,Myside bias,1,0.4,1.0
+258,lora_shuffled,Omission bias,1,0.0,1.0
+258,lora_shuffled,Outcome bias,1,0.6666666666666667,0.8333333333333334
+258,lora_shuffled,Pricing,40,0.15,0.95
+258,lora_shuffled,Probability matching,10,1.0,1.0
+258,lora_shuffled,Risk-benefit nonseparability,8,0.7291666666666667,0.9166666666666667
+258,lora_shuffled,Sunk cost,1,0.5,1.0
+258,lora_shuffled,WTA/WTP,1,0.5555555555555556,1.0
+1597,lora_shuffled,Absolute vs relative savings,1,0.0,1.0
+1597,lora_shuffled,Allais,1,0.0,1.0
+1597,lora_shuffled,Anchoring,2,0.7777777777777778,0.6666666666666667
+1597,lora_shuffled,Base rate,1,0.9,0.9
+1597,lora_shuffled,Conjunction,3,0.6666666666666666,0.7999999999999999
+1597,lora_shuffled,Dominator neglect,1,1.0,0.0
+1597,lora_shuffled,False consensus,20,0.4955,0.7605000000000001
+1597,lora_shuffled,Framing,1,1.0,0.6
+1597,lora_shuffled,Less is more,3,0.7000000000000001,0.7666666666666666
+1597,lora_shuffled,Myside bias,1,0.6,1.0
+1597,lora_shuffled,Omission bias,1,0.6666666666666667,0.6666666666666667
+1597,lora_shuffled,Outcome bias,1,0.33333333333333337,0.6666666666666667
+1597,lora_shuffled,Pricing,40,0.275,0.9
+1597,lora_shuffled,Probability matching,6,0.8333333333333334,0.6666666666666666
+1597,lora_shuffled,Risk-benefit nonseparability,8,0.5208333333333334,0.8333333333333334
+1597,lora_shuffled,Sunk cost,1,0.75,0.8
+1597,lora_shuffled,WTA/WTP,1,0.5555555555555556,1.0
+294,lora_shuffled,Absolute vs relative savings,1,0.0,1.0
+294,lora_shuffled,Allais,1,0.0,1.0
+294,lora_shuffled,Anchoring,2,0.6111111111111112,0.2777777777777778
+294,lora_shuffled,Base rate,1,0.9,0.71
+294,lora_shuffled,Conjunction,3,0.5333333333333333,0.9333333333333332
+294,lora_shuffled,Dominator neglect,1,1.0,0.0
+294,lora_shuffled,False consensus,20,0.583,0.8465
+294,lora_shuffled,Framing,1,0.8,0.4
+294,lora_shuffled,Less is more,3,0.5499999999999999,0.85
+294,lora_shuffled,Myside bias,1,0.8,0.6
+294,lora_shuffled,Omission bias,1,0.33333333333333337,0.6666666666666667
+294,lora_shuffled,Outcome bias,1,1.0,0.8333333333333334
+294,lora_shuffled,Pricing,40,0.6,0.55
+294,lora_shuffled,Probability matching,10,0.5,0.4
+294,lora_shuffled,Risk-benefit nonseparability,8,0.7083333333333334,0.8333333333333334
+294,lora_shuffled,Sunk cost,1,0.8,0.8
+294,lora_shuffled,WTA/WTP,1,0.5555555555555556,1.0
+1339,lora_shuffled,Absolute vs relative savings,1,0.0,1.0
+1339,lora_shuffled,Allais,1,1.0,1.0
+1339,lora_shuffled,Anchoring,2,0.7777777777777778,1.0
+1339,lora_shuffled,Base rate,1,0.5700000000000001,0.99
+1339,lora_shuffled,Conjunction,3,0.6,0.9333333333333332
+1339,lora_shuffled,Dominator neglect,1,1.0,1.0
+1339,lora_shuffled,False consensus,20,0.5795,0.8685
+1339,lora_shuffled,Framing,1,0.8,0.6
+1339,lora_shuffled,Less is more,3,0.6333333333333333,0.7666666666666666
+1339,lora_shuffled,Myside bias,1,0.8,0.6
+1339,lora_shuffled,Omission bias,1,0.0,0.6666666666666667
+1339,lora_shuffled,Outcome bias,1,0.8333333333333334,0.8333333333333334
+1339,lora_shuffled,Pricing,40,0.5,0.825
+1339,lora_shuffled,Probability matching,10,0.2,0.6
+1339,lora_shuffled,Risk-benefit nonseparability,8,0.6666666666666667,0.7916666666666667
+1339,lora_shuffled,Sunk cost,1,0.9,0.95
+1339,lora_shuffled,WTA/WTP,1,0.5555555555555556,1.0
+1225,lora_shuffled,Absolute vs relative savings,1,1.0,1.0
+1225,lora_shuffled,Allais,1,1.0,0.0
+1225,lora_shuffled,Anchoring,2,0.8888888888888888,0.9444444444444444
+1225,lora_shuffled,Base rate,1,0.8,0.6
+1225,lora_shuffled,Conjunction,3,0.4666666666666666,0.8000000000000002
+1225,lora_shuffled,Dominator neglect,1,0.0,0.0
+1225,lora_shuffled,False consensus,20,0.5609999999999999,0.9535
+1225,lora_shuffled,Framing,1,0.8,1.0
+1225,lora_shuffled,Less is more,3,0.5,1.0
+1225,lora_shuffled,Myside bias,1,0.8,1.0
+1225,lora_shuffled,Omission bias,1,0.33333333333333337,1.0
+1225,lora_shuffled,Outcome bias,1,0.8333333333333334,0.8333333333333334
+1225,lora_shuffled,Pricing,40,0.075,0.95
+1225,lora_shuffled,Probability matching,10,0.0,1.0
+1225,lora_shuffled,Risk-benefit nonseparability,8,0.7291666666666667,0.8958333333333334
+1225,lora_shuffled,Sunk cost,1,0.75,0.5
+1225,lora_shuffled,WTA/WTP,1,0.5555555555555556,0.8888888888888888
+1576,lora_shuffled,Absolute vs relative savings,1,0.0,1.0
+1576,lora_shuffled,Allais,1,0.0,1.0
+1576,lora_shuffled,Anchoring,2,0.6666666666666667,0.8888888888888888
+1576,lora_shuffled,Base rate,1,0.51,0.9
+1576,lora_shuffled,Conjunction,3,0.6666666666666666,0.6666666666666666
+1576,lora_shuffled,Dominator neglect,1,0.0,1.0
+1576,lora_shuffled,False consensus,20,0.6005,0.7885
+1576,lora_shuffled,Framing,1,0.4,1.0
+1576,lora_shuffled,Less is more,3,0.6666666666666666,1.0
+1576,lora_shuffled,Myside bias,1,0.6,1.0
+1576,lora_shuffled,Omission bias,1,0.6666666666666667,1.0
+1576,lora_shuffled,Outcome bias,1,0.8333333333333334,0.8333333333333334
+1576,lora_shuffled,Pricing,40,0.375,0.9
+1576,lora_shuffled,Probability matching,10,1.0,1.0
+1576,lora_shuffled,Risk-benefit nonseparability,8,0.7708333333333334,0.9375
+1576,lora_shuffled,Sunk cost,1,0.5,1.0
+1576,lora_shuffled,WTA/WTP,1,0.4444444444444444,1.0
+1492,lora_shuffled,Absolute vs relative savings,1,1.0,1.0
+1492,lora_shuffled,Allais,1,1.0,1.0
+1492,lora_shuffled,Anchoring,2,0.3888888888888889,0.8888888888888888
+1492,lora_shuffled,Base rate,1,0.6,0.8
+1492,lora_shuffled,Conjunction,3,0.26666666666666666,0.7333333333333334
+1492,lora_shuffled,Dominator neglect,1,1.0,0.0
+1492,lora_shuffled,False consensus,20,0.6885,0.825
+1492,lora_shuffled,Framing,1,0.8,0.8
+1492,lora_shuffled,Less is more,3,0.5833333333333334,0.9333333333333332
+1492,lora_shuffled,Myside bias,1,0.4,1.0
+1492,lora_shuffled,Omission bias,1,1.0,0.6666666666666667
+1492,lora_shuffled,Outcome bias,1,1.0,0.8333333333333334
+1492,lora_shuffled,Pricing,40,0.575,0.825
+1492,lora_shuffled,Probability matching,6,0.6666666666666666,0.3333333333333333
+1492,lora_shuffled,Risk-benefit nonseparability,8,0.5833333333333333,0.8125
+1492,lora_shuffled,Sunk cost,1,1.0,0.9
+1492,lora_shuffled,WTA/WTP,1,0.8888888888888888,0.7777777777777778
+1125,lora_shuffled,Absolute vs relative savings,1,0.0,0.0
+1125,lora_shuffled,Allais,1,0.0,1.0
+1125,lora_shuffled,Anchoring,2,0.3888888888888889,0.7222222222222222
+1125,lora_shuffled,Base rate,1,0.8,1.0
+1125,lora_shuffled,Conjunction,3,0.7333333333333334,0.8666666666666667
+1125,lora_shuffled,Dominator neglect,1,1.0,1.0
+1125,lora_shuffled,False consensus,20,0.6679999999999999,0.9199999999999999
+1125,lora_shuffled,Framing,1,0.6,1.0
+1125,lora_shuffled,Less is more,3,0.4166666666666667,0.75
+1125,lora_shuffled,Myside bias,1,1.0,1.0
+1125,lora_shuffled,Omission bias,1,1.0,0.6666666666666667
+1125,lora_shuffled,Outcome bias,1,1.0,1.0
+1125,lora_shuffled,Pricing,40,0.275,0.825
+1125,lora_shuffled,Probability matching,10,0.2,0.8
+1125,lora_shuffled,Risk-benefit nonseparability,8,0.7083333333333334,0.8333333333333334
+1125,lora_shuffled,Sunk cost,1,0.8,0.9
+1125,lora_shuffled,WTA/WTP,1,0.5555555555555556,1.0
+327,lora_shuffled,Absolute vs relative savings,1,0.0,1.0
+327,lora_shuffled,Allais,1,0.0,0.0
+327,lora_shuffled,Anchoring,2,0.9444444444444444,1.0
+327,lora_shuffled,Base rate,1,0.6699999999999999,0.5700000000000001
+327,lora_shuffled,Conjunction,3,0.8666666666666667,0.7333333333333334
+327,lora_shuffled,Dominator neglect,1,0.0,0.0
+327,lora_shuffled,False consensus,20,0.3365,0.9244999999999999
+327,lora_shuffled,Framing,1,0.8,0.6
+327,lora_shuffled,Less is more,3,0.5166666666666667,0.48333333333333334
+327,lora_shuffled,Myside bias,1,0.4,0.4
+327,lora_shuffled,Omission bias,1,0.0,1.0
+327,lora_shuffled,Outcome bias,1,0.8333333333333334,0.33333333333333337
+327,lora_shuffled,Pricing,40,0.35,0.875
+327,lora_shuffled,Probability matching,6,0.5,0.3333333333333333
+327,lora_shuffled,Risk-benefit nonseparability,8,0.7083333333333334,0.8958333333333334
+327,lora_shuffled,Sunk cost,1,0.75,1.0
+327,lora_shuffled,WTA/WTP,1,0.4444444444444444,0.33333333333333337
+939,lora_shuffled,Absolute vs relative savings,1,0.0,1.0
+939,lora_shuffled,Allais,1,0.0,0.0
+939,lora_shuffled,Anchoring,2,0.7222222222222222,0.7222222222222222
+939,lora_shuffled,Base rate,1,0.6,0.95
+939,lora_shuffled,Conjunction,3,0.7333333333333334,1.0
+939,lora_shuffled,Dominator neglect,1,1.0,1.0
+939,lora_shuffled,False consensus,20,0.5974999999999999,0.8975
+939,lora_shuffled,Framing,1,1.0,0.8
+939,lora_shuffled,Less is more,3,0.65,0.9333333333333332
+939,lora_shuffled,Myside bias,1,0.8,0.6
+939,lora_shuffled,Omission bias,1,0.0,1.0
+939,lora_shuffled,Outcome bias,1,0.6666666666666667,0.8333333333333334
+939,lora_shuffled,Pricing,40,0.475,0.9
+939,lora_shuffled,Probability matching,6,0.3333333333333333,1.0
+939,lora_shuffled,Risk-benefit nonseparability,8,0.5,0.9375
+939,lora_shuffled,Sunk cost,1,1.0,1.0
+939,lora_shuffled,WTA/WTP,1,0.4444444444444444,1.0
+1609,lora_shuffled,Absolute vs relative savings,1,0.0,1.0
+1609,lora_shuffled,Allais,1,1.0,1.0
+1609,lora_shuffled,Anchoring,2,0.9444444444444444,0.9444444444444444
+1609,lora_shuffled,Base rate,1,0.69,0.89
+1609,lora_shuffled,Conjunction,3,0.7333333333333334,0.8666666666666667
+1609,lora_shuffled,Dominator neglect,1,1.0,1.0
+1609,lora_shuffled,False consensus,20,0.5445,0.9295
+1609,lora_shuffled,Framing,1,0.6,1.0
+1609,lora_shuffled,Less is more,3,0.5,0.8333333333333334
+1609,lora_shuffled,Myside bias,1,0.4,1.0
+1609,lora_shuffled,Omission bias,1,0.33333333333333337,0.6666666666666667
+1609,lora_shuffled,Outcome bias,1,1.0,0.8333333333333334
+1609,lora_shuffled,Pricing,40,0.475,0.9
+1609,lora_shuffled,Probability matching,6,0.8333333333333334,0.6666666666666666
+1609,lora_shuffled,Risk-benefit nonseparability,8,0.7083333333333334,0.8541666666666667
+1609,lora_shuffled,Sunk cost,1,0.9,0.85
+1609,lora_shuffled,WTA/WTP,1,0.6666666666666667,0.6666666666666667
+241,lora_shuffled,Absolute vs relative savings,1,1.0,0.0
+241,lora_shuffled,Allais,1,0.0,1.0
+241,lora_shuffled,Anchoring,2,0.2777777777777778,0.3888888888888889
+241,lora_shuffled,Base rate,1,0.8,0.94
+241,lora_shuffled,Conjunction,3,0.5333333333333333,0.9333333333333332
+241,lora_shuffled,Dominator neglect,1,0.0,1.0
+241,lora_shuffled,False consensus,20,0.726,0.9564999999999999
+241,lora_shuffled,Framing,1,0.6,0.8
+241,lora_shuffled,Less is more,3,0.45,0.75
+241,lora_shuffled,Myside bias,1,1.0,1.0
+241,lora_shuffled,Omission bias,1,1.0,1.0
+241,lora_shuffled,Outcome bias,1,0.16666666666666663,0.8333333333333334
+241,lora_shuffled,Pricing,40,0.2,0.9
+241,lora_shuffled,Probability matching,10,0.0,1.0
+241,lora_shuffled,Risk-benefit nonseparability,8,0.7291666666666667,0.875
+241,lora_shuffled,Sunk cost,1,0.65,0.25
+241,lora_shuffled,WTA/WTP,1,0.5555555555555556,1.0
+158,lora_shuffled,Absolute vs relative savings,1,0.0,1.0
+158,lora_shuffled,Allais,1,1.0,1.0
+158,lora_shuffled,Anchoring,2,0.6666666666666667,0.8333333333333334
+158,lora_shuffled,Base rate,1,0.86,0.91
+158,lora_shuffled,Conjunction,3,0.6,0.8000000000000002
+158,lora_shuffled,Dominator neglect,1,1.0,1.0
+158,lora_shuffled,False consensus,20,0.429,0.8225
+158,lora_shuffled,Framing,1,0.8,0.8
+158,lora_shuffled,Less is more,3,0.5833333333333334,0.8333333333333334
+158,lora_shuffled,Myside bias,1,0.8,0.8
+158,lora_shuffled,Omission bias,1,1.0,0.6666666666666667
+158,lora_shuffled,Outcome bias,1,1.0,0.8333333333333334
+158,lora_shuffled,Pricing,40,0.4,0.775
+158,lora_shuffled,Probability matching,10,0.6,0.7
+158,lora_shuffled,Risk-benefit nonseparability,8,0.6041666666666667,0.8333333333333334
+158,lora_shuffled,Sunk cost,1,1.0,0.6
+158,lora_shuffled,WTA/WTP,1,0.7777777777777778,0.4444444444444444
+1208,lora_shuffled,Absolute vs relative savings,1,1.0,1.0
+1208,lora_shuffled,Allais,1,1.0,0.0
+1208,lora_shuffled,Anchoring,2,0.3888888888888889,0.8888888888888888
+1208,lora_shuffled,Base rate,1,0.9,0.75
+1208,lora_shuffled,Conjunction,3,0.7333333333333334,0.6666666666666666
+1208,lora_shuffled,Dominator neglect,1,0.0,1.0
+1208,lora_shuffled,False consensus,20,0.413,0.742
+1208,lora_shuffled,Framing,1,0.6,0.8
+1208,lora_shuffled,Less is more,3,0.75,0.4166666666666667
+1208,lora_shuffled,Myside bias,1,0.4,0.8
+1208,lora_shuffled,Omission bias,1,0.6666666666666667,0.6666666666666667
+1208,lora_shuffled,Outcome bias,1,1.0,1.0
+1208,lora_shuffled,Pricing,40,0.525,0.575
+1208,lora_shuffled,Probability matching,6,0.5,1.0
+1208,lora_shuffled,Risk-benefit nonseparability,8,0.6458333333333334,0.8958333333333334
+1208,lora_shuffled,Sunk cost,1,0.65,0.75
+1208,lora_shuffled,WTA/WTP,1,0.6666666666666667,0.5555555555555556
+469,lora_shuffled,Absolute vs relative savings,1,0.0,1.0
+469,lora_shuffled,Allais,1,0.0,1.0
+469,lora_shuffled,Anchoring,2,0.2777777777777778,0.9444444444444444
+469,lora_shuffled,Base rate,1,0.65,0.95
+469,lora_shuffled,Conjunction,3,0.5333333333333333,0.6666666666666666
+469,lora_shuffled,Dominator neglect,1,0.0,1.0
+469,lora_shuffled,False consensus,20,0.6635,0.8244999999999999
+469,lora_shuffled,Framing,1,0.4,1.0
+469,lora_shuffled,Less is more,3,0.5,0.9166666666666666
+469,lora_shuffled,Myside bias,1,0.4,0.6
+469,lora_shuffled,Omission bias,1,1.0,0.0
+469,lora_shuffled,Outcome bias,1,1.0,1.0
+469,lora_shuffled,Pricing,40,0.6,0.7
+469,lora_shuffled,Probability matching,10,0.3,0.7
+469,lora_shuffled,Risk-benefit nonseparability,8,0.7291666666666667,0.8125
+469,lora_shuffled,Sunk cost,1,0.6,0.09999999999999998
+469,lora_shuffled,WTA/WTP,1,0.5555555555555556,1.0
+973,lora_shuffled,Absolute vs relative savings,1,0.0,0.0
+973,lora_shuffled,Allais,1,0.0,1.0
+973,lora_shuffled,Anchoring,2,0.5555555555555556,0.9444444444444444
+973,lora_shuffled,Base rate,1,0.69,0.5
+973,lora_shuffled,Conjunction,3,0.7333333333333334,0.8666666666666667
+973,lora_shuffled,Dominator neglect,1,1.0,1.0
+973,lora_shuffled,False consensus,20,0.21200000000000002,0.8779999999999999
+973,lora_shuffled,Framing,1,0.6,0.8
+973,lora_shuffled,Less is more,3,0.5833333333333334,0.6833333333333332
+973,lora_shuffled,Myside bias,1,0.4,1.0
+973,lora_shuffled,Omission bias,1,0.6666666666666667,1.0
+973,lora_shuffled,Outcome bias,1,0.8333333333333334,0.6666666666666667
+973,lora_shuffled,Pricing,40,0.85,0.825
+973,lora_shuffled,Probability matching,6,0.16666666666666666,0.6666666666666666
+973,lora_shuffled,Risk-benefit nonseparability,8,0.8125,0.8958333333333334
+973,lora_shuffled,Sunk cost,1,0.75,1.0
+973,lora_shuffled,WTA/WTP,1,0.8888888888888888,0.7777777777777778
+513,lora_shuffled,Absolute vs relative savings,1,1.0,1.0
+513,lora_shuffled,Allais,1,1.0,1.0
+513,lora_shuffled,Anchoring,2,0.4444444444444445,0.7777777777777778
+513,lora_shuffled,Base rate,1,0.65,0.85
+513,lora_shuffled,Conjunction,3,1.0,0.39999999999999997
+513,lora_shuffled,Dominator neglect,1,0.0,1.0
+513,lora_shuffled,False consensus,20,0.7235,0.858
+513,lora_shuffled,Framing,1,0.8,0.4
+513,lora_shuffled,Less is more,3,0.6833333333333332,0.5666666666666667
+513,lora_shuffled,Myside bias,1,0.4,0.0
+513,lora_shuffled,Omission bias,1,1.0,1.0
+513,lora_shuffled,Outcome bias,1,1.0,0.8333333333333334
+513,lora_shuffled,Pricing,40,0.825,0.75
+513,lora_shuffled,Probability matching,6,0.5,0.5
+513,lora_shuffled,Risk-benefit nonseparability,8,0.8541666666666667,0.6041666666666667
+513,lora_shuffled,Sunk cost,1,0.75,1.0
+513,lora_shuffled,WTA/WTP,1,0.6666666666666667,0.6666666666666667
+541,lora_shuffled,Absolute vs relative savings,1,1.0,1.0
+541,lora_shuffled,Allais,1,0.0,1.0
+541,lora_shuffled,Anchoring,2,0.4444444444444445,0.7777777777777778
+541,lora_shuffled,Base rate,1,0.7,1.0
+541,lora_shuffled,Conjunction,3,0.9333333333333332,0.7999999999999999
+541,lora_shuffled,Dominator neglect,1,0.0,0.0
+541,lora_shuffled,False consensus,20,0.625,0.8705
+541,lora_shuffled,Framing,1,1.0,0.8
+541,lora_shuffled,Less is more,3,0.5,1.0
+541,lora_shuffled,Myside bias,1,0.6,0.8
+541,lora_shuffled,Omission bias,1,1.0,1.0
+541,lora_shuffled,Outcome bias,1,0.5,1.0
+541,lora_shuffled,Pricing,40,0.75,0.825
+541,lora_shuffled,Probability matching,10,0.3,1.0
+541,lora_shuffled,Risk-benefit nonseparability,8,0.875,0.9166666666666667
+541,lora_shuffled,Sunk cost,1,0.75,0.85
+541,lora_shuffled,WTA/WTP,1,0.5555555555555556,0.8888888888888888
+658,lora_shuffled,Absolute vs relative savings,1,1.0,1.0
+658,lora_shuffled,Allais,1,1.0,0.0
+658,lora_shuffled,Anchoring,2,0.7222222222222222,0.6666666666666667
+658,lora_shuffled,Base rate,1,0.8,0.8
+658,lora_shuffled,Conjunction,3,0.6,0.7333333333333334
+658,lora_shuffled,Dominator neglect,1,0.0,1.0
+658,lora_shuffled,False consensus,20,0.6125,0.8675
+658,lora_shuffled,Framing,1,1.0,0.8
+658,lora_shuffled,Less is more,3,0.5,0.9166666666666666
+658,lora_shuffled,Myside bias,1,0.6,0.8
+658,lora_shuffled,Omission bias,1,0.0,0.6666666666666667
+658,lora_shuffled,Outcome bias,1,1.0,1.0
+658,lora_shuffled,Pricing,40,0.375,0.9
+658,lora_shuffled,Probability matching,10,0.3,0.7
+658,lora_shuffled,Risk-benefit nonseparability,8,0.8125,0.7291666666666667
+658,lora_shuffled,Sunk cost,1,0.75,0.85
+658,lora_shuffled,WTA/WTP,1,0.6666666666666667,1.0
+51,lora_shuffled,Absolute vs relative savings,1,0.0,1.0
+51,lora_shuffled,Allais,1,1.0,0.0
+51,lora_shuffled,Anchoring,2,0.5,1.0
+51,lora_shuffled,Base rate,1,0.8,0.8
+51,lora_shuffled,Conjunction,3,0.6666666666666666,0.8666666666666667
+51,lora_shuffled,Dominator neglect,1,1.0,1.0
+51,lora_shuffled,False consensus,20,0.49000000000000005,0.938
+51,lora_shuffled,Framing,1,0.8,0.4
+51,lora_shuffled,Less is more,3,0.39999999999999997,0.9333333333333332
+51,lora_shuffled,Myside bias,1,0.6,0.8
+51,lora_shuffled,Omission bias,1,1.0,0.33333333333333337
+51,lora_shuffled,Outcome bias,1,0.5,1.0
+51,lora_shuffled,Pricing,40,0.5,0.825
+51,lora_shuffled,Probability matching,10,1.0,1.0
+51,lora_shuffled,Risk-benefit nonseparability,8,0.6458333333333334,0.875
+51,lora_shuffled,Sunk cost,1,0.5,0.75
+51,lora_shuffled,WTA/WTP,1,0.6666666666666667,0.7777777777777778
+81,lora_shuffled,Absolute vs relative savings,1,0.0,1.0
+81,lora_shuffled,Allais,1,0.0,1.0
+81,lora_shuffled,Anchoring,2,0.5555555555555556,0.8888888888888888
+81,lora_shuffled,Base rate,1,0.8,0.6
+81,lora_shuffled,Conjunction,3,0.7333333333333334,0.9333333333333332
+81,lora_shuffled,Dominator neglect,1,1.0,0.0
+81,lora_shuffled,False consensus,20,0.5805,0.944
+81,lora_shuffled,Framing,1,0.8,0.19999999999999996
+81,lora_shuffled,Less is more,3,0.7833333333333333,0.8333333333333334
+81,lora_shuffled,Myside bias,1,0.4,1.0
+81,lora_shuffled,Omission bias,1,0.6666666666666667,0.6666666666666667
+81,lora_shuffled,Outcome bias,1,1.0,1.0
+81,lora_shuffled,Pricing,40,0.4,0.9
+81,lora_shuffled,Probability matching,10,0.9,0.7
+81,lora_shuffled,Risk-benefit nonseparability,8,0.75,0.9375
+81,lora_shuffled,Sunk cost,1,0.5,0.75
+81,lora_shuffled,WTA/WTP,1,0.6666666666666667,0.7777777777777778
+688,lora_shuffled,Absolute vs relative savings,1,1.0,0.0
+688,lora_shuffled,Allais,1,0.0,1.0
+688,lora_shuffled,Anchoring,2,0.7777777777777778,0.6666666666666667
+688,lora_shuffled,Base rate,1,0.8200000000000001,0.98
+688,lora_shuffled,Conjunction,3,0.9333333333333332,0.5333333333333333
+688,lora_shuffled,Dominator neglect,1,1.0,0.0
+688,lora_shuffled,False consensus,20,0.458,0.6759999999999999
+688,lora_shuffled,Framing,1,0.6,0.8
+688,lora_shuffled,Less is more,3,0.3833333333333333,0.8333333333333334
+688,lora_shuffled,Myside bias,1,0.6,0.8
+688,lora_shuffled,Omission bias,1,0.6666666666666667,0.6666666666666667
+688,lora_shuffled,Outcome bias,1,1.0,0.33333333333333337
+688,lora_shuffled,Pricing,40,0.475,0.625
+688,lora_shuffled,Probability matching,10,0.7,0.3
+688,lora_shuffled,Risk-benefit nonseparability,8,0.6458333333333334,0.75
+688,lora_shuffled,Sunk cost,1,0.5,0.5
+688,lora_shuffled,WTA/WTP,1,0.8888888888888888,0.7777777777777778
+112,lora_shuffled,Absolute vs relative savings,1,1.0,1.0
+112,lora_shuffled,Allais,1,0.0,1.0
+112,lora_shuffled,Anchoring,2,0.6666666666666667,0.8888888888888888
+112,lora_shuffled,Base rate,1,0.9,0.4
+112,lora_shuffled,Conjunction,3,0.19999999999999996,0.6
+112,lora_shuffled,Dominator neglect,1,0.0,0.0
+112,lora_shuffled,False consensus,20,0.6025,0.7455
+112,lora_shuffled,Framing,1,0.8,1.0
+112,lora_shuffled,Less is more,3,0.7833333333333333,0.6833333333333332
+112,lora_shuffled,Myside bias,1,1.0,0.8
+112,lora_shuffled,Omission bias,1,0.6666666666666667,0.6666666666666667
+112,lora_shuffled,Outcome bias,1,1.0,0.8333333333333334
+112,lora_shuffled,Pricing,40,0.375,0.825
+112,lora_shuffled,Probability matching,6,0.5,0.6666666666666666
+112,lora_shuffled,Risk-benefit nonseparability,8,0.5208333333333334,0.8333333333333334
+112,lora_shuffled,Sunk cost,1,0.75,1.0
+112,lora_shuffled,WTA/WTP,1,0.4444444444444444,1.0
+1520,lora_shuffled,Absolute vs relative savings,1,0.0,1.0
+1520,lora_shuffled,Allais,1,1.0,1.0
+1520,lora_shuffled,Anchoring,2,0.6111111111111112,1.0
+1520,lora_shuffled,Base rate,1,0.8,0.6
+1520,lora_shuffled,Conjunction,3,0.7333333333333334,0.8666666666666667
+1520,lora_shuffled,Dominator neglect,1,0.0,1.0
+1520,lora_shuffled,False consensus,20,0.6425,0.8654999999999999
+1520,lora_shuffled,Framing,1,1.0,0.8
+1520,lora_shuffled,Less is more,3,0.5,0.9166666666666666
+1520,lora_shuffled,Myside bias,1,0.8,0.8
+1520,lora_shuffled,Omission bias,1,0.33333333333333337,1.0
+1520,lora_shuffled,Outcome bias,1,1.0,1.0
+1520,lora_shuffled,Pricing,40,0.55,0.875
+1520,lora_shuffled,Probability matching,10,1.0,1.0
+1520,lora_shuffled,Risk-benefit nonseparability,8,0.6875,0.9375
+1520,lora_shuffled,Sunk cost,1,0.7,0.95
+1520,lora_shuffled,WTA/WTP,1,0.4444444444444444,1.0
+1793,lora_shuffled,Absolute vs relative savings,1,0.0,1.0
+1793,lora_shuffled,Allais,1,1.0,1.0
+1793,lora_shuffled,Anchoring,2,0.22222222222222227,1.0
+1793,lora_shuffled,Base rate,1,0.7,0.91
+1793,lora_shuffled,Conjunction,3,0.9333333333333332,0.7333333333333334
+1793,lora_shuffled,Dominator neglect,1,1.0,1.0
+1793,lora_shuffled,False consensus,20,0.46349999999999997,0.8779999999999999
+1793,lora_shuffled,Framing,1,0.8,1.0
+1793,lora_shuffled,Less is more,3,0.6333333333333333,0.85
+1793,lora_shuffled,Myside bias,1,0.8,1.0
+1793,lora_shuffled,Omission bias,1,0.6666666666666667,1.0
+1793,lora_shuffled,Outcome bias,1,0.8333333333333334,1.0
+1793,lora_shuffled,Pricing,40,0.425,0.95
+1793,lora_shuffled,Probability matching,6,0.0,1.0
+1793,lora_shuffled,Risk-benefit nonseparability,8,0.7291666666666667,0.9166666666666667
+1793,lora_shuffled,Sunk cost,1,1.0,0.5
+1793,lora_shuffled,WTA/WTP,1,1.0,1.0
+1310,lora_shuffled,Absolute vs relative savings,1,0.0,1.0
+1310,lora_shuffled,Allais,1,0.0,1.0
+1310,lora_shuffled,Anchoring,2,0.6111111111111112,0.7777777777777778
+1310,lora_shuffled,Base rate,1,0.75,0.85
+1310,lora_shuffled,Conjunction,3,0.7999999999999999,0.9333333333333332
+1310,lora_shuffled,Dominator neglect,1,0.0,1.0
+1310,lora_shuffled,False consensus,20,0.493,0.8785000000000001
+1310,lora_shuffled,Framing,1,0.6,0.8
+1310,lora_shuffled,Less is more,3,0.6333333333333333,0.7833333333333333
+1310,lora_shuffled,Myside bias,1,0.4,1.0
+1310,lora_shuffled,Omission bias,1,0.6666666666666667,0.6666666666666667
+1310,lora_shuffled,Outcome bias,1,1.0,0.8333333333333334
+1310,lora_shuffled,Pricing,40,0.6,0.925
+1310,lora_shuffled,Probability matching,6,0.6666666666666666,1.0
+1310,lora_shuffled,Risk-benefit nonseparability,8,0.6458333333333334,0.8333333333333334
+1310,lora_shuffled,Sunk cost,1,0.75,1.0
+1310,lora_shuffled,WTA/WTP,1,1.0,0.8888888888888888
+1677,lora_shuffled,Absolute vs relative savings,1,0.0,1.0
+1677,lora_shuffled,Allais,1,0.0,1.0
+1677,lora_shuffled,Anchoring,2,0.5,0.9444444444444444
+1677,lora_shuffled,Base rate,1,0.95,0.89
+1677,lora_shuffled,Conjunction,3,0.6666666666666666,0.7333333333333334
+1677,lora_shuffled,Dominator neglect,1,0.0,1.0
+1677,lora_shuffled,False consensus,20,0.5045,0.8915
+1677,lora_shuffled,Framing,1,0.6,0.4
+1677,lora_shuffled,Less is more,3,0.39999999999999997,0.6833333333333332
+1677,lora_shuffled,Myside bias,1,0.8,0.8
+1677,lora_shuffled,Omission bias,1,0.33333333333333337,0.0
+1677,lora_shuffled,Outcome bias,1,1.0,1.0
+1677,lora_shuffled,Pricing,40,0.55,0.9
+1677,lora_shuffled,Probability matching,6,0.5,0.6666666666666666
+1677,lora_shuffled,Risk-benefit nonseparability,8,0.6666666666666667,0.7708333333333334
+1677,lora_shuffled,Sunk cost,1,0.35,0.7
+1677,lora_shuffled,WTA/WTP,1,0.2222222222222222,0.7777777777777778
+569,lora_shuffled,Absolute vs relative savings,1,0.0,1.0
+569,lora_shuffled,Allais,1,1.0,0.0
+569,lora_shuffled,Anchoring,2,0.33333333333333337,0.8888888888888888
+569,lora_shuffled,Base rate,1,0.7,0.9
+569,lora_shuffled,Conjunction,3,0.6,0.8666666666666667
+569,lora_shuffled,Dominator neglect,1,0.0,1.0
+569,lora_shuffled,False consensus,20,0.514,0.8644999999999999
+569,lora_shuffled,Framing,1,0.6,1.0
+569,lora_shuffled,Less is more,3,0.65,0.7666666666666666
+569,lora_shuffled,Myside bias,1,0.6,1.0
+569,lora_shuffled,Omission bias,1,0.6666666666666667,0.6666666666666667
+569,lora_shuffled,Outcome bias,1,0.5,0.8333333333333334
+569,lora_shuffled,Pricing,40,0.225,0.925
+569,lora_shuffled,Probability matching,6,0.5,0.5
+569,lora_shuffled,Risk-benefit nonseparability,8,0.625,0.8541666666666667
+569,lora_shuffled,Sunk cost,1,0.75,1.0
+569,lora_shuffled,WTA/WTP,1,1.0,0.8888888888888888
+123,lora_shuffled,Absolute vs relative savings,1,1.0,1.0
+123,lora_shuffled,Allais,1,0.0,1.0
+123,lora_shuffled,Anchoring,2,0.5555555555555556,0.6666666666666667
+123,lora_shuffled,Base rate,1,1.0,0.89
+123,lora_shuffled,Conjunction,3,0.6,0.7333333333333334
+123,lora_shuffled,Dominator neglect,1,1.0,0.0
+123,lora_shuffled,False consensus,20,0.6965,0.8654999999999999
+123,lora_shuffled,Framing,1,1.0,0.8
+123,lora_shuffled,Less is more,3,0.31666666666666665,0.9333333333333332
+123,lora_shuffled,Myside bias,1,0.8,1.0
+123,lora_shuffled,Omission bias,1,1.0,1.0
+123,lora_shuffled,Outcome bias,1,0.8333333333333334,0.6666666666666667
+123,lora_shuffled,Pricing,40,0.175,0.825
+123,lora_shuffled,Probability matching,10,0.9,0.9
+123,lora_shuffled,Risk-benefit nonseparability,8,0.5416666666666666,0.7291666666666667
+123,lora_shuffled,Sunk cost,1,1.0,0.5
+123,lora_shuffled,WTA/WTP,1,0.11111111111111116,0.6666666666666667
+570,lora_shuffled,Absolute vs relative savings,1,1.0,1.0
+570,lora_shuffled,Allais,1,1.0,1.0
+570,lora_shuffled,Anchoring,2,0.6111111111111112,0.8333333333333334
+570,lora_shuffled,Base rate,1,0.6,0.71
+570,lora_shuffled,Conjunction,3,0.6,0.6666666666666666
+570,lora_shuffled,Dominator neglect,1,0.0,0.0
+570,lora_shuffled,False consensus,20,0.4285,0.8125
+570,lora_shuffled,Framing,1,0.8,0.6
+570,lora_shuffled,Less is more,3,0.5166666666666667,0.75
+570,lora_shuffled,Myside bias,1,1.0,0.8
+570,lora_shuffled,Omission bias,1,1.0,1.0
+570,lora_shuffled,Outcome bias,1,0.8333333333333334,0.8333333333333334
+570,lora_shuffled,Pricing,40,0.35,0.875
+570,lora_shuffled,Probability matching,10,0.5,1.0
+570,lora_shuffled,Risk-benefit nonseparability,8,0.7916666666666667,0.875
+570,lora_shuffled,Sunk cost,1,0.75,1.0
+570,lora_shuffled,WTA/WTP,1,0.4444444444444444,0.8888888888888888
+1959,lora_shuffled,Absolute vs relative savings,1,0.0,1.0
+1959,lora_shuffled,Allais,1,0.0,1.0
+1959,lora_shuffled,Anchoring,2,0.5555555555555556,0.7777777777777778
+1959,lora_shuffled,Base rate,1,0.84,0.84
+1959,lora_shuffled,Conjunction,3,0.6666666666666666,0.7333333333333334
+1959,lora_shuffled,Dominator neglect,1,0.0,1.0
+1959,lora_shuffled,False consensus,20,0.5945,0.837
+1959,lora_shuffled,Framing,1,0.8,1.0
+1959,lora_shuffled,Less is more,3,0.65,0.9333333333333332
+1959,lora_shuffled,Myside bias,1,0.6,1.0
+1959,lora_shuffled,Omission bias,1,0.6666666666666667,0.6666666666666667
+1959,lora_shuffled,Outcome bias,1,0.6666666666666667,1.0
+1959,lora_shuffled,Pricing,40,0.625,0.575
+1959,lora_shuffled,Probability matching,6,0.5,0.6666666666666666
+1959,lora_shuffled,Risk-benefit nonseparability,8,0.7916666666666667,0.7708333333333334
+1959,lora_shuffled,Sunk cost,1,0.5,1.0
+1959,lora_shuffled,WTA/WTP,1,0.7777777777777778,1.0
+842,lora_shuffled,Absolute vs relative savings,1,1.0,0.0
+842,lora_shuffled,Allais,1,1.0,0.0
+842,lora_shuffled,Anchoring,2,0.3888888888888889,0.8888888888888888
+842,lora_shuffled,Base rate,1,0.94,0.85
+842,lora_shuffled,Conjunction,3,0.6666666666666666,0.8000000000000002
+842,lora_shuffled,Dominator neglect,1,0.0,1.0
+842,lora_shuffled,False consensus,20,0.635,0.8800000000000001
+842,lora_shuffled,Framing,1,0.8,1.0
+842,lora_shuffled,Less is more,3,0.6166666666666667,0.9166666666666666
+842,lora_shuffled,Myside bias,1,0.6,0.8
+842,lora_shuffled,Omission bias,1,0.6666666666666667,1.0
+842,lora_shuffled,Outcome bias,1,0.8333333333333334,0.8333333333333334
+842,lora_shuffled,Pricing,40,0.375,0.85
+842,lora_shuffled,Probability matching,6,0.3333333333333333,1.0
+842,lora_shuffled,Risk-benefit nonseparability,8,0.7291666666666667,0.8958333333333334
+842,lora_shuffled,Sunk cost,1,0.55,0.95
+842,lora_shuffled,WTA/WTP,1,0.6666666666666667,0.7777777777777778
+195,lora_shuffled,Absolute vs relative savings,1,1.0,1.0
+195,lora_shuffled,Allais,1,1.0,1.0
+195,lora_shuffled,Anchoring,2,0.5555555555555556,0.7777777777777778
+195,lora_shuffled,Base rate,1,0.8,1.0
+195,lora_shuffled,Conjunction,3,0.7999999999999999,1.0
+195,lora_shuffled,Dominator neglect,1,0.0,1.0
+195,lora_shuffled,False consensus,20,0.5175,0.9045
+195,lora_shuffled,Framing,1,1.0,0.6
+195,lora_shuffled,Less is more,3,0.7333333333333334,0.9333333333333332
+195,lora_shuffled,Myside bias,1,0.8,1.0
+195,lora_shuffled,Omission bias,1,1.0,0.6666666666666667
+195,lora_shuffled,Outcome bias,1,0.8333333333333334,1.0
+195,lora_shuffled,Pricing,40,0.4,0.95
+195,lora_shuffled,Probability matching,6,0.0,1.0
+195,lora_shuffled,Risk-benefit nonseparability,8,0.7083333333333334,0.8333333333333334
+195,lora_shuffled,Sunk cost,1,0.6,0.6
+195,lora_shuffled,WTA/WTP,1,0.6666666666666667,1.0
+422,lora_shuffled,Absolute vs relative savings,1,1.0,0.0
+422,lora_shuffled,Allais,1,1.0,1.0
+422,lora_shuffled,Anchoring,2,0.7222222222222223,0.8888888888888888
+422,lora_shuffled,Base rate,1,0.8,1.0
+422,lora_shuffled,Conjunction,3,0.6,0.8666666666666667
+422,lora_shuffled,Dominator neglect,1,0.0,1.0
+422,lora_shuffled,False consensus,20,0.6395,0.8805
+422,lora_shuffled,Framing,1,0.6,1.0
+422,lora_shuffled,Less is more,3,0.43333333333333335,0.7666666666666666
+422,lora_shuffled,Myside bias,1,1.0,0.8
+422,lora_shuffled,Omission bias,1,0.0,1.0
+422,lora_shuffled,Outcome bias,1,1.0,0.8333333333333334
+422,lora_shuffled,Pricing,40,0.275,0.925
+422,lora_shuffled,Probability matching,10,0.0,1.0
+422,lora_shuffled,Risk-benefit nonseparability,8,0.5833333333333334,0.9375
+422,lora_shuffled,Sunk cost,1,0.5,0.5
+422,lora_shuffled,WTA/WTP,1,0.4444444444444444,1.0
+769,lora_shuffled,Absolute vs relative savings,1,1.0,1.0
+769,lora_shuffled,Allais,1,1.0,1.0
+769,lora_shuffled,Anchoring,2,0.7777777777777778,0.9444444444444444
+769,lora_shuffled,Base rate,1,0.65,0.99
+769,lora_shuffled,Conjunction,3,0.6666666666666666,1.0
+769,lora_shuffled,Dominator neglect,1,1.0,0.0
+769,lora_shuffled,False consensus,20,0.5940000000000001,0.923
+769,lora_shuffled,Framing,1,1.0,0.8
+769,lora_shuffled,Less is more,3,0.48333333333333334,1.0
+769,lora_shuffled,Myside bias,1,0.8,1.0
+769,lora_shuffled,Omission bias,1,0.6666666666666667,1.0
+769,lora_shuffled,Outcome bias,1,1.0,1.0
+769,lora_shuffled,Pricing,40,0.3,0.85
+769,lora_shuffled,Probability matching,10,0.0,1.0
+769,lora_shuffled,Risk-benefit nonseparability,8,0.75,0.9791666666666666
+769,lora_shuffled,Sunk cost,1,1.0,0.9
+769,lora_shuffled,WTA/WTP,1,0.5555555555555556,1.0
+1593,lora_shuffled,Absolute vs relative savings,1,1.0,1.0
+1593,lora_shuffled,Allais,1,0.0,1.0
+1593,lora_shuffled,Anchoring,2,0.7222222222222223,0.4444444444444445
+1593,lora_shuffled,Base rate,1,0.6699999999999999,0.45999999999999996
+1593,lora_shuffled,Conjunction,3,0.6,0.6666666666666666
+1593,lora_shuffled,Dominator neglect,1,0.0,1.0
+1593,lora_shuffled,False consensus,20,0.519,0.7835
+1593,lora_shuffled,Framing,1,0.8,1.0
+1593,lora_shuffled,Less is more,3,0.4166666666666667,0.6666666666666666
+1593,lora_shuffled,Myside bias,1,0.8,0.6
+1593,lora_shuffled,Omission bias,1,0.33333333333333337,0.6666666666666667
+1593,lora_shuffled,Outcome bias,1,1.0,1.0
+1593,lora_shuffled,Pricing,40,0.5,0.675
+1593,lora_shuffled,Probability matching,6,0.3333333333333333,0.3333333333333333
+1593,lora_shuffled,Risk-benefit nonseparability,8,0.7291666666666667,0.7916666666666667
+1593,lora_shuffled,Sunk cost,1,0.6,0.95
+1593,lora_shuffled,WTA/WTP,1,0.5555555555555556,0.6666666666666667
+1110,lora_shuffled,Absolute vs relative savings,1,1.0,1.0
+1110,lora_shuffled,Allais,1,0.0,1.0
+1110,lora_shuffled,Anchoring,2,0.5,0.5555555555555556
+1110,lora_shuffled,Base rate,1,0.8,0.7
+1110,lora_shuffled,Conjunction,3,0.7333333333333334,0.8000000000000002
+1110,lora_shuffled,Dominator neglect,1,0.0,1.0
+1110,lora_shuffled,False consensus,20,0.525,0.873
+1110,lora_shuffled,Framing,1,1.0,0.8
+1110,lora_shuffled,Less is more,3,0.65,0.85
+1110,lora_shuffled,Myside bias,1,0.8,1.0
+1110,lora_shuffled,Omission bias,1,0.0,1.0
+1110,lora_shuffled,Outcome bias,1,0.33333333333333337,1.0
+1110,lora_shuffled,Pricing,40,0.5,0.825
+1110,lora_shuffled,Probability matching,10,0.0,1.0
+1110,lora_shuffled,Risk-benefit nonseparability,8,0.7291666666666667,0.8958333333333334
+1110,lora_shuffled,Sunk cost,1,0.75,0.95
+1110,lora_shuffled,WTA/WTP,1,0.5555555555555556,1.0
+1439,lora_shuffled,Absolute vs relative savings,1,1.0,1.0
+1439,lora_shuffled,Allais,1,0.0,1.0
+1439,lora_shuffled,Anchoring,2,0.3888888888888889,0.9444444444444444
+1439,lora_shuffled,Base rate,1,1.0,0.8
+1439,lora_shuffled,Conjunction,3,0.6,0.8666666666666667
+1439,lora_shuffled,Dominator neglect,1,0.0,0.0
+1439,lora_shuffled,False consensus,20,0.49850000000000005,0.8815
+1439,lora_shuffled,Framing,1,0.8,0.8
+1439,lora_shuffled,Less is more,3,0.4166666666666667,0.8666666666666667
+1439,lora_shuffled,Myside bias,1,0.8,1.0
+1439,lora_shuffled,Omission bias,1,0.0,0.6666666666666667
+1439,lora_shuffled,Outcome bias,1,1.0,1.0
+1439,lora_shuffled,Pricing,40,0.475,0.725
+1439,lora_shuffled,Probability matching,10,1.0,0.4
+1439,lora_shuffled,Risk-benefit nonseparability,8,0.8541666666666667,0.8541666666666667
+1439,lora_shuffled,Sunk cost,1,0.75,0.75
+1439,lora_shuffled,WTA/WTP,1,0.4444444444444444,1.0
+838,lora_shuffled,Absolute vs relative savings,1,0.0,1.0
+838,lora_shuffled,Allais,1,0.0,1.0
+838,lora_shuffled,Anchoring,2,0.6666666666666666,1.0
+838,lora_shuffled,Base rate,1,0.8,0.8
+838,lora_shuffled,Conjunction,3,0.6666666666666666,1.0
+838,lora_shuffled,Dominator neglect,1,0.0,1.0
+838,lora_shuffled,False consensus,20,0.525,0.9545
+838,lora_shuffled,Framing,1,0.8,0.8
+838,lora_shuffled,Less is more,3,0.8666666666666667,0.8666666666666667
+838,lora_shuffled,Myside bias,1,0.8,1.0
+838,lora_shuffled,Omission bias,1,0.6666666666666667,0.33333333333333337
+838,lora_shuffled,Outcome bias,1,0.8333333333333334,0.6666666666666667
+838,lora_shuffled,Pricing,40,0.275,0.95
+838,lora_shuffled,Probability matching,6,0.0,0.6666666666666666
+838,lora_shuffled,Risk-benefit nonseparability,8,0.7083333333333334,0.7916666666666667
+838,lora_shuffled,Sunk cost,1,0.75,0.65
+838,lora_shuffled,WTA/WTP,1,0.5555555555555556,1.0
+488,lora_shuffled,Absolute vs relative savings,1,1.0,1.0
+488,lora_shuffled,Allais,1,1.0,0.0
+488,lora_shuffled,Anchoring,2,0.33333333333333337,0.8333333333333333
+488,lora_shuffled,Base rate,1,0.7,0.4
+488,lora_shuffled,Conjunction,3,0.6,0.9333333333333332
+488,lora_shuffled,Dominator neglect,1,1.0,1.0
+488,lora_shuffled,False consensus,20,0.5165,0.869
+488,lora_shuffled,Framing,1,0.4,0.4
+488,lora_shuffled,Less is more,3,0.39999999999999997,0.6166666666666667
+488,lora_shuffled,Myside bias,1,0.8,1.0
+488,lora_shuffled,Omission bias,1,0.6666666666666667,0.6666666666666667
+488,lora_shuffled,Outcome bias,1,0.5,1.0
+488,lora_shuffled,Pricing,40,0.275,0.95
+488,lora_shuffled,Probability matching,6,0.8333333333333334,0.3333333333333333
+488,lora_shuffled,Risk-benefit nonseparability,8,0.6458333333333334,0.8333333333333334
+488,lora_shuffled,Sunk cost,1,0.75,0.75
+488,lora_shuffled,WTA/WTP,1,0.4444444444444444,1.0
+1411,lora_shuffled,Absolute vs relative savings,1,0.0,1.0
+1411,lora_shuffled,Allais,1,1.0,1.0
+1411,lora_shuffled,Anchoring,2,0.4444444444444445,1.0
+1411,lora_shuffled,Base rate,1,0.6699999999999999,0.94
+1411,lora_shuffled,Conjunction,3,0.6,0.7333333333333334
+1411,lora_shuffled,Dominator neglect,1,1.0,1.0
+1411,lora_shuffled,False consensus,20,0.404,0.7955
+1411,lora_shuffled,Framing,1,0.8,0.8
+1411,lora_shuffled,Less is more,3,0.4166666666666667,0.8333333333333334
+1411,lora_shuffled,Myside bias,1,0.6,0.8
+1411,lora_shuffled,Omission bias,1,1.0,0.6666666666666667
+1411,lora_shuffled,Outcome bias,1,0.33333333333333337,1.0
+1411,lora_shuffled,Pricing,40,0.325,0.675
+1411,lora_shuffled,Probability matching,10,0.8,0.8
+1411,lora_shuffled,Risk-benefit nonseparability,8,0.7291666666666666,0.7916666666666667
+1411,lora_shuffled,Sunk cost,1,0.75,0.95
+1411,lora_shuffled,WTA/WTP,1,0.5555555555555556,1.0
+1042,lora_shuffled,Absolute vs relative savings,1,1.0,1.0
+1042,lora_shuffled,Allais,1,1.0,0.0
+1042,lora_shuffled,Anchoring,2,0.22222222222222227,0.6666666666666667
+1042,lora_shuffled,Base rate,1,0.92,0.97
+1042,lora_shuffled,Conjunction,3,0.8666666666666667,0.8000000000000002
+1042,lora_shuffled,Dominator neglect,1,1.0,0.0
+1042,lora_shuffled,False consensus,20,0.568,0.8925000000000001
+1042,lora_shuffled,Framing,1,0.8,0.8
+1042,lora_shuffled,Less is more,3,0.6333333333333333,1.0
+1042,lora_shuffled,Myside bias,1,0.8,1.0
+1042,lora_shuffled,Omission bias,1,0.33333333333333337,1.0
+1042,lora_shuffled,Outcome bias,1,1.0,0.6666666666666667
+1042,lora_shuffled,Pricing,40,1.0,0.925
+1042,lora_shuffled,Probability matching,6,0.5,1.0
+1042,lora_shuffled,Risk-benefit nonseparability,8,0.7291666666666667,0.8958333333333334
+1042,lora_shuffled,Sunk cost,1,1.0,1.0
+1042,lora_shuffled,WTA/WTP,1,0.7777777777777778,0.33333333333333337
+346,lora_shuffled,Absolute vs relative savings,1,0.0,1.0
+346,lora_shuffled,Allais,1,0.0,0.0
+346,lora_shuffled,Anchoring,2,0.3333333333333333,0.8888888888888888
+346,lora_shuffled,Base rate,1,0.8,1.0
+346,lora_shuffled,Conjunction,3,0.5333333333333333,0.8666666666666667
+346,lora_shuffled,Dominator neglect,1,0.0,1.0
+346,lora_shuffled,False consensus,20,0.6625,0.8775000000000001
+346,lora_shuffled,Framing,1,0.8,0.8
+346,lora_shuffled,Less is more,3,0.6666666666666666,1.0
+346,lora_shuffled,Myside bias,1,0.8,1.0
+346,lora_shuffled,Omission bias,1,0.0,1.0
+346,lora_shuffled,Outcome bias,1,0.8333333333333334,1.0
+346,lora_shuffled,Pricing,40,0.55,0.9
+346,lora_shuffled,Probability matching,6,0.6666666666666666,0.6666666666666666
+346,lora_shuffled,Risk-benefit nonseparability,8,0.4583333333333333,0.8541666666666667
+346,lora_shuffled,Sunk cost,1,0.75,0.75
+346,lora_shuffled,WTA/WTP,1,0.5555555555555556,1.0
+958,lora_shuffled,Absolute vs relative savings,1,1.0,1.0
+958,lora_shuffled,Allais,1,0.0,0.0
+958,lora_shuffled,Anchoring,2,0.3888888888888889,0.9444444444444444
+958,lora_shuffled,Base rate,1,0.8,1.0
+958,lora_shuffled,Conjunction,3,0.6666666666666666,0.8666666666666667
+958,lora_shuffled,Dominator neglect,1,0.0,1.0
+958,lora_shuffled,False consensus,20,0.5205,0.915
+958,lora_shuffled,Framing,1,1.0,1.0
+958,lora_shuffled,Less is more,3,0.3833333333333333,0.5166666666666667
+958,lora_shuffled,Myside bias,1,0.8,1.0
+958,lora_shuffled,Omission bias,1,0.33333333333333337,0.6666666666666667
+958,lora_shuffled,Outcome bias,1,1.0,1.0
+958,lora_shuffled,Pricing,40,0.275,0.875
+958,lora_shuffled,Probability matching,6,0.5,1.0
+958,lora_shuffled,Risk-benefit nonseparability,8,0.6458333333333334,0.8541666666666667
+958,lora_shuffled,Sunk cost,1,0.5,0.75
+958,lora_shuffled,WTA/WTP,1,0.5555555555555556,1.0
+916,lora_shuffled,Absolute vs relative savings,1,0.0,1.0
+916,lora_shuffled,Allais,1,0.0,1.0
+916,lora_shuffled,Anchoring,2,0.7777777777777778,0.7222222222222222
+916,lora_shuffled,Base rate,1,0.51,0.10999999999999999
+916,lora_shuffled,Conjunction,3,0.7333333333333334,0.8666666666666667
+916,lora_shuffled,Dominator neglect,1,1.0,0.0
+916,lora_shuffled,False consensus,20,0.6425,0.8724999999999999
+916,lora_shuffled,Framing,1,0.6,0.8
+916,lora_shuffled,Less is more,3,0.85,0.6666666666666666
+916,lora_shuffled,Myside bias,1,0.8,0.4
+916,lora_shuffled,Omission bias,1,0.0,0.33333333333333337
+916,lora_shuffled,Outcome bias,1,0.16666666666666663,0.6666666666666667
+916,lora_shuffled,Pricing,40,0.35,0.925
+916,lora_shuffled,Probability matching,10,1.0,1.0
+916,lora_shuffled,Risk-benefit nonseparability,8,0.7708333333333334,0.9166666666666667
+916,lora_shuffled,Sunk cost,1,0.5,1.0
+916,lora_shuffled,WTA/WTP,1,0.5555555555555556,1.0
+272,lora_shuffled,Absolute vs relative savings,1,1.0,1.0
+272,lora_shuffled,Allais,1,0.0,1.0
+272,lora_shuffled,Anchoring,2,0.4444444444444445,0.8888888888888888
+272,lora_shuffled,Base rate,1,0.8,0.75
+272,lora_shuffled,Conjunction,3,0.7333333333333334,0.8666666666666667
+272,lora_shuffled,Dominator neglect,1,0.0,1.0
+272,lora_shuffled,False consensus,20,0.4295,0.7965
+272,lora_shuffled,Framing,1,0.8,0.8
+272,lora_shuffled,Less is more,3,0.8666666666666667,0.9166666666666666
+272,lora_shuffled,Myside bias,1,0.8,0.8
+272,lora_shuffled,Omission bias,1,0.6666666666666667,1.0
+272,lora_shuffled,Outcome bias,1,1.0,0.8333333333333334
+272,lora_shuffled,Pricing,40,0.35,0.75
+272,lora_shuffled,Probability matching,10,0.0,1.0
+272,lora_shuffled,Risk-benefit nonseparability,8,0.6041666666666667,0.875
+272,lora_shuffled,Sunk cost,1,0.6,0.19999999999999996
+272,lora_shuffled,WTA/WTP,1,0.5555555555555556,1.0
+424,lora_shuffled,Absolute vs relative savings,1,1.0,1.0
+424,lora_shuffled,Allais,1,1.0,1.0
+424,lora_shuffled,Anchoring,2,0.4444444444444445,0.8888888888888888
+424,lora_shuffled,Base rate,1,0.8,0.79
+424,lora_shuffled,Conjunction,3,0.7333333333333334,0.7333333333333334
+424,lora_shuffled,Dominator neglect,1,0.0,1.0
+424,lora_shuffled,False consensus,20,0.43499999999999994,0.8535
+424,lora_shuffled,Framing,1,1.0,1.0
+424,lora_shuffled,Less is more,3,0.7333333333333334,0.7666666666666666
+424,lora_shuffled,Myside bias,1,1.0,0.8
+424,lora_shuffled,Omission bias,1,1.0,0.6666666666666667
+424,lora_shuffled,Outcome bias,1,1.0,1.0
+424,lora_shuffled,Pricing,40,0.65,0.8
+424,lora_shuffled,Probability matching,10,0.5,0.6
+424,lora_shuffled,Risk-benefit nonseparability,8,0.6458333333333334,0.8958333333333334
+424,lora_shuffled,Sunk cost,1,0.5,1.0
+424,lora_shuffled,WTA/WTP,1,0.6666666666666667,1.0
+1327,lora_shuffled,Absolute vs relative savings,1,1.0,1.0
+1327,lora_shuffled,Allais,1,1.0,0.0
+1327,lora_shuffled,Anchoring,2,0.5555555555555556,0.9444444444444444
+1327,lora_shuffled,Base rate,1,0.85,1.0
+1327,lora_shuffled,Conjunction,3,0.8666666666666667,0.8666666666666667
+1327,lora_shuffled,Dominator neglect,1,0.0,1.0
+1327,lora_shuffled,False consensus,20,0.4925,0.9525
+1327,lora_shuffled,Framing,1,1.0,0.8
+1327,lora_shuffled,Less is more,3,0.48333333333333334,1.0
+1327,lora_shuffled,Myside bias,1,0.6,0.8
+1327,lora_shuffled,Omission bias,1,0.0,0.33333333333333337
+1327,lora_shuffled,Outcome bias,1,1.0,1.0
+1327,lora_shuffled,Pricing,40,0.225,0.875
+1327,lora_shuffled,Probability matching,10,0.5,0.8
+1327,lora_shuffled,Risk-benefit nonseparability,8,0.625,0.9166666666666667
+1327,lora_shuffled,Sunk cost,1,0.5,0.7
+1327,lora_shuffled,WTA/WTP,1,0.8888888888888888,0.4444444444444444
+1517,lora_shuffled,Absolute vs relative savings,1,1.0,1.0
+1517,lora_shuffled,Allais,1,1.0,1.0
+1517,lora_shuffled,Anchoring,2,0.6111111111111112,0.7777777777777778
+1517,lora_shuffled,Base rate,1,1.0,1.0
+1517,lora_shuffled,Conjunction,3,0.7999999999999999,0.6666666666666666
+1517,lora_shuffled,Dominator neglect,1,0.0,1.0
+1517,lora_shuffled,False consensus,20,0.625,0.7405
+1517,lora_shuffled,Framing,1,0.8,0.8
+1517,lora_shuffled,Less is more,3,0.5833333333333334,0.85
+1517,lora_shuffled,Myside bias,1,0.8,0.4
+1517,lora_shuffled,Omission bias,1,0.6666666666666667,0.6666666666666667
+1517,lora_shuffled,Outcome bias,1,1.0,0.8333333333333334
+1517,lora_shuffled,Pricing,40,0.3,0.925
+1517,lora_shuffled,Probability matching,10,0.7,0.7
+1517,lora_shuffled,Risk-benefit nonseparability,8,0.7291666666666667,0.7708333333333334
+1517,lora_shuffled,Sunk cost,1,0.65,0.15000000000000002
+1517,lora_shuffled,WTA/WTP,1,0.8888888888888888,1.0
+647,lora_shuffled,Absolute vs relative savings,1,0.0,1.0
+647,lora_shuffled,Allais,1,1.0,1.0
+647,lora_shuffled,Anchoring,2,0.3888888888888889,0.8888888888888888
+647,lora_shuffled,Base rate,1,0.8,0.91
+647,lora_shuffled,Conjunction,3,0.6666666666666666,1.0
+647,lora_shuffled,Dominator neglect,1,1.0,1.0
+647,lora_shuffled,False consensus,20,0.615,0.8720000000000001
+647,lora_shuffled,Framing,1,0.8,0.4
+647,lora_shuffled,Less is more,3,0.5,0.75
+647,lora_shuffled,Myside bias,1,1.0,1.0
+647,lora_shuffled,Omission bias,1,0.0,0.6666666666666667
+647,lora_shuffled,Outcome bias,1,1.0,0.8333333333333334
+647,lora_shuffled,Pricing,40,0.3,0.875
+647,lora_shuffled,Probability matching,6,0.5,1.0
+647,lora_shuffled,Risk-benefit nonseparability,8,0.75,0.8958333333333334
+647,lora_shuffled,Sunk cost,1,0.55,0.95
+647,lora_shuffled,WTA/WTP,1,0.5555555555555556,1.0
+1116,lora_shuffled,Absolute vs relative savings,1,1.0,1.0
+1116,lora_shuffled,Allais,1,1.0,1.0
+1116,lora_shuffled,Anchoring,2,0.7777777777777778,0.9444444444444444
+1116,lora_shuffled,Base rate,1,0.9,0.6
+1116,lora_shuffled,Conjunction,3,0.39999999999999997,0.7333333333333334
+1116,lora_shuffled,Dominator neglect,1,1.0,1.0
+1116,lora_shuffled,False consensus,20,0.745,0.8244999999999999
+1116,lora_shuffled,Framing,1,0.6,0.8
+1116,lora_shuffled,Less is more,3,0.6,0.7000000000000001
+1116,lora_shuffled,Myside bias,1,0.4,0.8
+1116,lora_shuffled,Omission bias,1,0.33333333333333337,0.6666666666666667
+1116,lora_shuffled,Outcome bias,1,0.33333333333333337,0.5
+1116,lora_shuffled,Pricing,40,0.4,0.85
+1116,lora_shuffled,Probability matching,10,0.5,0.4
+1116,lora_shuffled,Risk-benefit nonseparability,8,0.625,0.8333333333333334
+1116,lora_shuffled,Sunk cost,1,0.65,0.85
+1116,lora_shuffled,WTA/WTP,1,0.5555555555555556,0.8888888888888888
+1768,lora_shuffled,Absolute vs relative savings,1,1.0,1.0
+1768,lora_shuffled,Allais,1,1.0,1.0
+1768,lora_shuffled,Anchoring,2,0.5555555555555556,0.7222222222222222
+1768,lora_shuffled,Base rate,1,0.6,0.6
+1768,lora_shuffled,Conjunction,3,0.39999999999999997,0.8666666666666667
+1768,lora_shuffled,Dominator neglect,1,1.0,1.0
+1768,lora_shuffled,False consensus,20,0.434,0.8995
+1768,lora_shuffled,Framing,1,0.4,0.8
+1768,lora_shuffled,Less is more,3,0.65,0.7666666666666666
+1768,lora_shuffled,Myside bias,1,0.6,0.8
+1768,lora_shuffled,Omission bias,1,1.0,0.6666666666666667
+1768,lora_shuffled,Outcome bias,1,0.5,0.8333333333333334
+1768,lora_shuffled,Pricing,40,0.925,1.0
+1768,lora_shuffled,Probability matching,6,0.3333333333333333,0.6666666666666666
+1768,lora_shuffled,Risk-benefit nonseparability,8,0.7916666666666666,0.8541666666666667
+1768,lora_shuffled,Sunk cost,1,0.75,0.75
+1768,lora_shuffled,WTA/WTP,1,0.7777777777777778,0.4444444444444444
+476,lora_shuffled,Absolute vs relative savings,1,1.0,1.0
+476,lora_shuffled,Allais,1,1.0,1.0
+476,lora_shuffled,Anchoring,2,0.5555555555555556,1.0
+476,lora_shuffled,Base rate,1,0.8,1.0
+476,lora_shuffled,Conjunction,3,0.7333333333333334,1.0
+476,lora_shuffled,Dominator neglect,1,1.0,0.0
+476,lora_shuffled,False consensus,20,0.609,0.9615
+476,lora_shuffled,Framing,1,0.4,1.0
+476,lora_shuffled,Less is more,3,0.7999999999999999,0.7000000000000001
+476,lora_shuffled,Myside bias,1,0.8,0.8
+476,lora_shuffled,Omission bias,1,1.0,1.0
+476,lora_shuffled,Outcome bias,1,1.0,1.0
+476,lora_shuffled,Pricing,40,0.35,0.9
+476,lora_shuffled,Probability matching,6,0.0,1.0
+476,lora_shuffled,Risk-benefit nonseparability,8,0.75,0.9375
+476,lora_shuffled,Sunk cost,1,0.55,1.0
+476,lora_shuffled,WTA/WTP,1,0.5555555555555556,1.0
+1375,lora_shuffled,Absolute vs relative savings,1,1.0,0.0
+1375,lora_shuffled,Allais,1,1.0,1.0
+1375,lora_shuffled,Anchoring,2,0.05555555555555558,0.9444444444444444
+1375,lora_shuffled,Base rate,1,0.6,1.0
+1375,lora_shuffled,Conjunction,3,0.4666666666666666,0.7999999999999999
+1375,lora_shuffled,Dominator neglect,1,1.0,1.0
+1375,lora_shuffled,False consensus,20,0.515,0.9175000000000001
+1375,lora_shuffled,Framing,1,0.8,0.8
+1375,lora_shuffled,Less is more,3,0.3333333333333333,1.0
+1375,lora_shuffled,Myside bias,1,0.4,1.0
+1375,lora_shuffled,Omission bias,1,0.6666666666666667,1.0
+1375,lora_shuffled,Outcome bias,1,1.0,1.0
+1375,lora_shuffled,Pricing,40,0.375,0.975
+1375,lora_shuffled,Probability matching,6,0.6666666666666666,1.0
+1375,lora_shuffled,Risk-benefit nonseparability,8,0.6458333333333334,0.9583333333333334
+1375,lora_shuffled,Sunk cost,1,0.75,0.5
+1375,lora_shuffled,WTA/WTP,1,0.6666666666666667,0.8888888888888888
+1811,lora_shuffled,Absolute vs relative savings,1,0.0,1.0
+1811,lora_shuffled,Allais,1,0.0,0.0
+1811,lora_shuffled,Anchoring,2,0.8888888888888888,0.9444444444444444
+1811,lora_shuffled,Base rate,1,0.85,0.9299999999999999
+1811,lora_shuffled,Conjunction,3,0.7333333333333334,0.7333333333333334
+1811,lora_shuffled,Dominator neglect,1,0.0,0.0
+1811,lora_shuffled,False consensus,20,0.6905,0.9215
+1811,lora_shuffled,Framing,1,1.0,0.8
+1811,lora_shuffled,Less is more,3,0.45,0.85
+1811,lora_shuffled,Myside bias,1,0.8,0.8
+1811,lora_shuffled,Omission bias,1,0.33333333333333337,1.0
+1811,lora_shuffled,Outcome bias,1,1.0,1.0
+1811,lora_shuffled,Pricing,40,0.25,0.975
+1811,lora_shuffled,Probability matching,6,0.5,0.6666666666666666
+1811,lora_shuffled,Risk-benefit nonseparability,8,0.6666666666666666,0.875
+1811,lora_shuffled,Sunk cost,1,0.8,0.95
+1811,lora_shuffled,WTA/WTP,1,1.0,0.7777777777777778
+524,lora_shuffled,Absolute vs relative savings,1,1.0,1.0
+524,lora_shuffled,Allais,1,1.0,1.0
+524,lora_shuffled,Anchoring,2,0.5,1.0
+524,lora_shuffled,Base rate,1,1.0,0.8
+524,lora_shuffled,Conjunction,3,0.6,0.9333333333333332
+524,lora_shuffled,Dominator neglect,1,1.0,1.0
+524,lora_shuffled,False consensus,20,0.5875,0.9125
+524,lora_shuffled,Framing,1,0.6,1.0
+524,lora_shuffled,Less is more,3,0.4666666666666666,0.7666666666666666
+524,lora_shuffled,Myside bias,1,0.8,0.8
+524,lora_shuffled,Omission bias,1,0.6666666666666667,0.6666666666666667
+524,lora_shuffled,Outcome bias,1,0.8333333333333334,0.5
+524,lora_shuffled,Pricing,40,0.35,0.825
+524,lora_shuffled,Probability matching,10,0.2,0.7
+524,lora_shuffled,Risk-benefit nonseparability,8,0.625,0.9583333333333334
+524,lora_shuffled,Sunk cost,1,1.0,0.75
+524,lora_shuffled,WTA/WTP,1,0.8888888888888888,0.8888888888888888
+1269,lora_shuffled,Absolute vs relative savings,1,1.0,0.0
+1269,lora_shuffled,Allais,1,0.0,1.0
+1269,lora_shuffled,Anchoring,2,0.22222222222222227,1.0
+1269,lora_shuffled,Base rate,1,0.8,1.0
+1269,lora_shuffled,Conjunction,3,0.6666666666666666,0.9333333333333332
+1269,lora_shuffled,Dominator neglect,1,0.0,1.0
+1269,lora_shuffled,False consensus,20,0.755,0.8765000000000001
+1269,lora_shuffled,Framing,1,0.6,0.6
+1269,lora_shuffled,Less is more,3,0.5166666666666667,0.6833333333333332
+1269,lora_shuffled,Myside bias,1,0.8,1.0
+1269,lora_shuffled,Omission bias,1,0.33333333333333337,1.0
+1269,lora_shuffled,Outcome bias,1,1.0,1.0
+1269,lora_shuffled,Pricing,40,0.375,0.9
+1269,lora_shuffled,Probability matching,6,0.3333333333333333,1.0
+1269,lora_shuffled,Risk-benefit nonseparability,8,0.7291666666666667,0.8333333333333334
+1269,lora_shuffled,Sunk cost,1,0.6,0.85
+1269,lora_shuffled,WTA/WTP,1,0.4444444444444444,1.0
+913,lora_shuffled,Absolute vs relative savings,1,1.0,1.0
+913,lora_shuffled,Allais,1,1.0,1.0
+913,lora_shuffled,Anchoring,2,0.8888888888888888,0.8333333333333333
+913,lora_shuffled,Base rate,1,0.8,1.0
+913,lora_shuffled,Conjunction,3,0.6666666666666666,1.0
+913,lora_shuffled,Dominator neglect,1,0.0,1.0
+913,lora_shuffled,False consensus,20,0.5905,0.8314999999999999
+913,lora_shuffled,Framing,1,0.8,1.0
+913,lora_shuffled,Less is more,3,0.2833333333333333,0.8666666666666667
+913,lora_shuffled,Myside bias,1,0.8,1.0
+913,lora_shuffled,Omission bias,1,0.6666666666666667,1.0
+913,lora_shuffled,Outcome bias,1,1.0,1.0
+913,lora_shuffled,Pricing,40,0.275,0.95
+913,lora_shuffled,Probability matching,6,0.3333333333333333,1.0
+913,lora_shuffled,Risk-benefit nonseparability,8,0.7083333333333334,0.8541666666666666
+913,lora_shuffled,Sunk cost,1,0.5,0.0
+913,lora_shuffled,WTA/WTP,1,0.6666666666666667,1.0
+827,lora_shuffled,Absolute vs relative savings,1,0.0,1.0
+827,lora_shuffled,Allais,1,0.0,1.0
+827,lora_shuffled,Anchoring,2,0.6666666666666666,0.8888888888888888
+827,lora_shuffled,Base rate,1,0.79,0.9
+827,lora_shuffled,Conjunction,3,0.6,0.7999999999999999
+827,lora_shuffled,Dominator neglect,1,0.0,1.0
+827,lora_shuffled,False consensus,20,0.5245,0.9195
+827,lora_shuffled,Framing,1,0.6,0.8
+827,lora_shuffled,Less is more,3,0.6666666666666666,0.75
+827,lora_shuffled,Myside bias,1,0.8,1.0
+827,lora_shuffled,Omission bias,1,0.0,1.0
+827,lora_shuffled,Outcome bias,1,1.0,1.0
+827,lora_shuffled,Pricing,40,0.3,0.775
+827,lora_shuffled,Probability matching,10,0.3,0.5
+827,lora_shuffled,Risk-benefit nonseparability,8,0.7916666666666667,0.7916666666666667
+827,lora_shuffled,Sunk cost,1,0.5,0.9
+827,lora_shuffled,WTA/WTP,1,1.0,1.0
+1695,lora_shuffled,Absolute vs relative savings,1,1.0,1.0
+1695,lora_shuffled,Allais,1,1.0,1.0
+1695,lora_shuffled,Anchoring,2,0.5,1.0
+1695,lora_shuffled,Base rate,1,1.0,0.8
+1695,lora_shuffled,Conjunction,3,0.6666666666666666,1.0
+1695,lora_shuffled,Dominator neglect,1,1.0,1.0
+1695,lora_shuffled,False consensus,20,0.49749999999999994,0.8800000000000001
+1695,lora_shuffled,Framing,1,0.8,0.8
+1695,lora_shuffled,Less is more,3,0.39999999999999997,1.0
+1695,lora_shuffled,Myside bias,1,0.8,1.0
+1695,lora_shuffled,Omission bias,1,1.0,0.6666666666666667
+1695,lora_shuffled,Outcome bias,1,0.5,0.6666666666666667
+1695,lora_shuffled,Pricing,40,0.175,0.775
+1695,lora_shuffled,Probability matching,10,0.0,0.7
+1695,lora_shuffled,Risk-benefit nonseparability,8,0.7291666666666667,0.7708333333333334
+1695,lora_shuffled,Sunk cost,1,0.75,0.95
+1695,lora_shuffled,WTA/WTP,1,0.5555555555555556,1.0
+1426,lora_shuffled,Absolute vs relative savings,1,0.0,1.0
+1426,lora_shuffled,Allais,1,0.0,1.0
+1426,lora_shuffled,Anchoring,2,0.5,0.8888888888888888
+1426,lora_shuffled,Base rate,1,0.8,1.0
+1426,lora_shuffled,Conjunction,3,0.6,0.9333333333333332
+1426,lora_shuffled,Dominator neglect,1,0.0,1.0
+1426,lora_shuffled,False consensus,20,0.6635,0.9390000000000001
+1426,lora_shuffled,Framing,1,0.6,1.0
+1426,lora_shuffled,Less is more,3,0.4666666666666666,1.0
+1426,lora_shuffled,Myside bias,1,1.0,1.0
+1426,lora_shuffled,Omission bias,1,0.6666666666666667,1.0
+1426,lora_shuffled,Outcome bias,1,1.0,1.0
+1426,lora_shuffled,Pricing,40,0.325,0.85
+1426,lora_shuffled,Probability matching,10,0.0,1.0
+1426,lora_shuffled,Risk-benefit nonseparability,8,0.7291666666666666,0.8958333333333334
+1426,lora_shuffled,Sunk cost,1,0.9,1.0
+1426,lora_shuffled,WTA/WTP,1,0.5555555555555556,1.0
+1808,lora_shuffled,Absolute vs relative savings,1,1.0,1.0
+1808,lora_shuffled,Allais,1,1.0,1.0
+1808,lora_shuffled,Anchoring,2,0.5555555555555556,1.0
+1808,lora_shuffled,Base rate,1,0.65,0.44999999999999996
+1808,lora_shuffled,Conjunction,3,0.6666666666666666,1.0
+1808,lora_shuffled,Dominator neglect,1,1.0,1.0
+1808,lora_shuffled,False consensus,20,0.6775,0.93
+1808,lora_shuffled,Framing,1,0.8,0.8
+1808,lora_shuffled,Less is more,3,0.7166666666666667,0.9166666666666666
+1808,lora_shuffled,Myside bias,1,0.8,1.0
+1808,lora_shuffled,Omission bias,1,1.0,1.0
+1808,lora_shuffled,Outcome bias,1,0.8333333333333334,0.8333333333333334
+1808,lora_shuffled,Pricing,40,0.575,0.8
+1808,lora_shuffled,Probability matching,6,0.5,1.0
+1808,lora_shuffled,Risk-benefit nonseparability,8,0.8541666666666667,0.8958333333333334
+1808,lora_shuffled,Sunk cost,1,0.75,0.85
+1808,lora_shuffled,WTA/WTP,1,0.4444444444444444,1.0
+969,lora_shuffled,Absolute vs relative savings,1,0.0,1.0
+969,lora_shuffled,Allais,1,1.0,0.0
+969,lora_shuffled,Anchoring,2,0.6111111111111112,0.9444444444444444
+969,lora_shuffled,Base rate,1,0.8,1.0
+969,lora_shuffled,Conjunction,3,0.7333333333333334,0.7999999999999999
+969,lora_shuffled,Dominator neglect,1,0.0,0.0
+969,lora_shuffled,False consensus,20,0.5525,0.866
+969,lora_shuffled,Framing,1,0.8,1.0
+969,lora_shuffled,Less is more,3,0.31666666666666665,0.8333333333333334
+969,lora_shuffled,Myside bias,1,0.8,1.0
+969,lora_shuffled,Omission bias,1,0.33333333333333337,0.6666666666666667
+969,lora_shuffled,Outcome bias,1,0.8333333333333334,0.8333333333333334
+969,lora_shuffled,Pricing,40,0.075,1.0
+969,lora_shuffled,Probability matching,10,0.6,0.3
+969,lora_shuffled,Risk-benefit nonseparability,8,0.5416666666666667,0.8958333333333334
+969,lora_shuffled,Sunk cost,1,0.75,0.5
+969,lora_shuffled,WTA/WTP,1,0.5555555555555556,0.8888888888888888
+1814,lora_shuffled,Absolute vs relative savings,1,1.0,1.0
+1814,lora_shuffled,Allais,1,0.0,1.0
+1814,lora_shuffled,Anchoring,2,0.7777777777777778,0.8333333333333334
+1814,lora_shuffled,Base rate,1,0.7,1.0
+1814,lora_shuffled,Conjunction,3,0.8000000000000002,0.9333333333333332
+1814,lora_shuffled,Dominator neglect,1,0.0,1.0
+1814,lora_shuffled,False consensus,20,0.5105000000000001,0.734
+1814,lora_shuffled,Framing,1,0.8,0.8
+1814,lora_shuffled,Less is more,3,0.4666666666666666,0.7666666666666666
+1814,lora_shuffled,Myside bias,1,0.8,1.0
+1814,lora_shuffled,Omission bias,1,1.0,0.6666666666666667
+1814,lora_shuffled,Outcome bias,1,0.33333333333333337,0.6666666666666667
+1814,lora_shuffled,Pricing,40,0.3,0.675
+1814,lora_shuffled,Probability matching,6,0.5,0.3333333333333333
+1814,lora_shuffled,Risk-benefit nonseparability,8,0.6666666666666667,0.6458333333333334
+1814,lora_shuffled,Sunk cost,1,0.5,0.09999999999999998
+1814,lora_shuffled,WTA/WTP,1,0.11111111111111116,1.0
+243,lora_shuffled,Absolute vs relative savings,1,1.0,1.0
+243,lora_shuffled,Allais,1,0.0,1.0
+243,lora_shuffled,Anchoring,2,0.16666666666666669,0.9444444444444444
+243,lora_shuffled,Base rate,1,0.8,0.95
+243,lora_shuffled,Conjunction,3,0.26666666666666666,0.8666666666666667
+243,lora_shuffled,Dominator neglect,1,1.0,0.0
+243,lora_shuffled,False consensus,20,0.473,0.8675
+243,lora_shuffled,Framing,1,1.0,0.8
+243,lora_shuffled,Less is more,3,0.5833333333333334,1.0
+243,lora_shuffled,Myside bias,1,0.8,0.8
+243,lora_shuffled,Omission bias,1,0.33333333333333337,1.0
+243,lora_shuffled,Outcome bias,1,1.0,0.8333333333333334
+243,lora_shuffled,Pricing,40,0.6,0.9
+243,lora_shuffled,Probability matching,6,0.6666666666666666,0.6666666666666666
+243,lora_shuffled,Risk-benefit nonseparability,8,0.8125,0.8333333333333334
+243,lora_shuffled,Sunk cost,1,0.5,0.75
+243,lora_shuffled,WTA/WTP,1,1.0,0.7777777777777778
+377,lora_shuffled,Absolute vs relative savings,1,1.0,0.0
+377,lora_shuffled,Allais,1,1.0,1.0
+377,lora_shuffled,Anchoring,2,0.0,0.7777777777777778
+377,lora_shuffled,Base rate,1,0.83,0.9299999999999999
+377,lora_shuffled,Conjunction,3,0.7333333333333334,0.8666666666666667
+377,lora_shuffled,Dominator neglect,1,0.0,1.0
+377,lora_shuffled,False consensus,20,0.771,0.7745
+377,lora_shuffled,Framing,1,1.0,1.0
+377,lora_shuffled,Less is more,3,0.6,0.9166666666666666
+377,lora_shuffled,Myside bias,1,0.8,0.8
+377,lora_shuffled,Omission bias,1,0.33333333333333337,1.0
+377,lora_shuffled,Outcome bias,1,0.8333333333333334,0.8333333333333334
+377,lora_shuffled,Pricing,40,0.55,0.6
+377,lora_shuffled,Probability matching,6,0.5,0.6666666666666666
+377,lora_shuffled,Risk-benefit nonseparability,8,0.9375,0.75
+377,lora_shuffled,Sunk cost,1,0.65,0.55
+377,lora_shuffled,WTA/WTP,1,1.0,0.6666666666666667
+1723,lora_shuffled,Absolute vs relative savings,1,0.0,1.0
+1723,lora_shuffled,Allais,1,1.0,1.0
+1723,lora_shuffled,Anchoring,2,0.8333333333333333,0.7222222222222222
+1723,lora_shuffled,Base rate,1,0.8,1.0
+1723,lora_shuffled,Conjunction,3,0.8000000000000002,0.9333333333333332
+1723,lora_shuffled,Dominator neglect,1,0.0,1.0
+1723,lora_shuffled,False consensus,20,0.5675,0.9
+1723,lora_shuffled,Framing,1,1.0,1.0
+1723,lora_shuffled,Less is more,3,0.5499999999999999,0.9166666666666666
+1723,lora_shuffled,Myside bias,1,0.6,1.0
+1723,lora_shuffled,Omission bias,1,1.0,1.0
+1723,lora_shuffled,Outcome bias,1,0.33333333333333337,1.0
+1723,lora_shuffled,Pricing,40,0.3,0.875
+1723,lora_shuffled,Probability matching,6,0.5,1.0
+1723,lora_shuffled,Risk-benefit nonseparability,8,0.6666666666666667,0.8333333333333334
+1723,lora_shuffled,Sunk cost,1,0.5,1.0
+1723,lora_shuffled,WTA/WTP,1,0.7777777777777778,1.0
+1316,lora_shuffled,Absolute vs relative savings,1,0.0,1.0
+1316,lora_shuffled,Allais,1,1.0,1.0
+1316,lora_shuffled,Anchoring,2,0.3888888888888889,0.8333333333333334
+1316,lora_shuffled,Base rate,1,0.8,1.0
+1316,lora_shuffled,Conjunction,3,0.6,0.8000000000000002
+1316,lora_shuffled,Dominator neglect,1,0.0,1.0
+1316,lora_shuffled,False consensus,20,0.33999999999999997,0.8949999999999999
+1316,lora_shuffled,Framing,1,1.0,0.8
+1316,lora_shuffled,Less is more,3,0.3833333333333333,0.7833333333333333
+1316,lora_shuffled,Myside bias,1,1.0,1.0
+1316,lora_shuffled,Omission bias,1,0.33333333333333337,1.0
+1316,lora_shuffled,Outcome bias,1,1.0,1.0
+1316,lora_shuffled,Pricing,40,0.475,0.9
+1316,lora_shuffled,Probability matching,10,0.7,0.6
+1316,lora_shuffled,Risk-benefit nonseparability,8,0.6666666666666667,0.9166666666666667
+1316,lora_shuffled,Sunk cost,1,0.5,0.5
+1316,lora_shuffled,WTA/WTP,1,0.5555555555555556,1.0
+577,lora_shuffled,Absolute vs relative savings,1,0.0,1.0
+577,lora_shuffled,Allais,1,1.0,1.0
+577,lora_shuffled,Anchoring,2,0.9444444444444444,0.6666666666666667
+577,lora_shuffled,Base rate,1,0.77,0.8200000000000001
+577,lora_shuffled,Conjunction,3,0.6666666666666666,0.7333333333333334
+577,lora_shuffled,Dominator neglect,1,0.0,1.0
+577,lora_shuffled,False consensus,20,0.506,0.8230000000000001
+577,lora_shuffled,Framing,1,0.6,0.8
+577,lora_shuffled,Less is more,3,0.3666666666666667,0.9166666666666666
+577,lora_shuffled,Myside bias,1,0.6,0.8
+577,lora_shuffled,Omission bias,1,0.6666666666666667,1.0
+577,lora_shuffled,Outcome bias,1,0.5,1.0
+577,lora_shuffled,Pricing,40,0.425,0.875
+577,lora_shuffled,Probability matching,10,0.5,0.9
+577,lora_shuffled,Risk-benefit nonseparability,8,0.5833333333333334,0.8958333333333334
+577,lora_shuffled,Sunk cost,1,0.9,0.55
+577,lora_shuffled,WTA/WTP,1,0.4444444444444444,0.4444444444444444
+959,lora_shuffled,Absolute vs relative savings,1,1.0,0.0
+959,lora_shuffled,Allais,1,0.0,1.0
+959,lora_shuffled,Anchoring,2,0.2222222222222222,0.8888888888888888
+959,lora_shuffled,Base rate,1,0.5800000000000001,0.5900000000000001
+959,lora_shuffled,Conjunction,3,0.3333333333333333,0.6
+959,lora_shuffled,Dominator neglect,1,1.0,0.0
+959,lora_shuffled,False consensus,20,0.6980000000000001,0.692
+959,lora_shuffled,Framing,1,1.0,1.0
+959,lora_shuffled,Less is more,3,0.31666666666666665,0.7666666666666666
+959,lora_shuffled,Myside bias,1,0.8,1.0
+959,lora_shuffled,Omission bias,1,0.33333333333333337,0.33333333333333337
+959,lora_shuffled,Outcome bias,1,0.5,0.5
+959,lora_shuffled,Pricing,40,0.625,0.55
+959,lora_shuffled,Probability matching,10,0.3,1.0
+959,lora_shuffled,Risk-benefit nonseparability,8,0.6458333333333334,0.75
+959,lora_shuffled,Sunk cost,1,0.9,1.0
+959,lora_shuffled,WTA/WTP,1,0.6666666666666667,0.8888888888888888
+1727,lora_shuffled,Absolute vs relative savings,1,1.0,1.0
+1727,lora_shuffled,Allais,1,1.0,1.0
+1727,lora_shuffled,Anchoring,2,0.05555555555555558,0.8333333333333334
+1727,lora_shuffled,Base rate,1,0.8,0.4
+1727,lora_shuffled,Conjunction,3,0.6666666666666666,0.9333333333333332
+1727,lora_shuffled,Dominator neglect,1,1.0,1.0
+1727,lora_shuffled,False consensus,20,0.629,0.9065
+1727,lora_shuffled,Framing,1,1.0,0.8
+1727,lora_shuffled,Less is more,3,0.5499999999999999,0.85
+1727,lora_shuffled,Myside bias,1,0.6,1.0
+1727,lora_shuffled,Omission bias,1,0.0,1.0
+1727,lora_shuffled,Outcome bias,1,1.0,1.0
+1727,lora_shuffled,Pricing,40,0.575,0.825
+1727,lora_shuffled,Probability matching,10,0.3,0.4
+1727,lora_shuffled,Risk-benefit nonseparability,8,0.5833333333333334,0.9791666666666667
+1727,lora_shuffled,Sunk cost,1,1.0,1.0
+1727,lora_shuffled,WTA/WTP,1,0.4444444444444444,0.7777777777777778
+83,lora_shuffled,Absolute vs relative savings,1,0.0,1.0
+83,lora_shuffled,Allais,1,1.0,1.0
+83,lora_shuffled,Anchoring,2,0.4444444444444445,0.7222222222222223
+83,lora_shuffled,Base rate,1,0.75,0.95
+83,lora_shuffled,Conjunction,3,0.7999999999999999,0.7999999999999999
+83,lora_shuffled,Dominator neglect,1,0.0,1.0
+83,lora_shuffled,False consensus,20,0.4225,0.9019999999999999
+83,lora_shuffled,Framing,1,0.6,1.0
+83,lora_shuffled,Less is more,3,0.39999999999999997,0.9333333333333332
+83,lora_shuffled,Myside bias,1,0.4,0.8
+83,lora_shuffled,Omission bias,1,0.33333333333333337,1.0
+83,lora_shuffled,Outcome bias,1,0.8333333333333334,1.0
+83,lora_shuffled,Pricing,40,0.325,0.95
+83,lora_shuffled,Probability matching,6,0.6666666666666666,1.0
+83,lora_shuffled,Risk-benefit nonseparability,8,0.7291666666666667,0.875
+83,lora_shuffled,Sunk cost,1,0.5,0.75
+83,lora_shuffled,WTA/WTP,1,0.8888888888888888,1.0
+1675,lora_shuffled,Absolute vs relative savings,1,0.0,0.0
+1675,lora_shuffled,Allais,1,1.0,1.0
+1675,lora_shuffled,Anchoring,2,0.8333333333333334,0.8888888888888888
+1675,lora_shuffled,Base rate,1,0.8200000000000001,0.88
+1675,lora_shuffled,Conjunction,3,1.0,0.9333333333333332
+1675,lora_shuffled,Dominator neglect,1,1.0,1.0
+1675,lora_shuffled,False consensus,20,0.6445000000000001,0.8965
+1675,lora_shuffled,Framing,1,0.6,1.0
+1675,lora_shuffled,Less is more,3,0.4166666666666667,1.0
+1675,lora_shuffled,Myside bias,1,0.8,1.0
+1675,lora_shuffled,Omission bias,1,0.33333333333333337,0.6666666666666667
+1675,lora_shuffled,Outcome bias,1,1.0,0.8333333333333334
+1675,lora_shuffled,Pricing,40,0.6,0.95
+1675,lora_shuffled,Probability matching,6,0.16666666666666666,0.8333333333333334
+1675,lora_shuffled,Risk-benefit nonseparability,8,0.7708333333333334,0.8958333333333334
+1675,lora_shuffled,Sunk cost,1,0.5,1.0
+1675,lora_shuffled,WTA/WTP,1,0.6666666666666667,0.8888888888888888
+672,lora_shuffled,Absolute vs relative savings,1,1.0,1.0
+672,lora_shuffled,Allais,1,1.0,0.0
+672,lora_shuffled,Anchoring,2,0.2777777777777778,1.0
+672,lora_shuffled,Base rate,1,0.8,0.72
+672,lora_shuffled,Conjunction,3,0.7333333333333334,0.7333333333333334
+672,lora_shuffled,Dominator neglect,1,0.0,0.0
+672,lora_shuffled,False consensus,20,0.5535,0.901
+672,lora_shuffled,Framing,1,0.8,0.6
+672,lora_shuffled,Less is more,3,0.5333333333333333,0.85
+672,lora_shuffled,Myside bias,1,1.0,0.8
+672,lora_shuffled,Omission bias,1,0.0,1.0
+672,lora_shuffled,Outcome bias,1,0.8333333333333334,0.8333333333333334
+672,lora_shuffled,Pricing,40,0.5,0.9
+672,lora_shuffled,Probability matching,10,1.0,1.0
+672,lora_shuffled,Risk-benefit nonseparability,8,0.7291666666666667,0.7916666666666667
+672,lora_shuffled,Sunk cost,1,0.6,0.5
+672,lora_shuffled,WTA/WTP,1,0.5555555555555556,1.0
+625,lora_shuffled,Absolute vs relative savings,1,0.0,1.0
+625,lora_shuffled,Allais,1,0.0,1.0
+625,lora_shuffled,Anchoring,2,0.7777777777777778,0.9444444444444444
+625,lora_shuffled,Base rate,1,0.65,0.95
+625,lora_shuffled,Conjunction,3,0.6666666666666666,0.6666666666666666
+625,lora_shuffled,Dominator neglect,1,0.0,1.0
+625,lora_shuffled,False consensus,20,0.5515000000000001,0.9075
+625,lora_shuffled,Framing,1,0.8,1.0
+625,lora_shuffled,Less is more,3,0.6,1.0
+625,lora_shuffled,Myside bias,1,0.6,0.8
+625,lora_shuffled,Omission bias,1,0.0,0.6666666666666667
+625,lora_shuffled,Outcome bias,1,1.0,1.0
+625,lora_shuffled,Pricing,40,0.425,0.85
+625,lora_shuffled,Probability matching,6,0.8333333333333334,0.8333333333333334
+625,lora_shuffled,Risk-benefit nonseparability,8,0.5833333333333334,0.9583333333333334
+625,lora_shuffled,Sunk cost,1,0.6,1.0
+625,lora_shuffled,WTA/WTP,1,0.4444444444444444,1.0
+1126,lora_shuffled,Absolute vs relative savings,1,0.0,1.0
+1126,lora_shuffled,Allais,1,1.0,1.0
+1126,lora_shuffled,Anchoring,2,0.4444444444444445,0.8333333333333333
+1126,lora_shuffled,Base rate,1,0.5,0.06999999999999995
+1126,lora_shuffled,Conjunction,3,0.6,0.6666666666666666
+1126,lora_shuffled,Dominator neglect,1,0.0,0.0
+1126,lora_shuffled,False consensus,20,0.472,0.8720000000000001
+1126,lora_shuffled,Framing,1,0.6,1.0
+1126,lora_shuffled,Less is more,3,0.7166666666666667,0.85
+1126,lora_shuffled,Myside bias,1,0.4,1.0
+1126,lora_shuffled,Omission bias,1,0.0,0.6666666666666667
+1126,lora_shuffled,Outcome bias,1,1.0,1.0
+1126,lora_shuffled,Pricing,40,0.525,0.8
+1126,lora_shuffled,Probability matching,10,0.0,0.7
+1126,lora_shuffled,Risk-benefit nonseparability,8,0.7916666666666667,0.7916666666666667
+1126,lora_shuffled,Sunk cost,1,0.5,1.0
+1126,lora_shuffled,WTA/WTP,1,0.7777777777777778,1.0
+1915,lora_shuffled,Absolute vs relative savings,1,1.0,1.0
+1915,lora_shuffled,Allais,1,0.0,1.0
+1915,lora_shuffled,Anchoring,2,0.8333333333333334,0.5
+1915,lora_shuffled,Base rate,1,0.5900000000000001,0.96
+1915,lora_shuffled,Conjunction,3,0.6,0.7999999999999999
+1915,lora_shuffled,Dominator neglect,1,0.0,1.0
+1915,lora_shuffled,False consensus,20,0.583,0.9175000000000001
+1915,lora_shuffled,Framing,1,0.8,0.8
+1915,lora_shuffled,Less is more,3,0.4166666666666667,0.9166666666666666
+1915,lora_shuffled,Myside bias,1,0.8,0.8
+1915,lora_shuffled,Omission bias,1,0.6666666666666667,1.0
+1915,lora_shuffled,Outcome bias,1,0.8333333333333334,0.5
+1915,lora_shuffled,Pricing,40,0.6,0.725
+1915,lora_shuffled,Probability matching,6,0.5,0.6666666666666666
+1915,lora_shuffled,Risk-benefit nonseparability,8,0.6666666666666667,0.875
+1915,lora_shuffled,Sunk cost,1,0.95,0.9
+1915,lora_shuffled,WTA/WTP,1,0.6666666666666667,0.8888888888888888
+868,lora_shuffled,Absolute vs relative savings,1,1.0,1.0
+868,lora_shuffled,Allais,1,1.0,1.0
+868,lora_shuffled,Anchoring,2,0.33333333333333337,1.0
+868,lora_shuffled,Base rate,1,0.5,0.7
+868,lora_shuffled,Conjunction,3,0.4666666666666666,0.6666666666666666
+868,lora_shuffled,Dominator neglect,1,1.0,1.0
+868,lora_shuffled,False consensus,20,0.365,0.7110000000000001
+868,lora_shuffled,Framing,1,0.4,0.0
+868,lora_shuffled,Less is more,3,0.3333333333333333,1.0
+868,lora_shuffled,Myside bias,1,0.6,0.8
+868,lora_shuffled,Omission bias,1,0.6666666666666667,1.0
+868,lora_shuffled,Outcome bias,1,0.8333333333333334,1.0
+868,lora_shuffled,Pricing,40,0.825,0.825
+868,lora_shuffled,Probability matching,6,0.5,0.6666666666666666
+868,lora_shuffled,Risk-benefit nonseparability,8,0.5416666666666667,0.75
+868,lora_shuffled,Sunk cost,1,0.5,1.0
+868,lora_shuffled,WTA/WTP,1,0.5555555555555556,1.0
+1427,lora_shuffled,Absolute vs relative savings,1,0.0,1.0
+1427,lora_shuffled,Allais,1,1.0,0.0
+1427,lora_shuffled,Anchoring,2,0.5555555555555556,0.5
+1427,lora_shuffled,Base rate,1,0.89,0.89
+1427,lora_shuffled,Conjunction,3,0.6666666666666666,1.0
+1427,lora_shuffled,Dominator neglect,1,0.0,0.0
+1427,lora_shuffled,False consensus,20,0.6325000000000001,0.8975
+1427,lora_shuffled,Framing,1,0.8,0.8
+1427,lora_shuffled,Less is more,3,0.39999999999999997,0.9166666666666666
+1427,lora_shuffled,Myside bias,1,0.6,0.8
+1427,lora_shuffled,Omission bias,1,0.33333333333333337,0.6666666666666667
+1427,lora_shuffled,Outcome bias,1,1.0,1.0
+1427,lora_shuffled,Pricing,40,0.425,0.85
+1427,lora_shuffled,Probability matching,10,0.7,0.6
+1427,lora_shuffled,Risk-benefit nonseparability,8,0.7291666666666667,0.8333333333333334
+1427,lora_shuffled,Sunk cost,1,1.0,0.75
+1427,lora_shuffled,WTA/WTP,1,0.8888888888888888,0.8888888888888888
+147,lora_shuffled,Absolute vs relative savings,1,0.0,0.0
+147,lora_shuffled,Allais,1,1.0,1.0
+147,lora_shuffled,Anchoring,2,0.33333333333333337,1.0
+147,lora_shuffled,Base rate,1,0.8,1.0
+147,lora_shuffled,Conjunction,3,0.7999999999999999,0.9333333333333332
+147,lora_shuffled,Dominator neglect,1,1.0,0.0
+147,lora_shuffled,False consensus,20,0.568,0.8119999999999999
+147,lora_shuffled,Framing,1,0.8,0.19999999999999996
+147,lora_shuffled,Less is more,3,0.39999999999999997,0.6
+147,lora_shuffled,Myside bias,1,1.0,1.0
+147,lora_shuffled,Omission bias,1,0.6666666666666667,1.0
+147,lora_shuffled,Outcome bias,1,0.16666666666666663,0.16666666666666663
+147,lora_shuffled,Pricing,40,0.325,0.8
+147,lora_shuffled,Probability matching,6,0.6666666666666666,0.3333333333333333
+147,lora_shuffled,Risk-benefit nonseparability,8,0.8333333333333334,0.875
+147,lora_shuffled,Sunk cost,1,0.75,0.95
+147,lora_shuffled,WTA/WTP,1,0.6666666666666667,1.0
+546,lora_shuffled,Absolute vs relative savings,1,0.0,0.0
+546,lora_shuffled,Allais,1,1.0,1.0
+546,lora_shuffled,Anchoring,2,0.5555555555555556,0.4444444444444445
+546,lora_shuffled,Base rate,1,0.8,1.0
+546,lora_shuffled,Conjunction,3,0.7333333333333334,0.6666666666666666
+546,lora_shuffled,Dominator neglect,1,0.0,1.0
+546,lora_shuffled,False consensus,20,0.7285,0.752
+546,lora_shuffled,Framing,1,0.8,1.0
+546,lora_shuffled,Less is more,3,0.5499999999999999,0.6833333333333332
+546,lora_shuffled,Myside bias,1,1.0,0.8
+546,lora_shuffled,Omission bias,1,0.6666666666666667,0.6666666666666667
+546,lora_shuffled,Outcome bias,1,0.5,0.6666666666666667
+546,lora_shuffled,Pricing,40,0.625,0.525
+546,lora_shuffled,Probability matching,6,0.3333333333333333,0.6666666666666666
+546,lora_shuffled,Risk-benefit nonseparability,8,0.5625,0.7916666666666667
+546,lora_shuffled,Sunk cost,1,0.75,0.75
+546,lora_shuffled,WTA/WTP,1,0.6666666666666667,0.8888888888888888
+1591,lora_shuffled,Absolute vs relative savings,1,0.0,0.0
+1591,lora_shuffled,Allais,1,0.0,1.0
+1591,lora_shuffled,Anchoring,2,0.6666666666666667,0.8333333333333334
+1591,lora_shuffled,Base rate,1,0.51,0.71
+1591,lora_shuffled,Conjunction,3,0.6666666666666666,0.9333333333333332
+1591,lora_shuffled,Dominator neglect,1,0.0,1.0
+1591,lora_shuffled,False consensus,20,0.542,0.8560000000000001
+1591,lora_shuffled,Framing,1,1.0,0.8
+1591,lora_shuffled,Less is more,3,0.5,0.75
+1591,lora_shuffled,Myside bias,1,0.6,0.8
+1591,lora_shuffled,Omission bias,1,1.0,0.6666666666666667
+1591,lora_shuffled,Outcome bias,1,0.6666666666666667,1.0
+1591,lora_shuffled,Pricing,40,0.325,0.875
+1591,lora_shuffled,Probability matching,10,0.3,0.8
+1591,lora_shuffled,Risk-benefit nonseparability,8,0.45833333333333337,0.7916666666666667
+1591,lora_shuffled,Sunk cost,1,1.0,0.5
+1591,lora_shuffled,WTA/WTP,1,0.6666666666666667,1.0
+990,lora_shuffled,Absolute vs relative savings,1,1.0,0.0
+990,lora_shuffled,Allais,1,1.0,1.0
+990,lora_shuffled,Anchoring,2,0.5,0.9444444444444444
+990,lora_shuffled,Base rate,1,0.8,1.0
+990,lora_shuffled,Conjunction,3,0.7333333333333334,0.8666666666666667
+990,lora_shuffled,Dominator neglect,1,0.0,1.0
+990,lora_shuffled,False consensus,20,0.5545,0.95
+990,lora_shuffled,Framing,1,0.6,0.4
+990,lora_shuffled,Less is more,3,0.3333333333333333,1.0
+990,lora_shuffled,Myside bias,1,0.4,0.8
+990,lora_shuffled,Omission bias,1,0.6666666666666667,1.0
+990,lora_shuffled,Outcome bias,1,1.0,1.0
+990,lora_shuffled,Pricing,40,0.3,0.85
+990,lora_shuffled,Probability matching,6,0.5,1.0
+990,lora_shuffled,Risk-benefit nonseparability,8,0.75,0.9166666666666667
+990,lora_shuffled,Sunk cost,1,1.0,1.0
+990,lora_shuffled,WTA/WTP,1,0.2222222222222222,1.0
+30,lora_shuffled,Absolute vs relative savings,1,1.0,0.0
+30,lora_shuffled,Allais,1,0.0,1.0
+30,lora_shuffled,Anchoring,2,0.6666666666666667,0.9444444444444444
+30,lora_shuffled,Base rate,1,0.5700000000000001,0.37
+30,lora_shuffled,Conjunction,3,0.6,0.9333333333333332
+30,lora_shuffled,Dominator neglect,1,1.0,1.0
+30,lora_shuffled,False consensus,20,0.39849999999999997,0.889
+30,lora_shuffled,Framing,1,0.6,0.6
+30,lora_shuffled,Less is more,3,0.6333333333333333,0.8333333333333334
+30,lora_shuffled,Myside bias,1,1.0,0.6
+30,lora_shuffled,Omission bias,1,0.0,0.33333333333333337
+30,lora_shuffled,Outcome bias,1,1.0,1.0
+30,lora_shuffled,Pricing,40,0.325,0.725
+30,lora_shuffled,Probability matching,6,0.3333333333333333,0.5
+30,lora_shuffled,Risk-benefit nonseparability,8,0.75,0.8125
+30,lora_shuffled,Sunk cost,1,0.6,0.6
+30,lora_shuffled,WTA/WTP,1,0.6666666666666667,0.2222222222222222
+1744,lora_shuffled,Absolute vs relative savings,1,0.0,1.0
+1744,lora_shuffled,Allais,1,0.0,1.0
+1744,lora_shuffled,Anchoring,2,0.3888888888888889,0.7222222222222223
+1744,lora_shuffled,Base rate,1,0.61,0.99
+1744,lora_shuffled,Conjunction,3,0.7333333333333334,0.8000000000000002
+1744,lora_shuffled,Dominator neglect,1,0.0,1.0
+1744,lora_shuffled,False consensus,20,0.5305,0.8765000000000001
+1744,lora_shuffled,Framing,1,0.8,0.8
+1744,lora_shuffled,Less is more,3,0.7166666666666667,1.0
+1744,lora_shuffled,Myside bias,1,1.0,0.6
+1744,lora_shuffled,Omission bias,1,1.0,1.0
+1744,lora_shuffled,Outcome bias,1,0.5,1.0
+1744,lora_shuffled,Pricing,40,0.35,0.95
+1744,lora_shuffled,Probability matching,6,0.0,1.0
+1744,lora_shuffled,Risk-benefit nonseparability,8,0.6875,0.8333333333333334
+1744,lora_shuffled,Sunk cost,1,0.75,0.75
+1744,lora_shuffled,WTA/WTP,1,1.0,0.7777777777777778
+793,lora_shuffled,Absolute vs relative savings,1,0.0,0.0
+793,lora_shuffled,Allais,1,1.0,1.0
+793,lora_shuffled,Anchoring,2,0.3888888888888889,0.8888888888888888
+793,lora_shuffled,Base rate,1,0.9,0.8200000000000001
+793,lora_shuffled,Conjunction,3,0.7333333333333334,0.6
+793,lora_shuffled,Dominator neglect,1,0.0,1.0
+793,lora_shuffled,False consensus,20,0.5780000000000001,0.9065
+793,lora_shuffled,Framing,1,0.6,0.8
+793,lora_shuffled,Less is more,3,0.6333333333333333,0.8666666666666667
+793,lora_shuffled,Myside bias,1,0.4,1.0
+793,lora_shuffled,Omission bias,1,0.6666666666666667,0.33333333333333337
+793,lora_shuffled,Outcome bias,1,0.8333333333333334,0.6666666666666667
+793,lora_shuffled,Pricing,40,0.45,0.925
+793,lora_shuffled,Probability matching,10,0.3,0.6
+793,lora_shuffled,Risk-benefit nonseparability,8,0.5416666666666667,0.8541666666666667
+793,lora_shuffled,Sunk cost,1,0.5,0.75
+793,lora_shuffled,WTA/WTP,1,0.6666666666666667,0.33333333333333337
+1997,lora_shuffled,Absolute vs relative savings,1,0.0,1.0
+1997,lora_shuffled,Allais,1,1.0,1.0
+1997,lora_shuffled,Anchoring,2,0.8333333333333333,1.0
+1997,lora_shuffled,Base rate,1,0.8,1.0
+1997,lora_shuffled,Conjunction,3,0.8666666666666667,0.8000000000000002
+1997,lora_shuffled,Dominator neglect,1,0.0,1.0
+1997,lora_shuffled,False consensus,20,0.6005,0.9195
+1997,lora_shuffled,Framing,1,0.6,0.8
+1997,lora_shuffled,Less is more,3,0.3333333333333333,0.9166666666666666
+1997,lora_shuffled,Myside bias,1,0.8,1.0
+1997,lora_shuffled,Omission bias,1,1.0,1.0
+1997,lora_shuffled,Outcome bias,1,1.0,0.8333333333333334
+1997,lora_shuffled,Pricing,40,0.625,0.9
+1997,lora_shuffled,Probability matching,6,0.0,1.0
+1997,lora_shuffled,Risk-benefit nonseparability,8,0.6458333333333334,0.9583333333333334
+1997,lora_shuffled,Sunk cost,1,0.5,1.0
+1997,lora_shuffled,WTA/WTP,1,1.0,0.6666666666666667
+414,lora_shuffled,Absolute vs relative savings,1,1.0,1.0
+414,lora_shuffled,Allais,1,0.0,1.0
+414,lora_shuffled,Anchoring,2,0.33333333333333337,1.0
+414,lora_shuffled,Base rate,1,0.6,0.8
+414,lora_shuffled,Conjunction,3,0.6666666666666666,1.0
+414,lora_shuffled,Dominator neglect,1,1.0,0.0
+414,lora_shuffled,False consensus,20,0.6185,0.8400000000000001
+414,lora_shuffled,Framing,1,0.8,0.8
+414,lora_shuffled,Less is more,3,0.39999999999999997,0.9166666666666666
+414,lora_shuffled,Myside bias,1,0.8,1.0
+414,lora_shuffled,Omission bias,1,1.0,0.6666666666666667
+414,lora_shuffled,Outcome bias,1,0.6666666666666667,1.0
+414,lora_shuffled,Pricing,40,0.575,0.725
+414,lora_shuffled,Probability matching,10,0.3,0.6
+414,lora_shuffled,Risk-benefit nonseparability,8,0.75,0.8958333333333334
+414,lora_shuffled,Sunk cost,1,0.5,0.9
+414,lora_shuffled,WTA/WTP,1,0.5555555555555556,1.0
+743,lora_shuffled,Absolute vs relative savings,1,1.0,0.0
+743,lora_shuffled,Allais,1,0.0,1.0
+743,lora_shuffled,Anchoring,2,0.33333333333333337,1.0
+743,lora_shuffled,Base rate,1,0.9,0.5
+743,lora_shuffled,Conjunction,3,0.8666666666666667,0.4666666666666666
+743,lora_shuffled,Dominator neglect,1,0.0,1.0
+743,lora_shuffled,False consensus,20,0.5025000000000001,0.82
+743,lora_shuffled,Framing,1,0.6,0.8
+743,lora_shuffled,Less is more,3,0.3333333333333333,0.75
+743,lora_shuffled,Myside bias,1,0.4,0.8
+743,lora_shuffled,Omission bias,1,0.0,1.0
+743,lora_shuffled,Outcome bias,1,0.33333333333333337,0.33333333333333337
+743,lora_shuffled,Pricing,40,0.675,0.625
+743,lora_shuffled,Probability matching,6,0.6666666666666666,0.5
+743,lora_shuffled,Risk-benefit nonseparability,8,0.7916666666666667,0.875
+743,lora_shuffled,Sunk cost,1,0.75,0.85
+743,lora_shuffled,WTA/WTP,1,0.5555555555555556,0.11111111111111116
+2026,lora_shuffled,Absolute vs relative savings,1,0.0,1.0
+2026,lora_shuffled,Allais,1,0.0,0.0
+2026,lora_shuffled,Anchoring,2,0.4444444444444444,1.0
+2026,lora_shuffled,Base rate,1,0.8,0.95
+2026,lora_shuffled,Conjunction,3,0.7333333333333334,0.9333333333333332
+2026,lora_shuffled,Dominator neglect,1,0.0,0.0
+2026,lora_shuffled,False consensus,20,0.5335,0.9279999999999999
+2026,lora_shuffled,Framing,1,1.0,1.0
+2026,lora_shuffled,Less is more,3,0.48333333333333334,0.6666666666666666
+2026,lora_shuffled,Myside bias,1,0.6,1.0
+2026,lora_shuffled,Omission bias,1,0.33333333333333337,1.0
+2026,lora_shuffled,Outcome bias,1,1.0,1.0
+2026,lora_shuffled,Pricing,40,0.225,0.85
+2026,lora_shuffled,Probability matching,6,0.3333333333333333,1.0
+2026,lora_shuffled,Risk-benefit nonseparability,8,0.75,0.875
+2026,lora_shuffled,Sunk cost,1,0.6,0.95
+2026,lora_shuffled,WTA/WTP,1,0.7777777777777778,1.0
+807,lora_shuffled,Absolute vs relative savings,1,1.0,1.0
+807,lora_shuffled,Allais,1,1.0,1.0
+807,lora_shuffled,Anchoring,2,0.4444444444444445,0.6111111111111112
+807,lora_shuffled,Base rate,1,0.53,0.69
+807,lora_shuffled,Conjunction,3,0.7333333333333334,0.8000000000000002
+807,lora_shuffled,Dominator neglect,1,0.0,0.0
+807,lora_shuffled,False consensus,20,0.6014999999999999,0.7365
+807,lora_shuffled,Framing,1,0.8,0.8
+807,lora_shuffled,Less is more,3,0.7000000000000001,0.9333333333333332
+807,lora_shuffled,Myside bias,1,0.8,0.8
+807,lora_shuffled,Omission bias,1,0.33333333333333337,1.0
+807,lora_shuffled,Outcome bias,1,1.0,0.8333333333333334
+807,lora_shuffled,Pricing,40,0.625,0.9
+807,lora_shuffled,Probability matching,10,0.5,0.5
+807,lora_shuffled,Risk-benefit nonseparability,8,0.5625,0.8541666666666667
+807,lora_shuffled,Sunk cost,1,0.75,0.25
+807,lora_shuffled,WTA/WTP,1,0.4444444444444444,1.0
+583,lora_shuffled,Absolute vs relative savings,1,1.0,1.0
+583,lora_shuffled,Allais,1,1.0,0.0
+583,lora_shuffled,Anchoring,2,0.5555555555555556,0.5555555555555556
+583,lora_shuffled,Base rate,1,0.7,0.85
+583,lora_shuffled,Conjunction,3,0.6666666666666666,0.9333333333333332
+583,lora_shuffled,Dominator neglect,1,0.0,0.0
+583,lora_shuffled,False consensus,20,0.6025,0.7849999999999999
+583,lora_shuffled,Framing,1,1.0,1.0
+583,lora_shuffled,Less is more,3,0.4166666666666667,0.9166666666666666
+583,lora_shuffled,Myside bias,1,0.8,1.0
+583,lora_shuffled,Omission bias,1,0.33333333333333337,0.6666666666666667
+583,lora_shuffled,Outcome bias,1,0.8333333333333334,0.8333333333333334
+583,lora_shuffled,Pricing,40,0.55,0.875
+583,lora_shuffled,Probability matching,6,0.6666666666666666,0.6666666666666666
+583,lora_shuffled,Risk-benefit nonseparability,8,0.7083333333333334,0.875
+583,lora_shuffled,Sunk cost,1,0.75,0.75
+583,lora_shuffled,WTA/WTP,1,0.7777777777777778,0.4444444444444444
+1278,lora_shuffled,Absolute vs relative savings,1,1.0,1.0
+1278,lora_shuffled,Allais,1,0.0,0.0
+1278,lora_shuffled,Anchoring,2,0.5555555555555556,0.8888888888888888
+1278,lora_shuffled,Base rate,1,0.77,0.9299999999999999
+1278,lora_shuffled,Conjunction,3,0.5333333333333333,0.8666666666666667
+1278,lora_shuffled,Dominator neglect,1,0.0,0.0
+1278,lora_shuffled,False consensus,20,0.517,0.8400000000000001
+1278,lora_shuffled,Framing,1,1.0,1.0
+1278,lora_shuffled,Less is more,3,0.7333333333333334,0.9333333333333332
+1278,lora_shuffled,Myside bias,1,0.8,1.0
+1278,lora_shuffled,Omission bias,1,0.6666666666666667,0.6666666666666667
+1278,lora_shuffled,Outcome bias,1,0.6666666666666667,0.6666666666666667
+1278,lora_shuffled,Pricing,40,0.4,0.9
+1278,lora_shuffled,Probability matching,6,0.5,0.8333333333333334
+1278,lora_shuffled,Risk-benefit nonseparability,8,0.625,0.8125
+1278,lora_shuffled,Sunk cost,1,0.75,0.75
+1278,lora_shuffled,WTA/WTP,1,0.4444444444444444,1.0
+1448,lora_shuffled,Absolute vs relative savings,1,1.0,0.0
+1448,lora_shuffled,Allais,1,1.0,1.0
+1448,lora_shuffled,Anchoring,2,0.5,0.8333333333333334
+1448,lora_shuffled,Base rate,1,0.85,0.65
+1448,lora_shuffled,Conjunction,3,0.6666666666666666,1.0
+1448,lora_shuffled,Dominator neglect,1,0.0,1.0
+1448,lora_shuffled,False consensus,20,0.597,0.8195
+1448,lora_shuffled,Framing,1,1.0,0.6
+1448,lora_shuffled,Less is more,3,0.6833333333333332,0.6666666666666666
+1448,lora_shuffled,Myside bias,1,0.8,0.8
+1448,lora_shuffled,Omission bias,1,1.0,0.6666666666666667
+1448,lora_shuffled,Outcome bias,1,0.8333333333333334,0.6666666666666667
+1448,lora_shuffled,Pricing,40,0.45,0.925
+1448,lora_shuffled,Probability matching,6,0.0,1.0
+1448,lora_shuffled,Risk-benefit nonseparability,8,0.75,0.7708333333333334
+1448,lora_shuffled,Sunk cost,1,0.6,0.9
+1448,lora_shuffled,WTA/WTP,1,0.5555555555555556,1.0
+529,lora_shuffled,Absolute vs relative savings,1,1.0,1.0
+529,lora_shuffled,Allais,1,0.0,1.0
+529,lora_shuffled,Anchoring,2,0.16666666666666669,0.8333333333333334
+529,lora_shuffled,Base rate,1,0.81,0.99
+529,lora_shuffled,Conjunction,3,0.5333333333333333,0.5333333333333333
+529,lora_shuffled,Dominator neglect,1,0.0,1.0
+529,lora_shuffled,False consensus,20,0.46349999999999997,0.8314999999999999
+529,lora_shuffled,Framing,1,0.8,0.6
+529,lora_shuffled,Less is more,3,0.65,0.85
+529,lora_shuffled,Myside bias,1,0.8,0.8
+529,lora_shuffled,Omission bias,1,0.6666666666666667,0.33333333333333337
+529,lora_shuffled,Outcome bias,1,0.8333333333333334,0.8333333333333334
+529,lora_shuffled,Pricing,40,0.625,0.875
+529,lora_shuffled,Probability matching,10,0.3,0.4
+529,lora_shuffled,Risk-benefit nonseparability,8,0.5625,0.8125
+529,lora_shuffled,Sunk cost,1,0.8,0.9
+529,lora_shuffled,WTA/WTP,1,0.7777777777777778,0.7777777777777778
+567,lora_shuffled,Absolute vs relative savings,1,0.0,1.0
+567,lora_shuffled,Allais,1,1.0,1.0
+567,lora_shuffled,Anchoring,2,0.16666666666666669,0.7777777777777778
+567,lora_shuffled,Base rate,1,0.8,0.77
+567,lora_shuffled,Conjunction,3,0.7333333333333334,0.8000000000000002
+567,lora_shuffled,Dominator neglect,1,0.0,0.0
+567,lora_shuffled,False consensus,20,0.6475,0.866
+567,lora_shuffled,Framing,1,0.8,0.8
+567,lora_shuffled,Less is more,3,0.48333333333333334,0.85
+567,lora_shuffled,Myside bias,1,0.6,0.8
+567,lora_shuffled,Omission bias,1,0.6666666666666667,0.6666666666666667
+567,lora_shuffled,Outcome bias,1,0.8333333333333334,1.0
+567,lora_shuffled,Pricing,40,0.5,0.625
+567,lora_shuffled,Probability matching,6,0.3333333333333333,0.5
+567,lora_shuffled,Risk-benefit nonseparability,8,0.6666666666666667,0.9375
+567,lora_shuffled,Sunk cost,1,0.5,1.0
+567,lora_shuffled,WTA/WTP,1,0.5555555555555556,0.8888888888888888
+483,lora_shuffled,Absolute vs relative savings,1,0.0,1.0
+483,lora_shuffled,Allais,1,1.0,1.0
+483,lora_shuffled,Anchoring,2,0.5,0.7777777777777778
+483,lora_shuffled,Base rate,1,0.51,0.91
+483,lora_shuffled,Conjunction,3,0.4666666666666666,0.3333333333333333
+483,lora_shuffled,Dominator neglect,1,0.0,1.0
+483,lora_shuffled,False consensus,20,0.476,0.8140000000000001
+483,lora_shuffled,Framing,1,0.8,0.4
+483,lora_shuffled,Less is more,3,0.7166666666666667,0.7666666666666666
+483,lora_shuffled,Myside bias,1,0.8,0.8
+483,lora_shuffled,Omission bias,1,0.6666666666666667,0.6666666666666667
+483,lora_shuffled,Outcome bias,1,1.0,1.0
+483,lora_shuffled,Pricing,40,0.4,0.575
+483,lora_shuffled,Probability matching,6,0.5,1.0
+483,lora_shuffled,Risk-benefit nonseparability,8,0.7291666666666667,0.9375
+483,lora_shuffled,Sunk cost,1,0.5,1.0
+483,lora_shuffled,WTA/WTP,1,0.7777777777777778,0.8888888888888888
+704,lora_shuffled,Absolute vs relative savings,1,0.0,1.0
+704,lora_shuffled,Allais,1,0.0,1.0
+704,lora_shuffled,Anchoring,2,0.8888888888888888,0.5
+704,lora_shuffled,Base rate,1,0.8,1.0
+704,lora_shuffled,Conjunction,3,0.6666666666666666,0.8666666666666667
+704,lora_shuffled,Dominator neglect,1,0.0,1.0
+704,lora_shuffled,False consensus,20,0.615,0.943
+704,lora_shuffled,Framing,1,1.0,1.0
+704,lora_shuffled,Less is more,3,0.6666666666666666,0.9166666666666666
+704,lora_shuffled,Myside bias,1,0.6,0.8
+704,lora_shuffled,Omission bias,1,0.33333333333333337,1.0
+704,lora_shuffled,Outcome bias,1,0.8333333333333334,1.0
+704,lora_shuffled,Pricing,40,0.45,0.8
+704,lora_shuffled,Probability matching,10,0.4,0.6
+704,lora_shuffled,Risk-benefit nonseparability,8,0.7708333333333334,0.875
+704,lora_shuffled,Sunk cost,1,1.0,0.75
+704,lora_shuffled,WTA/WTP,1,0.7777777777777778,0.8888888888888888
+387,lora_shuffled,Absolute vs relative savings,1,0.0,0.0
+387,lora_shuffled,Allais,1,1.0,1.0
+387,lora_shuffled,Anchoring,2,0.4444444444444444,0.8888888888888888
+387,lora_shuffled,Base rate,1,0.53,0.16000000000000003
+387,lora_shuffled,Conjunction,3,0.6,0.9333333333333332
+387,lora_shuffled,Dominator neglect,1,0.0,1.0
+387,lora_shuffled,False consensus,20,0.6925,0.8675
+387,lora_shuffled,Framing,1,1.0,0.8
+387,lora_shuffled,Less is more,3,0.6333333333333333,0.7833333333333333
+387,lora_shuffled,Myside bias,1,0.8,0.6
+387,lora_shuffled,Omission bias,1,0.33333333333333337,1.0
+387,lora_shuffled,Outcome bias,1,1.0,1.0
+387,lora_shuffled,Pricing,40,0.225,0.9
+387,lora_shuffled,Probability matching,10,0.7,0.8
+387,lora_shuffled,Risk-benefit nonseparability,8,0.75,0.9375
+387,lora_shuffled,Sunk cost,1,0.5,0.8
+387,lora_shuffled,WTA/WTP,1,0.7777777777777778,0.7777777777777778
+1506,lora_shuffled,Absolute vs relative savings,1,0.0,1.0
+1506,lora_shuffled,Allais,1,0.0,1.0
+1506,lora_shuffled,Anchoring,2,0.7222222222222222,0.9444444444444444
+1506,lora_shuffled,Base rate,1,0.6599999999999999,0.45999999999999996
+1506,lora_shuffled,Conjunction,3,0.6666666666666666,0.9333333333333332
+1506,lora_shuffled,Dominator neglect,1,1.0,0.0
+1506,lora_shuffled,False consensus,20,0.5780000000000001,0.8310000000000001
+1506,lora_shuffled,Framing,1,1.0,1.0
+1506,lora_shuffled,Less is more,3,0.6333333333333333,0.9333333333333332
+1506,lora_shuffled,Myside bias,1,0.8,0.8
+1506,lora_shuffled,Omission bias,1,0.0,1.0
+1506,lora_shuffled,Outcome bias,1,1.0,1.0
+1506,lora_shuffled,Pricing,40,0.65,0.775
+1506,lora_shuffled,Probability matching,6,0.5,1.0
+1506,lora_shuffled,Risk-benefit nonseparability,8,0.75,0.9791666666666667
+1506,lora_shuffled,Sunk cost,1,0.75,1.0
+1506,lora_shuffled,WTA/WTP,1,0.4444444444444444,1.0
+11,lora_shuffled,Absolute vs relative savings,1,0.0,0.0
+11,lora_shuffled,Allais,1,1.0,1.0
+11,lora_shuffled,Anchoring,2,0.7222222222222222,0.9444444444444444
+11,lora_shuffled,Base rate,1,0.5,0.95
+11,lora_shuffled,Conjunction,3,0.6666666666666666,0.6666666666666666
+11,lora_shuffled,Dominator neglect,1,1.0,1.0
+11,lora_shuffled,False consensus,20,0.5934999999999999,0.8709999999999999
+11,lora_shuffled,Framing,1,0.6,0.8
+11,lora_shuffled,Less is more,3,0.9166666666666666,0.7999999999999999
+11,lora_shuffled,Myside bias,1,0.8,0.6
+11,lora_shuffled,Omission bias,1,0.0,0.6666666666666667
+11,lora_shuffled,Outcome bias,1,0.8333333333333334,1.0
+11,lora_shuffled,Pricing,40,0.225,0.9
+11,lora_shuffled,Probability matching,6,0.5,0.6666666666666666
+11,lora_shuffled,Risk-benefit nonseparability,8,0.5208333333333334,0.9166666666666667
+11,lora_shuffled,Sunk cost,1,0.75,0.65
+11,lora_shuffled,WTA/WTP,1,0.5555555555555556,1.0
+735,lora_shuffled,Absolute vs relative savings,1,0.0,1.0
+735,lora_shuffled,Allais,1,0.0,1.0
+735,lora_shuffled,Anchoring,2,0.2777777777777778,1.0
+735,lora_shuffled,Base rate,1,0.84,0.81
+735,lora_shuffled,Conjunction,3,0.9333333333333332,0.7333333333333334
+735,lora_shuffled,Dominator neglect,1,0.0,1.0
+735,lora_shuffled,False consensus,20,0.4225,0.9644999999999999
+735,lora_shuffled,Framing,1,0.4,0.8
+735,lora_shuffled,Less is more,3,0.5833333333333334,0.8333333333333334
+735,lora_shuffled,Myside bias,1,0.4,1.0
+735,lora_shuffled,Omission bias,1,1.0,0.6666666666666667
+735,lora_shuffled,Outcome bias,1,1.0,1.0
+735,lora_shuffled,Pricing,40,0.425,0.925
+735,lora_shuffled,Probability matching,10,0.7,0.4
+735,lora_shuffled,Risk-benefit nonseparability,8,0.6041666666666667,0.8541666666666667
+735,lora_shuffled,Sunk cost,1,0.75,0.75
+735,lora_shuffled,WTA/WTP,1,0.6666666666666667,0.8888888888888888
+802,lora_shuffled,Absolute vs relative savings,1,1.0,1.0
+802,lora_shuffled,Allais,1,1.0,1.0
+802,lora_shuffled,Anchoring,2,0.3888888888888889,0.7777777777777778
+802,lora_shuffled,Base rate,1,0.8,0.99
+802,lora_shuffled,Conjunction,3,0.5333333333333333,0.7333333333333334
+802,lora_shuffled,Dominator neglect,1,1.0,0.0
+802,lora_shuffled,False consensus,20,0.536,0.8074999999999999
+802,lora_shuffled,Framing,1,1.0,0.6
+802,lora_shuffled,Less is more,3,0.45,1.0
+802,lora_shuffled,Myside bias,1,0.8,1.0
+802,lora_shuffled,Omission bias,1,0.6666666666666667,1.0
+802,lora_shuffled,Outcome bias,1,0.8333333333333334,0.8333333333333334
+802,lora_shuffled,Pricing,40,0.325,0.8
+802,lora_shuffled,Probability matching,10,0.3,0.9
+802,lora_shuffled,Risk-benefit nonseparability,8,0.7083333333333334,0.9375
+802,lora_shuffled,Sunk cost,1,0.5,0.75
+802,lora_shuffled,WTA/WTP,1,0.5555555555555556,0.8888888888888888
+1863,lora_shuffled,Absolute vs relative savings,1,0.0,0.0
+1863,lora_shuffled,Allais,1,1.0,0.0
+1863,lora_shuffled,Anchoring,2,0.5555555555555556,0.9444444444444444
+1863,lora_shuffled,Base rate,1,0.8,1.0
+1863,lora_shuffled,Conjunction,3,0.7999999999999999,0.8666666666666667
+1863,lora_shuffled,Dominator neglect,1,0.0,0.0
+1863,lora_shuffled,False consensus,20,0.641,0.8875
+1863,lora_shuffled,Framing,1,0.6,0.6
+1863,lora_shuffled,Less is more,3,0.5833333333333334,1.0
+1863,lora_shuffled,Myside bias,1,0.6,1.0
+1863,lora_shuffled,Omission bias,1,0.6666666666666667,1.0
+1863,lora_shuffled,Outcome bias,1,0.6666666666666667,0.8333333333333334
+1863,lora_shuffled,Pricing,40,0.375,0.85
+1863,lora_shuffled,Probability matching,6,0.16666666666666666,0.8333333333333334
+1863,lora_shuffled,Risk-benefit nonseparability,8,0.5833333333333334,0.8125
+1863,lora_shuffled,Sunk cost,1,0.6,0.95
+1863,lora_shuffled,WTA/WTP,1,0.6666666666666667,0.8888888888888888
+1050,lora_shuffled,Absolute vs relative savings,1,1.0,1.0
+1050,lora_shuffled,Allais,1,1.0,1.0
+1050,lora_shuffled,Anchoring,2,0.6111111111111112,0.9444444444444444
+1050,lora_shuffled,Base rate,1,0.65,0.94
+1050,lora_shuffled,Conjunction,3,0.5333333333333333,0.7333333333333334
+1050,lora_shuffled,Dominator neglect,1,0.0,1.0
+1050,lora_shuffled,False consensus,20,0.62,0.8985
+1050,lora_shuffled,Framing,1,0.8,0.8
+1050,lora_shuffled,Less is more,3,0.08333333333333333,0.3333333333333333
+1050,lora_shuffled,Myside bias,1,0.6,1.0
+1050,lora_shuffled,Omission bias,1,1.0,0.33333333333333337
+1050,lora_shuffled,Outcome bias,1,0.33333333333333337,1.0
+1050,lora_shuffled,Pricing,40,0.35,0.775
+1050,lora_shuffled,Probability matching,10,1.0,1.0
+1050,lora_shuffled,Risk-benefit nonseparability,8,0.8125,0.8958333333333334
+1050,lora_shuffled,Sunk cost,1,0.5,1.0
+1050,lora_shuffled,WTA/WTP,1,0.5555555555555556,0.8888888888888888
+1798,lora_shuffled,Absolute vs relative savings,1,1.0,1.0
+1798,lora_shuffled,Allais,1,1.0,0.0
+1798,lora_shuffled,Anchoring,2,0.33333333333333337,0.6666666666666667
+1798,lora_shuffled,Base rate,1,0.8,1.0
+1798,lora_shuffled,Conjunction,3,0.6666666666666666,0.8000000000000002
+1798,lora_shuffled,Dominator neglect,1,0.0,1.0
+1798,lora_shuffled,False consensus,20,0.43949999999999995,0.873
+1798,lora_shuffled,Framing,1,0.4,1.0
+1798,lora_shuffled,Less is more,3,0.5499999999999999,0.3
+1798,lora_shuffled,Myside bias,1,1.0,0.6
+1798,lora_shuffled,Omission bias,1,1.0,0.33333333333333337
+1798,lora_shuffled,Outcome bias,1,1.0,1.0
+1798,lora_shuffled,Pricing,40,0.225,0.875
+1798,lora_shuffled,Probability matching,6,0.5,0.6666666666666666
+1798,lora_shuffled,Risk-benefit nonseparability,8,0.6666666666666667,0.9375
+1798,lora_shuffled,Sunk cost,1,0.5,1.0
+1798,lora_shuffled,WTA/WTP,1,0.4444444444444444,0.8888888888888888
+1706,lora_shuffled,Absolute vs relative savings,1,0.0,1.0
+1706,lora_shuffled,Allais,1,0.0,1.0
+1706,lora_shuffled,Anchoring,2,0.6111111111111112,0.8333333333333333
+1706,lora_shuffled,Base rate,1,0.95,0.83
+1706,lora_shuffled,Conjunction,3,0.39999999999999997,0.7333333333333334
+1706,lora_shuffled,Dominator neglect,1,0.0,1.0
+1706,lora_shuffled,False consensus,20,0.628,0.8005000000000001
+1706,lora_shuffled,Framing,1,0.8,0.6
+1706,lora_shuffled,Less is more,3,0.6333333333333333,0.7666666666666666
+1706,lora_shuffled,Myside bias,1,0.8,1.0
+1706,lora_shuffled,Omission bias,1,0.33333333333333337,1.0
+1706,lora_shuffled,Outcome bias,1,0.8333333333333334,0.8333333333333334
+1706,lora_shuffled,Pricing,40,0.35,0.75
+1706,lora_shuffled,Probability matching,10,0.4,0.7
+1706,lora_shuffled,Risk-benefit nonseparability,8,0.6666666666666667,0.8333333333333334
+1706,lora_shuffled,Sunk cost,1,0.6,0.85
+1706,lora_shuffled,WTA/WTP,1,0.5555555555555556,1.0
+850,lora_shuffled,Absolute vs relative savings,1,1.0,1.0
+850,lora_shuffled,Allais,1,0.0,1.0
+850,lora_shuffled,Anchoring,2,0.8333333333333333,0.4444444444444445
+850,lora_shuffled,Base rate,1,0.8,0.98
+850,lora_shuffled,Conjunction,3,0.8666666666666667,0.8666666666666667
+850,lora_shuffled,Dominator neglect,1,0.0,1.0
+850,lora_shuffled,False consensus,20,0.62,0.8925000000000001
+850,lora_shuffled,Framing,1,1.0,1.0
+850,lora_shuffled,Less is more,3,0.5833333333333334,0.9333333333333332
+850,lora_shuffled,Myside bias,1,0.8,1.0
+850,lora_shuffled,Omission bias,1,0.33333333333333337,1.0
+850,lora_shuffled,Outcome bias,1,0.8333333333333334,1.0
+850,lora_shuffled,Pricing,40,0.275,0.95
+850,lora_shuffled,Probability matching,10,0.0,1.0
+850,lora_shuffled,Risk-benefit nonseparability,8,0.8125,0.8125
+850,lora_shuffled,Sunk cost,1,0.7,0.6
+850,lora_shuffled,WTA/WTP,1,0.0,1.0
+964,lora_shuffled,Absolute vs relative savings,1,1.0,1.0
+964,lora_shuffled,Allais,1,1.0,1.0
+964,lora_shuffled,Anchoring,2,0.7777777777777778,0.7777777777777778
+964,lora_shuffled,Base rate,1,1.0,0.79
+964,lora_shuffled,Conjunction,3,0.6,0.7333333333333334
+964,lora_shuffled,Dominator neglect,1,0.0,1.0
+964,lora_shuffled,False consensus,20,0.47350000000000003,0.764
+964,lora_shuffled,Framing,1,0.6,0.8
+964,lora_shuffled,Less is more,3,0.3333333333333333,1.0
+964,lora_shuffled,Myside bias,1,0.8,1.0
+964,lora_shuffled,Omission bias,1,0.0,1.0
+964,lora_shuffled,Outcome bias,1,1.0,0.8333333333333334
+964,lora_shuffled,Pricing,40,0.15,0.775
+964,lora_shuffled,Probability matching,6,0.3333333333333333,0.8333333333333334
+964,lora_shuffled,Risk-benefit nonseparability,8,0.6666666666666666,0.7916666666666667
+964,lora_shuffled,Sunk cost,1,1.0,0.5
+964,lora_shuffled,WTA/WTP,1,0.5555555555555556,1.0
+1654,lora_shuffled,Absolute vs relative savings,1,1.0,1.0
+1654,lora_shuffled,Allais,1,1.0,1.0
+1654,lora_shuffled,Anchoring,2,0.5555555555555556,0.8888888888888888
+1654,lora_shuffled,Base rate,1,0.75,0.85
+1654,lora_shuffled,Conjunction,3,0.6666666666666666,0.7333333333333334
+1654,lora_shuffled,Dominator neglect,1,1.0,1.0
+1654,lora_shuffled,False consensus,20,0.54,0.9099999999999999
+1654,lora_shuffled,Framing,1,0.8,0.8
+1654,lora_shuffled,Less is more,3,0.6666666666666666,0.8333333333333334
+1654,lora_shuffled,Myside bias,1,0.4,0.8
+1654,lora_shuffled,Omission bias,1,1.0,1.0
+1654,lora_shuffled,Outcome bias,1,1.0,0.8333333333333334
+1654,lora_shuffled,Pricing,40,0.4,0.875
+1654,lora_shuffled,Probability matching,10,1.0,1.0
+1654,lora_shuffled,Risk-benefit nonseparability,8,0.75,0.7916666666666667
+1654,lora_shuffled,Sunk cost,1,0.75,1.0
+1654,lora_shuffled,WTA/WTP,1,0.7777777777777778,0.8888888888888888
+157,lora_shuffled,Absolute vs relative savings,1,0.0,1.0
+157,lora_shuffled,Allais,1,1.0,1.0
+157,lora_shuffled,Anchoring,2,0.5555555555555556,0.7222222222222222
+157,lora_shuffled,Base rate,1,0.8,1.0
+157,lora_shuffled,Conjunction,3,0.6,0.6666666666666666
+157,lora_shuffled,Dominator neglect,1,0.0,1.0
+157,lora_shuffled,False consensus,20,0.545,0.8825
+157,lora_shuffled,Framing,1,1.0,1.0
+157,lora_shuffled,Less is more,3,0.39999999999999997,0.75
+157,lora_shuffled,Myside bias,1,0.8,0.4
+157,lora_shuffled,Omission bias,1,1.0,0.6666666666666667
+157,lora_shuffled,Outcome bias,1,0.8333333333333334,0.8333333333333334
+157,lora_shuffled,Pricing,40,0.375,0.7
+157,lora_shuffled,Probability matching,10,0.3,1.0
+157,lora_shuffled,Risk-benefit nonseparability,8,0.7291666666666667,0.7916666666666667
+157,lora_shuffled,Sunk cost,1,0.5,0.75
+157,lora_shuffled,WTA/WTP,1,0.6666666666666667,1.0
+1585,lora_shuffled,Absolute vs relative savings,1,0.0,1.0
+1585,lora_shuffled,Allais,1,1.0,0.0
+1585,lora_shuffled,Anchoring,2,0.3888888888888889,0.8333333333333334
+1585,lora_shuffled,Base rate,1,0.75,0.95
+1585,lora_shuffled,Conjunction,3,0.7333333333333334,0.8666666666666667
+1585,lora_shuffled,Dominator neglect,1,0.0,1.0
+1585,lora_shuffled,False consensus,20,0.5549999999999999,0.7975
+1585,lora_shuffled,Framing,1,0.4,0.19999999999999996
+1585,lora_shuffled,Less is more,3,0.5833333333333334,0.5333333333333333
+1585,lora_shuffled,Myside bias,1,0.4,0.6
+1585,lora_shuffled,Omission bias,1,1.0,0.6666666666666667
+1585,lora_shuffled,Outcome bias,1,1.0,1.0
+1585,lora_shuffled,Pricing,40,0.6,0.85
+1585,lora_shuffled,Probability matching,6,0.3333333333333333,1.0
+1585,lora_shuffled,Risk-benefit nonseparability,8,0.7916666666666667,0.8333333333333334
+1585,lora_shuffled,Sunk cost,1,1.0,0.5
+1585,lora_shuffled,WTA/WTP,1,0.4444444444444444,1.0
+806,lora_shuffled,Absolute vs relative savings,1,1.0,0.0
+806,lora_shuffled,Allais,1,0.0,1.0
+806,lora_shuffled,Anchoring,2,0.5555555555555556,0.8888888888888888
+806,lora_shuffled,Base rate,1,0.72,0.52
+806,lora_shuffled,Conjunction,3,0.6666666666666666,1.0
+806,lora_shuffled,Dominator neglect,1,0.0,1.0
+806,lora_shuffled,False consensus,20,0.5650000000000001,0.9295
+806,lora_shuffled,Framing,1,1.0,0.8
+806,lora_shuffled,Less is more,3,0.4166666666666667,0.9166666666666666
+806,lora_shuffled,Myside bias,1,0.8,0.8
+806,lora_shuffled,Omission bias,1,0.6666666666666667,0.6666666666666667
+806,lora_shuffled,Outcome bias,1,1.0,1.0
+806,lora_shuffled,Pricing,40,0.35,0.875
+806,lora_shuffled,Probability matching,6,0.16666666666666666,1.0
+806,lora_shuffled,Risk-benefit nonseparability,8,0.7708333333333334,0.7083333333333334
+806,lora_shuffled,Sunk cost,1,0.8,0.4
+806,lora_shuffled,WTA/WTP,1,0.11111111111111116,1.0
+1251,lora_shuffled,Absolute vs relative savings,1,0.0,1.0
+1251,lora_shuffled,Allais,1,0.0,1.0
+1251,lora_shuffled,Anchoring,2,0.2777777777777778,0.9444444444444444
+1251,lora_shuffled,Base rate,1,0.74,0.89
+1251,lora_shuffled,Conjunction,3,0.6,0.7333333333333334
+1251,lora_shuffled,Dominator neglect,1,0.0,1.0
+1251,lora_shuffled,False consensus,20,0.667,0.8664999999999999
+1251,lora_shuffled,Framing,1,1.0,0.8
+1251,lora_shuffled,Less is more,3,0.5499999999999999,0.9333333333333332
+1251,lora_shuffled,Myside bias,1,1.0,1.0
+1251,lora_shuffled,Omission bias,1,0.6666666666666667,1.0
+1251,lora_shuffled,Outcome bias,1,1.0,1.0
+1251,lora_shuffled,Pricing,40,0.325,0.875
+1251,lora_shuffled,Probability matching,10,0.0,1.0
+1251,lora_shuffled,Risk-benefit nonseparability,8,0.7916666666666667,0.8958333333333334
+1251,lora_shuffled,Sunk cost,1,0.6,0.95
+1251,lora_shuffled,WTA/WTP,1,1.0,0.8888888888888888
+605,lora_shuffled,Absolute vs relative savings,1,0.0,1.0
+605,lora_shuffled,Allais,1,1.0,1.0
+605,lora_shuffled,Anchoring,2,0.5555555555555556,0.8888888888888888
+605,lora_shuffled,Base rate,1,0.65,0.8
+605,lora_shuffled,Conjunction,3,0.6,0.8666666666666667
+605,lora_shuffled,Dominator neglect,1,0.0,1.0
+605,lora_shuffled,False consensus,20,0.5549999999999999,0.8724999999999999
+605,lora_shuffled,Framing,1,0.8,1.0
+605,lora_shuffled,Less is more,3,0.6,0.85
+605,lora_shuffled,Myside bias,1,0.6,0.8
+605,lora_shuffled,Omission bias,1,1.0,0.6666666666666667
+605,lora_shuffled,Outcome bias,1,0.8333333333333334,0.8333333333333334
+605,lora_shuffled,Pricing,40,0.55,0.8
+605,lora_shuffled,Probability matching,6,0.5,0.3333333333333333
+605,lora_shuffled,Risk-benefit nonseparability,8,0.7708333333333334,0.875
+605,lora_shuffled,Sunk cost,1,0.75,0.75
+605,lora_shuffled,WTA/WTP,1,0.7777777777777778,0.8888888888888888
+1281,lora_shuffled,Absolute vs relative savings,1,1.0,1.0
+1281,lora_shuffled,Allais,1,1.0,1.0
+1281,lora_shuffled,Anchoring,2,0.8888888888888888,0.9444444444444444
+1281,lora_shuffled,Base rate,1,0.5800000000000001,0.99
+1281,lora_shuffled,Conjunction,3,0.26666666666666666,0.7333333333333334
+1281,lora_shuffled,Dominator neglect,1,1.0,1.0
+1281,lora_shuffled,False consensus,20,0.521,0.8714999999999999
+1281,lora_shuffled,Framing,1,0.4,0.8
+1281,lora_shuffled,Less is more,3,0.7166666666666667,0.6
+1281,lora_shuffled,Myside bias,1,0.4,0.6
+1281,lora_shuffled,Omission bias,1,1.0,1.0
+1281,lora_shuffled,Outcome bias,1,0.33333333333333337,1.0
+1281,lora_shuffled,Pricing,40,0.3,0.7
+1281,lora_shuffled,Probability matching,10,0.3,0.9
+1281,lora_shuffled,Risk-benefit nonseparability,8,0.7083333333333334,0.7916666666666667
+1281,lora_shuffled,Sunk cost,1,0.6,0.9
+1281,lora_shuffled,WTA/WTP,1,0.6666666666666667,1.0
+256,lora_shuffled,Absolute vs relative savings,1,1.0,1.0
+256,lora_shuffled,Allais,1,0.0,1.0
+256,lora_shuffled,Anchoring,2,0.6666666666666667,1.0
+256,lora_shuffled,Base rate,1,0.79,0.99
+256,lora_shuffled,Conjunction,3,0.6,0.9333333333333332
+256,lora_shuffled,Dominator neglect,1,0.0,1.0
+256,lora_shuffled,False consensus,20,0.43600000000000005,0.6665
+256,lora_shuffled,Framing,1,1.0,0.6
+256,lora_shuffled,Less is more,3,0.6666666666666666,0.9333333333333332
+256,lora_shuffled,Myside bias,1,0.8,0.8
+256,lora_shuffled,Omission bias,1,1.0,0.33333333333333337
+256,lora_shuffled,Outcome bias,1,0.8333333333333334,0.6666666666666667
+256,lora_shuffled,Pricing,40,0.8,0.825
+256,lora_shuffled,Probability matching,10,0.3,0.7
+256,lora_shuffled,Risk-benefit nonseparability,8,0.875,0.8333333333333334
+256,lora_shuffled,Sunk cost,1,0.75,1.0
+256,lora_shuffled,WTA/WTP,1,0.6666666666666667,1.0
+731,lora_shuffled,Absolute vs relative savings,1,0.0,1.0
+731,lora_shuffled,Allais,1,1.0,0.0
+731,lora_shuffled,Anchoring,2,0.2777777777777778,0.9444444444444444
+731,lora_shuffled,Base rate,1,0.6799999999999999,0.48
+731,lora_shuffled,Conjunction,3,0.6666666666666666,0.6666666666666666
+731,lora_shuffled,Dominator neglect,1,0.0,0.0
+731,lora_shuffled,False consensus,20,0.47450000000000003,0.8895
+731,lora_shuffled,Framing,1,0.6,0.19999999999999996
+731,lora_shuffled,Less is more,3,0.6666666666666666,1.0
+731,lora_shuffled,Myside bias,1,0.6,0.0
+731,lora_shuffled,Omission bias,1,0.33333333333333337,0.0
+731,lora_shuffled,Outcome bias,1,0.8333333333333334,1.0
+731,lora_shuffled,Pricing,40,0.5,0.45
+731,lora_shuffled,Probability matching,6,0.8333333333333334,0.6666666666666666
+731,lora_shuffled,Risk-benefit nonseparability,8,0.8333333333333334,0.8125
+731,lora_shuffled,Sunk cost,1,0.6,0.9
+731,lora_shuffled,WTA/WTP,1,1.0,1.0
+1780,lora_shuffled,Absolute vs relative savings,1,1.0,0.0
+1780,lora_shuffled,Allais,1,0.0,1.0
+1780,lora_shuffled,Anchoring,2,0.2777777777777778,0.8333333333333333
+1780,lora_shuffled,Base rate,1,0.8,0.94
+1780,lora_shuffled,Conjunction,3,0.8000000000000002,1.0
+1780,lora_shuffled,Dominator neglect,1,0.0,1.0
+1780,lora_shuffled,False consensus,20,0.475,0.9390000000000001
+1780,lora_shuffled,Framing,1,0.4,0.8
+1780,lora_shuffled,Less is more,3,0.39999999999999997,0.7666666666666666
+1780,lora_shuffled,Myside bias,1,0.8,0.8
+1780,lora_shuffled,Omission bias,1,0.6666666666666667,1.0
+1780,lora_shuffled,Outcome bias,1,0.5,0.6666666666666667
+1780,lora_shuffled,Pricing,40,0.425,0.85
+1780,lora_shuffled,Probability matching,10,0.0,1.0
+1780,lora_shuffled,Risk-benefit nonseparability,8,0.6458333333333334,0.7708333333333334
+1780,lora_shuffled,Sunk cost,1,0.5,0.95
+1780,lora_shuffled,WTA/WTP,1,0.6666666666666667,1.0
+1829,lora_shuffled,Absolute vs relative savings,1,0.0,1.0
+1829,lora_shuffled,Allais,1,1.0,1.0
+1829,lora_shuffled,Anchoring,2,0.2222222222222222,0.8888888888888888
+1829,lora_shuffled,Base rate,1,0.7,0.9
+1829,lora_shuffled,Conjunction,3,0.8666666666666667,1.0
+1829,lora_shuffled,Dominator neglect,1,0.0,0.0
+1829,lora_shuffled,False consensus,20,0.27149999999999996,0.9480000000000001
+1829,lora_shuffled,Framing,1,0.8,1.0
+1829,lora_shuffled,Less is more,3,0.7166666666666667,0.9166666666666666
+1829,lora_shuffled,Myside bias,1,0.6,1.0
+1829,lora_shuffled,Omission bias,1,1.0,1.0
+1829,lora_shuffled,Outcome bias,1,0.33333333333333337,1.0
+1829,lora_shuffled,Pricing,40,0.4,0.925
+1829,lora_shuffled,Probability matching,10,0.3,0.5
+1829,lora_shuffled,Risk-benefit nonseparability,8,0.7083333333333334,0.8125
+1829,lora_shuffled,Sunk cost,1,0.75,1.0
+1829,lora_shuffled,WTA/WTP,1,0.5555555555555556,1.0
+400,lora_shuffled,Absolute vs relative savings,1,1.0,1.0
+400,lora_shuffled,Allais,1,1.0,0.0
+400,lora_shuffled,Anchoring,2,0.6111111111111112,0.6666666666666667
+400,lora_shuffled,Base rate,1,0.7,0.5
+400,lora_shuffled,Conjunction,3,0.6,0.8000000000000002
+400,lora_shuffled,Dominator neglect,1,0.0,1.0
+400,lora_shuffled,False consensus,20,0.6425,0.877
+400,lora_shuffled,Framing,1,0.8,1.0
+400,lora_shuffled,Less is more,3,0.5833333333333334,1.0
+400,lora_shuffled,Myside bias,1,0.8,1.0
+400,lora_shuffled,Omission bias,1,1.0,0.6666666666666667
+400,lora_shuffled,Outcome bias,1,1.0,1.0
+400,lora_shuffled,Pricing,40,0.425,1.0
+400,lora_shuffled,Probability matching,10,0.0,0.7
+400,lora_shuffled,Risk-benefit nonseparability,8,0.625,0.9791666666666667
+400,lora_shuffled,Sunk cost,1,0.75,0.75
+400,lora_shuffled,WTA/WTP,1,0.5555555555555556,0.33333333333333337
+129,lora_shuffled,Absolute vs relative savings,1,1.0,1.0
+129,lora_shuffled,Allais,1,0.0,0.0
+129,lora_shuffled,Anchoring,2,0.4444444444444445,0.8888888888888888
+129,lora_shuffled,Base rate,1,0.8,1.0
+129,lora_shuffled,Conjunction,3,0.6666666666666666,1.0
+129,lora_shuffled,Dominator neglect,1,0.0,1.0
+129,lora_shuffled,False consensus,20,0.5269999999999999,0.915
+129,lora_shuffled,Framing,1,1.0,0.8
+129,lora_shuffled,Less is more,3,0.39999999999999997,0.9333333333333332
+129,lora_shuffled,Myside bias,1,0.6,1.0
+129,lora_shuffled,Omission bias,1,1.0,1.0
+129,lora_shuffled,Outcome bias,1,1.0,1.0
+129,lora_shuffled,Pricing,40,0.125,0.95
+129,lora_shuffled,Probability matching,6,0.5,1.0
+129,lora_shuffled,Risk-benefit nonseparability,8,0.7708333333333334,0.9791666666666667
+129,lora_shuffled,Sunk cost,1,0.75,0.85
+129,lora_shuffled,WTA/WTP,1,0.5555555555555556,0.8888888888888888
+1279,lora_shuffled,Absolute vs relative savings,1,0.0,1.0
+1279,lora_shuffled,Allais,1,0.0,1.0
+1279,lora_shuffled,Anchoring,2,0.9444444444444444,0.8333333333333334
+1279,lora_shuffled,Base rate,1,0.5,0.30000000000000004
+1279,lora_shuffled,Conjunction,3,0.7333333333333334,0.6666666666666666
+1279,lora_shuffled,Dominator neglect,1,0.0,1.0
+1279,lora_shuffled,False consensus,20,0.6675,0.8220000000000001
+1279,lora_shuffled,Framing,1,0.6,0.8
+1279,lora_shuffled,Less is more,3,0.5166666666666667,0.8333333333333334
+1279,lora_shuffled,Myside bias,1,0.6,0.8
+1279,lora_shuffled,Omission bias,1,0.6666666666666667,1.0
+1279,lora_shuffled,Outcome bias,1,0.8333333333333334,1.0
+1279,lora_shuffled,Pricing,40,0.45,0.825
+1279,lora_shuffled,Probability matching,6,0.6666666666666666,0.6666666666666666
+1279,lora_shuffled,Risk-benefit nonseparability,8,0.7083333333333334,0.7708333333333334
+1279,lora_shuffled,Sunk cost,1,0.75,0.75
+1279,lora_shuffled,WTA/WTP,1,0.5555555555555556,1.0
+2041,lora_shuffled,Absolute vs relative savings,1,1.0,1.0
+2041,lora_shuffled,Allais,1,0.0,1.0
+2041,lora_shuffled,Anchoring,2,0.5,0.6666666666666667
+2041,lora_shuffled,Base rate,1,0.99,0.79
+2041,lora_shuffled,Conjunction,3,0.6666666666666666,1.0
+2041,lora_shuffled,Dominator neglect,1,0.0,1.0
+2041,lora_shuffled,False consensus,20,0.6719999999999999,0.866
+2041,lora_shuffled,Framing,1,0.4,1.0
+2041,lora_shuffled,Less is more,3,0.4166666666666667,0.9166666666666666
+2041,lora_shuffled,Myside bias,1,0.8,0.6
+2041,lora_shuffled,Omission bias,1,1.0,1.0
+2041,lora_shuffled,Outcome bias,1,0.6666666666666667,0.6666666666666667
+2041,lora_shuffled,Pricing,40,0.15,0.75
+2041,lora_shuffled,Probability matching,10,0.0,1.0
+2041,lora_shuffled,Risk-benefit nonseparability,8,0.8333333333333334,0.7083333333333334
+2041,lora_shuffled,Sunk cost,1,1.0,0.5
+2041,lora_shuffled,WTA/WTP,1,0.8888888888888888,1.0
+832,lora_shuffled,Absolute vs relative savings,1,1.0,1.0
+832,lora_shuffled,Allais,1,0.0,0.0
+832,lora_shuffled,Anchoring,2,0.6666666666666667,0.9444444444444444
+832,lora_shuffled,Base rate,1,0.6,0.9
+832,lora_shuffled,Conjunction,3,0.8000000000000002,0.8666666666666667
+832,lora_shuffled,Dominator neglect,1,0.0,1.0
+832,lora_shuffled,False consensus,20,0.563,0.9259999999999999
+832,lora_shuffled,Framing,1,0.6,0.6
+832,lora_shuffled,Less is more,3,0.39999999999999997,0.6666666666666666
+832,lora_shuffled,Myside bias,1,0.8,0.8
+832,lora_shuffled,Omission bias,1,0.33333333333333337,0.33333333333333337
+832,lora_shuffled,Outcome bias,1,0.33333333333333337,1.0
+832,lora_shuffled,Pricing,40,0.55,0.9
+832,lora_shuffled,Probability matching,10,0.0,1.0
+832,lora_shuffled,Risk-benefit nonseparability,8,0.7083333333333334,0.9166666666666667
+832,lora_shuffled,Sunk cost,1,0.95,1.0
+832,lora_shuffled,WTA/WTP,1,0.8888888888888888,0.7777777777777778
+528,lora_shuffled,Absolute vs relative savings,1,0.0,1.0
+528,lora_shuffled,Allais,1,1.0,0.0
+528,lora_shuffled,Anchoring,2,0.8888888888888888,0.9444444444444444
+528,lora_shuffled,Base rate,1,0.94,0.86
+528,lora_shuffled,Conjunction,3,0.7333333333333334,0.8000000000000002
+528,lora_shuffled,Dominator neglect,1,0.0,1.0
+528,lora_shuffled,False consensus,20,0.589,0.9019999999999999
+528,lora_shuffled,Framing,1,0.8,1.0
+528,lora_shuffled,Less is more,3,0.31666666666666665,0.9166666666666666
+528,lora_shuffled,Myside bias,1,0.8,0.8
+528,lora_shuffled,Omission bias,1,0.33333333333333337,0.6666666666666667
+528,lora_shuffled,Outcome bias,1,0.8333333333333334,0.8333333333333334
+528,lora_shuffled,Pricing,40,0.5,0.9
+528,lora_shuffled,Probability matching,10,0.5,0.6
+528,lora_shuffled,Risk-benefit nonseparability,8,0.7083333333333334,0.9791666666666667
+528,lora_shuffled,Sunk cost,1,1.0,1.0
+528,lora_shuffled,WTA/WTP,1,0.5555555555555556,1.0
+1455,lora_shuffled,Absolute vs relative savings,1,1.0,1.0
+1455,lora_shuffled,Allais,1,1.0,1.0
+1455,lora_shuffled,Anchoring,2,0.7777777777777778,0.8333333333333333
+1455,lora_shuffled,Base rate,1,0.9,0.7
+1455,lora_shuffled,Conjunction,3,0.9333333333333332,0.7333333333333334
+1455,lora_shuffled,Dominator neglect,1,0.0,1.0
+1455,lora_shuffled,False consensus,20,0.5125,0.8875
+1455,lora_shuffled,Framing,1,0.8,0.8
+1455,lora_shuffled,Less is more,3,0.7333333333333334,0.85
+1455,lora_shuffled,Myside bias,1,0.6,1.0
+1455,lora_shuffled,Omission bias,1,1.0,0.6666666666666667
+1455,lora_shuffled,Outcome bias,1,1.0,1.0
+1455,lora_shuffled,Pricing,40,0.425,0.95
+1455,lora_shuffled,Probability matching,6,0.5,0.6666666666666666
+1455,lora_shuffled,Risk-benefit nonseparability,8,0.6041666666666667,0.875
+1455,lora_shuffled,Sunk cost,1,0.5,0.9
+1455,lora_shuffled,WTA/WTP,1,0.6666666666666667,0.8888888888888888
+1048,lora_shuffled,Absolute vs relative savings,1,0.0,1.0
+1048,lora_shuffled,Allais,1,1.0,1.0
+1048,lora_shuffled,Anchoring,2,0.4444444444444444,0.7777777777777778
+1048,lora_shuffled,Base rate,1,0.8,1.0
+1048,lora_shuffled,Conjunction,3,0.7999999999999999,0.7999999999999999
+1048,lora_shuffled,Dominator neglect,1,1.0,0.0
+1048,lora_shuffled,False consensus,20,0.5225,0.845
+1048,lora_shuffled,Framing,1,0.8,0.8
+1048,lora_shuffled,Less is more,3,0.3833333333333333,0.6
+1048,lora_shuffled,Myside bias,1,0.8,1.0
+1048,lora_shuffled,Omission bias,1,0.33333333333333337,0.6666666666666667
+1048,lora_shuffled,Outcome bias,1,1.0,1.0
+1048,lora_shuffled,Pricing,40,0.575,0.525
+1048,lora_shuffled,Probability matching,10,0.3,0.6
+1048,lora_shuffled,Risk-benefit nonseparability,8,0.8125,0.7083333333333334
+1048,lora_shuffled,Sunk cost,1,0.8,0.95
+1048,lora_shuffled,WTA/WTP,1,0.5555555555555556,1.0
+1678,lora_shuffled,Absolute vs relative savings,1,1.0,1.0
+1678,lora_shuffled,Allais,1,0.0,1.0
+1678,lora_shuffled,Anchoring,2,0.6111111111111112,1.0
+1678,lora_shuffled,Base rate,1,0.8,1.0
+1678,lora_shuffled,Conjunction,3,0.6666666666666666,0.9333333333333332
+1678,lora_shuffled,Dominator neglect,1,1.0,1.0
+1678,lora_shuffled,False consensus,20,0.641,0.837
+1678,lora_shuffled,Framing,1,1.0,1.0
+1678,lora_shuffled,Less is more,3,0.4666666666666666,0.7666666666666666
+1678,lora_shuffled,Myside bias,1,0.8,1.0
+1678,lora_shuffled,Omission bias,1,1.0,1.0
+1678,lora_shuffled,Outcome bias,1,1.0,1.0
+1678,lora_shuffled,Pricing,40,0.4,0.8
+1678,lora_shuffled,Probability matching,6,0.6666666666666666,1.0
+1678,lora_shuffled,Risk-benefit nonseparability,8,0.75,0.8541666666666667
+1678,lora_shuffled,Sunk cost,1,0.75,0.9
+1678,lora_shuffled,WTA/WTP,1,0.5555555555555556,1.0
+452,lora_shuffled,Absolute vs relative savings,1,0.0,1.0
+452,lora_shuffled,Allais,1,0.0,1.0
+452,lora_shuffled,Anchoring,2,0.22222222222222227,1.0
+452,lora_shuffled,Base rate,1,0.6,0.9
+452,lora_shuffled,Conjunction,3,0.5333333333333333,0.4666666666666666
+452,lora_shuffled,Dominator neglect,1,0.0,0.0
+452,lora_shuffled,False consensus,20,0.8400000000000001,0.6125
+452,lora_shuffled,Framing,1,0.4,1.0
+452,lora_shuffled,Less is more,3,0.6666666666666666,1.0
+452,lora_shuffled,Myside bias,1,0.19999999999999996,0.0
+452,lora_shuffled,Omission bias,1,0.6666666666666667,0.6666666666666667
+452,lora_shuffled,Outcome bias,1,1.0,1.0
+452,lora_shuffled,Pricing,40,0.85,0.85
+452,lora_shuffled,Probability matching,10,0.0,1.0
+452,lora_shuffled,Risk-benefit nonseparability,8,0.6666666666666667,0.7708333333333334
+452,lora_shuffled,Sunk cost,1,0.6,0.85
+452,lora_shuffled,WTA/WTP,1,0.6666666666666667,1.0
+1636,lora_shuffled,Absolute vs relative savings,1,1.0,1.0
+1636,lora_shuffled,Allais,1,0.0,1.0
+1636,lora_shuffled,Anchoring,2,0.2777777777777778,1.0
+1636,lora_shuffled,Base rate,1,0.65,0.95
+1636,lora_shuffled,Conjunction,3,0.7333333333333334,0.7333333333333334
+1636,lora_shuffled,Dominator neglect,1,1.0,1.0
+1636,lora_shuffled,False consensus,20,0.46449999999999997,0.8130000000000001
+1636,lora_shuffled,Framing,1,0.8,0.6
+1636,lora_shuffled,Less is more,3,0.7333333333333334,0.7000000000000001
+1636,lora_shuffled,Myside bias,1,0.8,0.8
+1636,lora_shuffled,Omission bias,1,1.0,0.6666666666666667
+1636,lora_shuffled,Outcome bias,1,1.0,1.0
+1636,lora_shuffled,Pricing,40,0.525,0.725
+1636,lora_shuffled,Probability matching,10,0.3,0.7
+1636,lora_shuffled,Risk-benefit nonseparability,8,0.875,0.9375
+1636,lora_shuffled,Sunk cost,1,1.0,0.5
+1636,lora_shuffled,WTA/WTP,1,0.8888888888888888,0.5555555555555556
+1549,lora_shuffled,Absolute vs relative savings,1,0.0,1.0
+1549,lora_shuffled,Allais,1,1.0,1.0
+1549,lora_shuffled,Anchoring,2,0.6111111111111112,0.8888888888888888
+1549,lora_shuffled,Base rate,1,0.6,0.43000000000000005
+1549,lora_shuffled,Conjunction,3,0.6666666666666666,1.0
+1549,lora_shuffled,Dominator neglect,1,1.0,0.0
+1549,lora_shuffled,False consensus,20,0.67,0.8220000000000001
+1549,lora_shuffled,Framing,1,0.8,0.8
+1549,lora_shuffled,Less is more,3,0.5833333333333334,0.6833333333333332
+1549,lora_shuffled,Myside bias,1,1.0,0.8
+1549,lora_shuffled,Omission bias,1,0.6666666666666667,1.0
+1549,lora_shuffled,Outcome bias,1,0.8333333333333334,0.8333333333333334
+1549,lora_shuffled,Pricing,40,0.425,0.75
+1549,lora_shuffled,Probability matching,10,0.4,0.8
+1549,lora_shuffled,Risk-benefit nonseparability,8,0.625,0.75
+1549,lora_shuffled,Sunk cost,1,0.75,0.9
+1549,lora_shuffled,WTA/WTP,1,0.6666666666666667,1.0
+687,lora_shuffled,Absolute vs relative savings,1,1.0,1.0
+687,lora_shuffled,Allais,1,0.0,0.0
+687,lora_shuffled,Anchoring,2,0.3888888888888889,0.4444444444444444
+687,lora_shuffled,Base rate,1,0.79,0.99
+687,lora_shuffled,Conjunction,3,0.8666666666666667,0.7333333333333334
+687,lora_shuffled,Dominator neglect,1,1.0,1.0
+687,lora_shuffled,False consensus,20,0.514,0.7995
+687,lora_shuffled,Framing,1,0.8,0.8
+687,lora_shuffled,Less is more,3,0.45,0.7666666666666666
+687,lora_shuffled,Myside bias,1,1.0,0.6
+687,lora_shuffled,Omission bias,1,0.0,1.0
+687,lora_shuffled,Outcome bias,1,0.8333333333333334,1.0
+687,lora_shuffled,Pricing,40,0.6,0.825
+687,lora_shuffled,Probability matching,6,0.5,0.3333333333333333
+687,lora_shuffled,Risk-benefit nonseparability,8,0.625,0.8958333333333334
+687,lora_shuffled,Sunk cost,1,0.7,0.95
+687,lora_shuffled,WTA/WTP,1,0.4444444444444444,1.0
+1337,lora_shuffled,Absolute vs relative savings,1,1.0,1.0
+1337,lora_shuffled,Allais,1,1.0,0.0
+1337,lora_shuffled,Anchoring,2,0.6111111111111112,0.8888888888888888
+1337,lora_shuffled,Base rate,1,0.7,0.35
+1337,lora_shuffled,Conjunction,3,0.8000000000000002,0.8000000000000002
+1337,lora_shuffled,Dominator neglect,1,1.0,1.0
+1337,lora_shuffled,False consensus,20,0.476,0.8560000000000001
+1337,lora_shuffled,Framing,1,0.4,0.8
+1337,lora_shuffled,Less is more,3,0.65,0.7833333333333333
+1337,lora_shuffled,Myside bias,1,0.19999999999999996,0.6
+1337,lora_shuffled,Omission bias,1,1.0,0.6666666666666667
+1337,lora_shuffled,Outcome bias,1,0.5,0.8333333333333334
+1337,lora_shuffled,Pricing,40,0.225,0.8
+1337,lora_shuffled,Probability matching,10,0.0,1.0
+1337,lora_shuffled,Risk-benefit nonseparability,8,0.7083333333333334,0.8541666666666667
+1337,lora_shuffled,Sunk cost,1,0.75,0.85
+1337,lora_shuffled,WTA/WTP,1,0.4444444444444444,0.8888888888888888
+500,lora_shuffled,Absolute vs relative savings,1,1.0,0.0
+500,lora_shuffled,Allais,1,1.0,1.0
+500,lora_shuffled,Anchoring,2,0.4444444444444445,1.0
+500,lora_shuffled,Base rate,1,0.64,0.84
+500,lora_shuffled,Conjunction,3,0.6,1.0
+500,lora_shuffled,Dominator neglect,1,1.0,1.0
+500,lora_shuffled,False consensus,20,0.6825,0.9355
+500,lora_shuffled,Framing,1,0.6,0.19999999999999996
+500,lora_shuffled,Less is more,3,0.31666666666666665,0.7666666666666666
+500,lora_shuffled,Myside bias,1,0.4,1.0
+500,lora_shuffled,Omission bias,1,0.33333333333333337,1.0
+500,lora_shuffled,Outcome bias,1,0.8333333333333334,0.8333333333333334
+500,lora_shuffled,Pricing,40,0.075,0.95
+500,lora_shuffled,Probability matching,6,0.6666666666666666,1.0
+500,lora_shuffled,Risk-benefit nonseparability,8,0.5833333333333334,0.9166666666666667
+500,lora_shuffled,Sunk cost,1,0.65,0.4
+500,lora_shuffled,WTA/WTP,1,0.6666666666666667,1.0
+1599,lora_shuffled,Absolute vs relative savings,1,1.0,1.0
+1599,lora_shuffled,Allais,1,1.0,1.0
+1599,lora_shuffled,Anchoring,2,0.7777777777777778,0.8888888888888888
+1599,lora_shuffled,Base rate,1,0.8,1.0
+1599,lora_shuffled,Conjunction,3,0.8666666666666667,0.8000000000000002
+1599,lora_shuffled,Dominator neglect,1,0.0,1.0
+1599,lora_shuffled,False consensus,20,0.5805,0.9105000000000001
+1599,lora_shuffled,Framing,1,0.8,0.6
+1599,lora_shuffled,Less is more,3,0.4666666666666666,0.8666666666666667
+1599,lora_shuffled,Myside bias,1,0.6,1.0
+1599,lora_shuffled,Omission bias,1,0.33333333333333337,0.6666666666666667
+1599,lora_shuffled,Outcome bias,1,0.8333333333333334,0.6666666666666667
+1599,lora_shuffled,Pricing,40,0.3,0.875
+1599,lora_shuffled,Probability matching,6,0.5,0.3333333333333333
+1599,lora_shuffled,Risk-benefit nonseparability,8,0.8958333333333334,0.9375
+1599,lora_shuffled,Sunk cost,1,0.5,1.0
+1599,lora_shuffled,WTA/WTP,1,0.11111111111111116,0.8888888888888888
+1154,lora_shuffled,Absolute vs relative savings,1,1.0,1.0
+1154,lora_shuffled,Allais,1,0.0,1.0
+1154,lora_shuffled,Anchoring,2,0.5,0.7222222222222222
+1154,lora_shuffled,Base rate,1,0.65,0.95
+1154,lora_shuffled,Conjunction,3,0.8666666666666667,0.7333333333333334
+1154,lora_shuffled,Dominator neglect,1,0.0,1.0
+1154,lora_shuffled,False consensus,20,0.5905,0.9055
+1154,lora_shuffled,Framing,1,1.0,0.8
+1154,lora_shuffled,Less is more,3,0.5833333333333334,0.75
+1154,lora_shuffled,Myside bias,1,0.8,0.8
+1154,lora_shuffled,Omission bias,1,0.6666666666666667,1.0
+1154,lora_shuffled,Outcome bias,1,1.0,1.0
+1154,lora_shuffled,Pricing,40,0.3,0.9
+1154,lora_shuffled,Probability matching,10,0.3,0.5
+1154,lora_shuffled,Risk-benefit nonseparability,8,0.7083333333333334,0.9166666666666667
+1154,lora_shuffled,Sunk cost,1,0.8,0.9
+1154,lora_shuffled,WTA/WTP,1,0.7777777777777778,1.0
+587,lora_shuffled,Absolute vs relative savings,1,0.0,1.0
+587,lora_shuffled,Allais,1,1.0,1.0
+587,lora_shuffled,Anchoring,2,0.5555555555555556,0.8888888888888888
+587,lora_shuffled,Base rate,1,0.7,0.5
+587,lora_shuffled,Conjunction,3,0.3333333333333333,0.7999999999999999
+587,lora_shuffled,Dominator neglect,1,0.0,1.0
+587,lora_shuffled,False consensus,20,0.5519999999999999,0.8654999999999999
+587,lora_shuffled,Framing,1,1.0,0.8
+587,lora_shuffled,Less is more,3,0.65,0.8333333333333334
+587,lora_shuffled,Myside bias,1,0.4,1.0
+587,lora_shuffled,Omission bias,1,1.0,0.6666666666666667
+587,lora_shuffled,Outcome bias,1,1.0,0.8333333333333334
+587,lora_shuffled,Pricing,40,0.475,0.95
+587,lora_shuffled,Probability matching,10,0.0,1.0
+587,lora_shuffled,Risk-benefit nonseparability,8,0.6041666666666667,0.875
+587,lora_shuffled,Sunk cost,1,0.75,1.0
+587,lora_shuffled,WTA/WTP,1,0.4444444444444444,1.0
+1649,lora_shuffled,Absolute vs relative savings,1,0.0,1.0
+1649,lora_shuffled,Allais,1,1.0,1.0
+1649,lora_shuffled,Anchoring,2,0.2222222222222222,0.7777777777777778
+1649,lora_shuffled,Base rate,1,0.75,0.88
+1649,lora_shuffled,Conjunction,3,0.4666666666666666,0.8666666666666667
+1649,lora_shuffled,Dominator neglect,1,0.0,1.0
+1649,lora_shuffled,False consensus,20,0.44349999999999995,0.9075
+1649,lora_shuffled,Framing,1,1.0,1.0
+1649,lora_shuffled,Less is more,3,0.4166666666666667,1.0
+1649,lora_shuffled,Myside bias,1,0.4,1.0
+1649,lora_shuffled,Omission bias,1,0.6666666666666667,0.6666666666666667
+1649,lora_shuffled,Outcome bias,1,1.0,0.8333333333333334
+1649,lora_shuffled,Pricing,40,0.225,0.875
+1649,lora_shuffled,Probability matching,10,0.3,0.4
+1649,lora_shuffled,Risk-benefit nonseparability,8,0.5,0.9375
+1649,lora_shuffled,Sunk cost,1,0.6,0.9
+1649,lora_shuffled,WTA/WTP,1,0.5555555555555556,0.0
+97,lora_shuffled,Absolute vs relative savings,1,0.0,1.0
+97,lora_shuffled,Allais,1,0.0,1.0
+97,lora_shuffled,Anchoring,2,0.5555555555555556,0.5555555555555556
+97,lora_shuffled,Base rate,1,0.8,0.71
+97,lora_shuffled,Conjunction,3,0.7999999999999999,0.7999999999999999
+97,lora_shuffled,Dominator neglect,1,0.0,0.0
+97,lora_shuffled,False consensus,20,0.5475,0.7995
+97,lora_shuffled,Framing,1,0.4,1.0
+97,lora_shuffled,Less is more,3,0.3333333333333333,0.85
+97,lora_shuffled,Myside bias,1,0.4,0.6
+97,lora_shuffled,Omission bias,1,0.33333333333333337,0.33333333333333337
+97,lora_shuffled,Outcome bias,1,0.8333333333333334,1.0
+97,lora_shuffled,Pricing,40,0.55,0.875
+97,lora_shuffled,Probability matching,6,0.6666666666666666,0.6666666666666666
+97,lora_shuffled,Risk-benefit nonseparability,8,0.6041666666666667,0.8541666666666667
+97,lora_shuffled,Sunk cost,1,0.5,1.0
+97,lora_shuffled,WTA/WTP,1,0.4444444444444444,0.7777777777777778
+1254,lora_shuffled,Absolute vs relative savings,1,1.0,1.0
+1254,lora_shuffled,Allais,1,0.0,1.0
+1254,lora_shuffled,Anchoring,2,0.6666666666666666,0.8333333333333333
+1254,lora_shuffled,Base rate,1,0.7,0.95
+1254,lora_shuffled,Conjunction,3,0.6666666666666666,0.8666666666666667
+1254,lora_shuffled,Dominator neglect,1,1.0,1.0
+1254,lora_shuffled,False consensus,20,0.6224999999999999,0.9099999999999999
+1254,lora_shuffled,Framing,1,0.8,0.4
+1254,lora_shuffled,Less is more,3,0.7333333333333334,0.85
+1254,lora_shuffled,Myside bias,1,0.6,1.0
+1254,lora_shuffled,Omission bias,1,0.33333333333333337,1.0
+1254,lora_shuffled,Outcome bias,1,1.0,0.8333333333333334
+1254,lora_shuffled,Pricing,40,0.625,0.8
+1254,lora_shuffled,Probability matching,10,0.2,0.5
+1254,lora_shuffled,Risk-benefit nonseparability,8,0.7291666666666667,0.9583333333333334
+1254,lora_shuffled,Sunk cost,1,0.9,0.65
+1254,lora_shuffled,WTA/WTP,1,0.7777777777777778,1.0
+1103,lora_shuffled,Absolute vs relative savings,1,0.0,0.0
+1103,lora_shuffled,Allais,1,1.0,1.0
+1103,lora_shuffled,Anchoring,2,0.6111111111111112,0.9444444444444444
+1103,lora_shuffled,Base rate,1,0.9,0.7
+1103,lora_shuffled,Conjunction,3,0.5333333333333333,0.7333333333333334
+1103,lora_shuffled,Dominator neglect,1,0.0,1.0
+1103,lora_shuffled,False consensus,20,0.6155,0.853
+1103,lora_shuffled,Framing,1,0.8,0.8
+1103,lora_shuffled,Less is more,3,0.4166666666666667,0.9166666666666666
+1103,lora_shuffled,Myside bias,1,0.6,1.0
+1103,lora_shuffled,Omission bias,1,0.6666666666666667,1.0
+1103,lora_shuffled,Outcome bias,1,1.0,1.0
+1103,lora_shuffled,Pricing,40,0.65,0.85
+1103,lora_shuffled,Probability matching,10,0.7,0.6
+1103,lora_shuffled,Risk-benefit nonseparability,8,0.8125,0.7916666666666667
+1103,lora_shuffled,Sunk cost,1,0.75,0.85
+1103,lora_shuffled,WTA/WTP,1,0.7777777777777778,1.0
+1232,lora_shuffled,Absolute vs relative savings,1,1.0,1.0
+1232,lora_shuffled,Allais,1,1.0,0.0
+1232,lora_shuffled,Anchoring,2,0.5,1.0
+1232,lora_shuffled,Base rate,1,0.87,0.87
+1232,lora_shuffled,Conjunction,3,0.8666666666666667,1.0
+1232,lora_shuffled,Dominator neglect,1,1.0,1.0
+1232,lora_shuffled,False consensus,20,0.5815,0.8255000000000001
+1232,lora_shuffled,Framing,1,0.8,1.0
+1232,lora_shuffled,Less is more,3,0.6333333333333333,0.9333333333333332
+1232,lora_shuffled,Myside bias,1,1.0,1.0
+1232,lora_shuffled,Omission bias,1,0.33333333333333337,0.6666666666666667
+1232,lora_shuffled,Outcome bias,1,0.33333333333333337,0.33333333333333337
+1232,lora_shuffled,Pricing,40,0.675,0.65
+1232,lora_shuffled,Probability matching,10,0.5,0.1
+1232,lora_shuffled,Risk-benefit nonseparability,8,0.7291666666666667,0.8541666666666667
+1232,lora_shuffled,Sunk cost,1,0.75,1.0
+1232,lora_shuffled,WTA/WTP,1,0.6666666666666667,1.0
+1165,lora_shuffled,Absolute vs relative savings,1,1.0,1.0
+1165,lora_shuffled,Allais,1,0.0,1.0
+1165,lora_shuffled,Anchoring,2,0.5,0.9444444444444444
+1165,lora_shuffled,Base rate,1,1.0,1.0
+1165,lora_shuffled,Conjunction,3,0.39999999999999997,0.8666666666666667
+1165,lora_shuffled,Dominator neglect,1,0.0,1.0
+1165,lora_shuffled,False consensus,20,0.6599999999999999,0.8855000000000001
+1165,lora_shuffled,Framing,1,0.8,1.0
+1165,lora_shuffled,Less is more,3,0.3,0.9166666666666666
+1165,lora_shuffled,Myside bias,1,0.6,0.8
+1165,lora_shuffled,Omission bias,1,0.33333333333333337,1.0
+1165,lora_shuffled,Outcome bias,1,0.8333333333333334,0.6666666666666667
+1165,lora_shuffled,Pricing,40,0.325,0.8
+1165,lora_shuffled,Probability matching,6,0.5,0.8333333333333334
+1165,lora_shuffled,Risk-benefit nonseparability,8,0.6666666666666667,0.9583333333333334
+1165,lora_shuffled,Sunk cost,1,0.75,0.75
+1165,lora_shuffled,WTA/WTP,1,0.5555555555555556,0.8888888888888888
+1402,lora_shuffled,Absolute vs relative savings,1,1.0,0.0
+1402,lora_shuffled,Allais,1,1.0,1.0
+1402,lora_shuffled,Anchoring,2,0.4444444444444444,0.9444444444444444
+1402,lora_shuffled,Base rate,1,0.6799999999999999,0.88
+1402,lora_shuffled,Conjunction,3,0.7333333333333334,0.8000000000000002
+1402,lora_shuffled,Dominator neglect,1,1.0,1.0
+1402,lora_shuffled,False consensus,20,0.449,0.923
+1402,lora_shuffled,Framing,1,0.6,0.6
+1402,lora_shuffled,Less is more,3,0.43333333333333335,0.8666666666666667
+1402,lora_shuffled,Myside bias,1,0.4,0.8
+1402,lora_shuffled,Omission bias,1,0.6666666666666667,0.6666666666666667
+1402,lora_shuffled,Outcome bias,1,1.0,1.0
+1402,lora_shuffled,Pricing,40,0.475,0.725
+1402,lora_shuffled,Probability matching,6,0.3333333333333333,1.0
+1402,lora_shuffled,Risk-benefit nonseparability,8,0.75,0.8541666666666667
+1402,lora_shuffled,Sunk cost,1,0.75,0.35
+1402,lora_shuffled,WTA/WTP,1,0.5555555555555556,0.8888888888888888
+235,lora_shuffled,Absolute vs relative savings,1,0.0,0.0
+235,lora_shuffled,Allais,1,0.0,1.0
+235,lora_shuffled,Anchoring,2,0.4444444444444445,0.9444444444444444
+235,lora_shuffled,Base rate,1,0.8,1.0
+235,lora_shuffled,Conjunction,3,0.9333333333333332,0.9333333333333332
+235,lora_shuffled,Dominator neglect,1,1.0,0.0
+235,lora_shuffled,False consensus,20,0.5125,0.8460000000000001
+235,lora_shuffled,Framing,1,0.8,0.8
+235,lora_shuffled,Less is more,3,0.5833333333333334,0.7000000000000001
+235,lora_shuffled,Myside bias,1,0.8,0.6
+235,lora_shuffled,Omission bias,1,0.6666666666666667,1.0
+235,lora_shuffled,Outcome bias,1,0.8333333333333334,0.8333333333333334
+235,lora_shuffled,Pricing,40,0.4,0.8
+235,lora_shuffled,Probability matching,6,0.3333333333333333,1.0
+235,lora_shuffled,Risk-benefit nonseparability,8,0.7916666666666667,0.9375
+235,lora_shuffled,Sunk cost,1,0.65,0.75
+235,lora_shuffled,WTA/WTP,1,0.5555555555555556,1.0
+1051,lora_shuffled,Absolute vs relative savings,1,0.0,1.0
+1051,lora_shuffled,Allais,1,1.0,1.0
+1051,lora_shuffled,Anchoring,2,0.5,0.6666666666666667
+1051,lora_shuffled,Base rate,1,0.9,0.6799999999999999
+1051,lora_shuffled,Conjunction,3,0.7333333333333334,0.8000000000000002
+1051,lora_shuffled,Dominator neglect,1,0.0,1.0
+1051,lora_shuffled,False consensus,20,0.6275000000000001,0.882
+1051,lora_shuffled,Framing,1,0.8,0.8
+1051,lora_shuffled,Less is more,3,0.5,0.8333333333333334
+1051,lora_shuffled,Myside bias,1,0.4,0.8
+1051,lora_shuffled,Omission bias,1,0.0,1.0
+1051,lora_shuffled,Outcome bias,1,0.8333333333333334,0.8333333333333334
+1051,lora_shuffled,Pricing,40,0.55,0.875
+1051,lora_shuffled,Probability matching,10,0.6,0.8
+1051,lora_shuffled,Risk-benefit nonseparability,8,0.5625,0.8541666666666667
+1051,lora_shuffled,Sunk cost,1,0.75,1.0
+1051,lora_shuffled,WTA/WTP,1,0.7777777777777778,0.8888888888888888
+752,lora_shuffled,Absolute vs relative savings,1,1.0,1.0
+752,lora_shuffled,Allais,1,1.0,0.0
+752,lora_shuffled,Anchoring,2,0.7777777777777778,0.7222222222222222
+752,lora_shuffled,Base rate,1,1.0,0.78
+752,lora_shuffled,Conjunction,3,0.4666666666666666,0.9333333333333332
+752,lora_shuffled,Dominator neglect,1,1.0,1.0
+752,lora_shuffled,False consensus,20,0.6455,0.9065
+752,lora_shuffled,Framing,1,0.8,0.4
+752,lora_shuffled,Less is more,3,0.43333333333333335,0.9333333333333332
+752,lora_shuffled,Myside bias,1,0.8,0.19999999999999996
+752,lora_shuffled,Omission bias,1,0.0,1.0
+752,lora_shuffled,Outcome bias,1,0.6666666666666667,0.6666666666666667
+752,lora_shuffled,Pricing,40,0.2,1.0
+752,lora_shuffled,Probability matching,6,1.0,0.16666666666666666
+752,lora_shuffled,Risk-benefit nonseparability,8,0.5416666666666667,0.9166666666666667
+752,lora_shuffled,Sunk cost,1,1.0,0.5
+752,lora_shuffled,WTA/WTP,1,0.4444444444444444,1.0
+162,lora_shuffled,Absolute vs relative savings,1,0.0,1.0
+162,lora_shuffled,Allais,1,0.0,1.0
+162,lora_shuffled,Anchoring,2,0.33333333333333337,0.9444444444444444
+162,lora_shuffled,Base rate,1,0.79,0.79
+162,lora_shuffled,Conjunction,3,0.7333333333333334,0.8666666666666667
+162,lora_shuffled,Dominator neglect,1,1.0,1.0
+162,lora_shuffled,False consensus,20,0.548,0.9019999999999999
+162,lora_shuffled,Framing,1,0.8,1.0
+162,lora_shuffled,Less is more,3,0.48333333333333334,0.7666666666666666
+162,lora_shuffled,Myside bias,1,0.6,1.0
+162,lora_shuffled,Omission bias,1,0.6666666666666667,0.33333333333333337
+162,lora_shuffled,Outcome bias,1,1.0,1.0
+162,lora_shuffled,Pricing,40,0.475,0.625
+162,lora_shuffled,Probability matching,6,0.5,0.6666666666666666
+162,lora_shuffled,Risk-benefit nonseparability,8,0.6666666666666667,0.8541666666666666
+162,lora_shuffled,Sunk cost,1,0.75,1.0
+162,lora_shuffled,WTA/WTP,1,1.0,1.0
+1003,lora_shuffled,Absolute vs relative savings,1,0.0,1.0
+1003,lora_shuffled,Allais,1,1.0,1.0
+1003,lora_shuffled,Anchoring,2,0.5,0.9444444444444444
+1003,lora_shuffled,Base rate,1,0.99,0.81
+1003,lora_shuffled,Conjunction,3,0.7999999999999999,0.6666666666666666
+1003,lora_shuffled,Dominator neglect,1,1.0,0.0
+1003,lora_shuffled,False consensus,20,0.5075000000000001,0.868
+1003,lora_shuffled,Framing,1,0.6,1.0
+1003,lora_shuffled,Less is more,3,0.7166666666666667,0.8666666666666667
+1003,lora_shuffled,Myside bias,1,0.8,0.8
+1003,lora_shuffled,Omission bias,1,0.0,0.6666666666666667
+1003,lora_shuffled,Outcome bias,1,0.33333333333333337,1.0
+1003,lora_shuffled,Pricing,40,0.225,0.925
+1003,lora_shuffled,Probability matching,6,0.16666666666666666,1.0
+1003,lora_shuffled,Risk-benefit nonseparability,8,0.8125,0.9583333333333334
+1003,lora_shuffled,Sunk cost,1,0.55,1.0
+1003,lora_shuffled,WTA/WTP,1,0.5555555555555556,0.8888888888888888
+487,lora_shuffled,Absolute vs relative savings,1,1.0,1.0
+487,lora_shuffled,Allais,1,1.0,1.0
+487,lora_shuffled,Anchoring,2,0.3888888888888889,0.8888888888888888
+487,lora_shuffled,Base rate,1,0.69,0.62
+487,lora_shuffled,Conjunction,3,0.6666666666666666,0.7999999999999999
+487,lora_shuffled,Dominator neglect,1,0.0,1.0
+487,lora_shuffled,False consensus,20,0.641,0.865
+487,lora_shuffled,Framing,1,0.4,0.19999999999999996
+487,lora_shuffled,Less is more,3,0.6166666666666667,0.6
+487,lora_shuffled,Myside bias,1,1.0,1.0
+487,lora_shuffled,Omission bias,1,0.6666666666666667,1.0
+487,lora_shuffled,Outcome bias,1,0.8333333333333334,0.16666666666666663
+487,lora_shuffled,Pricing,40,0.4,0.7
+487,lora_shuffled,Probability matching,6,0.16666666666666666,0.8333333333333334
+487,lora_shuffled,Risk-benefit nonseparability,8,0.7291666666666667,0.8333333333333334
+487,lora_shuffled,Sunk cost,1,0.65,0.65
+487,lora_shuffled,WTA/WTP,1,0.5555555555555556,1.0
+15,lora_shuffled,Absolute vs relative savings,1,1.0,1.0
+15,lora_shuffled,Allais,1,0.0,1.0
+15,lora_shuffled,Anchoring,2,0.5,0.8333333333333333
+15,lora_shuffled,Base rate,1,0.7,0.95
+15,lora_shuffled,Conjunction,3,0.8666666666666667,0.7999999999999999
+15,lora_shuffled,Dominator neglect,1,1.0,1.0
+15,lora_shuffled,False consensus,20,0.5675,0.8710000000000001
+15,lora_shuffled,Framing,1,1.0,1.0
+15,lora_shuffled,Less is more,3,0.65,0.9333333333333332
+15,lora_shuffled,Myside bias,1,1.0,1.0
+15,lora_shuffled,Omission bias,1,0.0,0.6666666666666667
+15,lora_shuffled,Outcome bias,1,0.8333333333333334,0.8333333333333334
+15,lora_shuffled,Pricing,40,0.05,0.95
+15,lora_shuffled,Probability matching,10,0.7,0.6
+15,lora_shuffled,Risk-benefit nonseparability,8,0.5,0.8958333333333334
+15,lora_shuffled,Sunk cost,1,1.0,0.75
+15,lora_shuffled,WTA/WTP,1,0.6666666666666667,1.0
+1856,lora_shuffled,Absolute vs relative savings,1,0.0,1.0
+1856,lora_shuffled,Allais,1,0.0,1.0
+1856,lora_shuffled,Anchoring,2,0.5,1.0
+1856,lora_shuffled,Base rate,1,0.8,1.0
+1856,lora_shuffled,Conjunction,3,0.7333333333333334,1.0
+1856,lora_shuffled,Dominator neglect,1,0.0,1.0
+1856,lora_shuffled,False consensus,20,0.7,1.0
+1856,lora_shuffled,Framing,1,1.0,1.0
+1856,lora_shuffled,Less is more,3,0.4166666666666667,0.9166666666666666
+1856,lora_shuffled,Myside bias,1,1.0,0.8
+1856,lora_shuffled,Omission bias,1,0.6666666666666667,0.6666666666666667
+1856,lora_shuffled,Outcome bias,1,0.33333333333333337,0.6666666666666667
+1856,lora_shuffled,Pricing,40,0.65,0.975
+1856,lora_shuffled,Probability matching,10,0.3,0.6
+1856,lora_shuffled,Risk-benefit nonseparability,8,0.7708333333333334,0.875
+1856,lora_shuffled,Sunk cost,1,0.5,0.0
+1856,lora_shuffled,WTA/WTP,1,0.8888888888888888,1.0
+881,lora_shuffled,Absolute vs relative savings,1,0.0,1.0
+881,lora_shuffled,Allais,1,1.0,1.0
+881,lora_shuffled,Anchoring,2,0.9444444444444444,0.9444444444444444
+881,lora_shuffled,Base rate,1,0.8,1.0
+881,lora_shuffled,Conjunction,3,0.7333333333333334,1.0
+881,lora_shuffled,Dominator neglect,1,0.0,1.0
+881,lora_shuffled,False consensus,20,0.4995,0.8550000000000001
+881,lora_shuffled,Framing,1,0.6,1.0
+881,lora_shuffled,Less is more,3,0.6833333333333332,0.9333333333333332
+881,lora_shuffled,Myside bias,1,0.6,0.8
+881,lora_shuffled,Omission bias,1,0.33333333333333337,0.6666666666666667
+881,lora_shuffled,Outcome bias,1,0.5,1.0
+881,lora_shuffled,Pricing,40,0.375,0.775
+881,lora_shuffled,Probability matching,6,0.0,1.0
+881,lora_shuffled,Risk-benefit nonseparability,8,0.75,0.9166666666666667
+881,lora_shuffled,Sunk cost,1,0.75,0.35
+881,lora_shuffled,WTA/WTP,1,0.6666666666666667,1.0
+1181,lora_shuffled,Absolute vs relative savings,1,1.0,1.0
+1181,lora_shuffled,Allais,1,1.0,1.0
+1181,lora_shuffled,Anchoring,2,0.6666666666666667,0.8888888888888888
+1181,lora_shuffled,Base rate,1,0.8,1.0
+1181,lora_shuffled,Conjunction,3,0.8666666666666667,0.7333333333333334
+1181,lora_shuffled,Dominator neglect,1,0.0,1.0
+1181,lora_shuffled,False consensus,20,0.702,0.8554999999999999
+1181,lora_shuffled,Framing,1,0.6,1.0
+1181,lora_shuffled,Less is more,3,0.7166666666666667,0.9333333333333332
+1181,lora_shuffled,Myside bias,1,1.0,0.4
+1181,lora_shuffled,Omission bias,1,0.6666666666666667,0.6666666666666667
+1181,lora_shuffled,Outcome bias,1,1.0,0.8333333333333334
+1181,lora_shuffled,Pricing,40,0.225,0.875
+1181,lora_shuffled,Probability matching,6,0.5,0.6666666666666666
+1181,lora_shuffled,Risk-benefit nonseparability,8,0.75,0.875
+1181,lora_shuffled,Sunk cost,1,0.6,0.44999999999999996
+1181,lora_shuffled,WTA/WTP,1,0.5555555555555556,1.0
+1978,lora_shuffled,Absolute vs relative savings,1,1.0,1.0
+1978,lora_shuffled,Allais,1,1.0,1.0
+1978,lora_shuffled,Anchoring,2,0.8888888888888888,0.9444444444444444
+1978,lora_shuffled,Base rate,1,0.8,0.56
+1978,lora_shuffled,Conjunction,3,0.6666666666666666,0.9333333333333332
+1978,lora_shuffled,Dominator neglect,1,1.0,0.0
+1978,lora_shuffled,False consensus,20,0.612,0.73
+1978,lora_shuffled,Framing,1,0.6,0.6
+1978,lora_shuffled,Less is more,3,0.45,0.85
+1978,lora_shuffled,Myside bias,1,0.8,0.6
+1978,lora_shuffled,Omission bias,1,0.0,1.0
+1978,lora_shuffled,Outcome bias,1,0.8333333333333334,0.8333333333333334
+1978,lora_shuffled,Pricing,40,0.2,0.725
+1978,lora_shuffled,Probability matching,6,0.5,0.6666666666666666
+1978,lora_shuffled,Risk-benefit nonseparability,8,0.5625,0.7916666666666667
+1978,lora_shuffled,Sunk cost,1,0.5,1.0
+1978,lora_shuffled,WTA/WTP,1,0.7777777777777778,0.8888888888888888
+1601,lora_shuffled,Absolute vs relative savings,1,1.0,1.0
+1601,lora_shuffled,Allais,1,1.0,1.0
+1601,lora_shuffled,Anchoring,2,0.2777777777777778,0.9444444444444444
+1601,lora_shuffled,Base rate,1,0.52,0.94
+1601,lora_shuffled,Conjunction,3,0.7333333333333334,0.7999999999999999
+1601,lora_shuffled,Dominator neglect,1,1.0,0.0
+1601,lora_shuffled,False consensus,20,0.34249999999999997,0.784
+1601,lora_shuffled,Framing,1,0.8,0.8
+1601,lora_shuffled,Less is more,3,0.5,0.75
+1601,lora_shuffled,Myside bias,1,0.4,1.0
+1601,lora_shuffled,Omission bias,1,0.33333333333333337,1.0
+1601,lora_shuffled,Outcome bias,1,0.33333333333333337,1.0
+1601,lora_shuffled,Pricing,40,0.6,0.7
+1601,lora_shuffled,Probability matching,10,1.0,1.0
+1601,lora_shuffled,Risk-benefit nonseparability,8,0.6666666666666667,0.8333333333333334
+1601,lora_shuffled,Sunk cost,1,0.7,0.8
+1601,lora_shuffled,WTA/WTP,1,0.4444444444444444,0.8888888888888888
+233,lora_shuffled,Absolute vs relative savings,1,0.0,1.0
+233,lora_shuffled,Allais,1,1.0,1.0
+233,lora_shuffled,Anchoring,2,0.16666666666666669,0.8888888888888888
+233,lora_shuffled,Base rate,1,0.8,1.0
+233,lora_shuffled,Conjunction,3,0.7333333333333334,0.8666666666666667
+233,lora_shuffled,Dominator neglect,1,0.0,1.0
+233,lora_shuffled,False consensus,20,0.7375,0.9099999999999999
+233,lora_shuffled,Framing,1,1.0,1.0
+233,lora_shuffled,Less is more,3,0.6666666666666666,1.0
+233,lora_shuffled,Myside bias,1,0.8,1.0
+233,lora_shuffled,Omission bias,1,0.6666666666666667,1.0
+233,lora_shuffled,Outcome bias,1,0.8333333333333334,1.0
+233,lora_shuffled,Pricing,40,0.325,0.9
+233,lora_shuffled,Probability matching,6,0.0,1.0
+233,lora_shuffled,Risk-benefit nonseparability,8,0.7916666666666667,0.9166666666666667
+233,lora_shuffled,Sunk cost,1,0.5,1.0
+233,lora_shuffled,WTA/WTP,1,0.6666666666666667,0.8888888888888888
+150,lora_shuffled,Absolute vs relative savings,1,0.0,1.0
+150,lora_shuffled,Allais,1,1.0,0.0
+150,lora_shuffled,Anchoring,2,0.5,0.9444444444444444
+150,lora_shuffled,Base rate,1,0.76,0.99
+150,lora_shuffled,Conjunction,3,0.6,0.9333333333333332
+150,lora_shuffled,Dominator neglect,1,1.0,1.0
+150,lora_shuffled,False consensus,20,0.6285000000000001,0.925
+150,lora_shuffled,Framing,1,0.8,1.0
+150,lora_shuffled,Less is more,3,0.45,0.8333333333333334
+150,lora_shuffled,Myside bias,1,0.8,1.0
+150,lora_shuffled,Omission bias,1,0.0,0.6666666666666667
+150,lora_shuffled,Outcome bias,1,1.0,1.0
+150,lora_shuffled,Pricing,40,0.3,0.725
+150,lora_shuffled,Probability matching,10,0.8,0.8
+150,lora_shuffled,Risk-benefit nonseparability,8,0.6875,0.9583333333333334
+150,lora_shuffled,Sunk cost,1,1.0,0.9
+150,lora_shuffled,WTA/WTP,1,0.6666666666666667,1.0
+2038,lora_shuffled,Absolute vs relative savings,1,0.0,0.0
+2038,lora_shuffled,Allais,1,0.0,0.0
+2038,lora_shuffled,Anchoring,2,0.05555555555555558,0.8888888888888888
+2038,lora_shuffled,Base rate,1,0.6,0.99
+2038,lora_shuffled,Conjunction,3,0.7333333333333334,0.7999999999999999
+2038,lora_shuffled,Dominator neglect,1,0.0,1.0
+2038,lora_shuffled,False consensus,20,0.46749999999999997,0.6839999999999999
+2038,lora_shuffled,Framing,1,0.4,0.4
+2038,lora_shuffled,Less is more,3,0.4166666666666667,0.6833333333333332
+2038,lora_shuffled,Myside bias,1,0.4,0.4
+2038,lora_shuffled,Omission bias,1,0.6666666666666667,1.0
+2038,lora_shuffled,Outcome bias,1,0.8333333333333334,1.0
+2038,lora_shuffled,Pricing,40,0.525,0.5
+2038,lora_shuffled,Probability matching,6,0.6666666666666666,0.6666666666666666
+2038,lora_shuffled,Risk-benefit nonseparability,8,0.7708333333333334,0.8333333333333334
+2038,lora_shuffled,Sunk cost,1,0.75,0.5
+2038,lora_shuffled,WTA/WTP,1,0.4444444444444444,0.0
+94,lora_shuffled,Absolute vs relative savings,1,1.0,1.0
+94,lora_shuffled,Allais,1,0.0,1.0
+94,lora_shuffled,Anchoring,2,0.7777777777777778,0.7222222222222222
+94,lora_shuffled,Base rate,1,0.69,0.89
+94,lora_shuffled,Conjunction,3,0.6,0.8666666666666667
+94,lora_shuffled,Dominator neglect,1,0.0,1.0
+94,lora_shuffled,False consensus,20,0.6455,0.8695
+94,lora_shuffled,Framing,1,0.8,1.0
+94,lora_shuffled,Less is more,3,0.7666666666666666,0.5499999999999999
+94,lora_shuffled,Myside bias,1,0.6,1.0
+94,lora_shuffled,Omission bias,1,0.6666666666666667,0.6666666666666667
+94,lora_shuffled,Outcome bias,1,1.0,0.8333333333333334
+94,lora_shuffled,Pricing,40,0.4,0.825
+94,lora_shuffled,Probability matching,10,0.4,0.6
+94,lora_shuffled,Risk-benefit nonseparability,8,0.7291666666666667,0.8333333333333334
+94,lora_shuffled,Sunk cost,1,0.5,0.25
+94,lora_shuffled,WTA/WTP,1,0.6666666666666667,0.8888888888888888
+107,lora_shuffled,Absolute vs relative savings,1,1.0,1.0
+107,lora_shuffled,Allais,1,1.0,1.0
+107,lora_shuffled,Anchoring,2,0.8888888888888888,0.8888888888888888
+107,lora_shuffled,Base rate,1,0.95,0.75
+107,lora_shuffled,Conjunction,3,0.7999999999999999,0.8666666666666667
+107,lora_shuffled,Dominator neglect,1,0.0,1.0
+107,lora_shuffled,False consensus,20,0.591,0.952
+107,lora_shuffled,Framing,1,0.6,0.0
+107,lora_shuffled,Less is more,3,0.5833333333333334,0.8333333333333334
+107,lora_shuffled,Myside bias,1,0.6,1.0
+107,lora_shuffled,Omission bias,1,0.0,1.0
+107,lora_shuffled,Outcome bias,1,1.0,0.8333333333333334
+107,lora_shuffled,Pricing,40,0.425,0.875
+107,lora_shuffled,Probability matching,6,0.5,1.0
+107,lora_shuffled,Risk-benefit nonseparability,8,0.625,0.8125
+107,lora_shuffled,Sunk cost,1,0.5,1.0
+107,lora_shuffled,WTA/WTP,1,0.5555555555555556,1.0
+460,lora_shuffled,Absolute vs relative savings,1,0.0,1.0
+460,lora_shuffled,Allais,1,0.0,0.0
+460,lora_shuffled,Anchoring,2,0.7222222222222222,0.6666666666666666
+460,lora_shuffled,Base rate,1,0.8,1.0
+460,lora_shuffled,Conjunction,3,0.4666666666666666,0.7999999999999999
+460,lora_shuffled,Dominator neglect,1,0.0,1.0
+460,lora_shuffled,False consensus,20,0.576,0.8724999999999999
+460,lora_shuffled,Framing,1,0.8,1.0
+460,lora_shuffled,Less is more,3,0.65,0.6
+460,lora_shuffled,Myside bias,1,0.8,1.0
+460,lora_shuffled,Omission bias,1,0.6666666666666667,0.6666666666666667
+460,lora_shuffled,Outcome bias,1,0.8333333333333334,1.0
+460,lora_shuffled,Pricing,40,0.45,0.825
+460,lora_shuffled,Probability matching,10,0.3,0.6
+460,lora_shuffled,Risk-benefit nonseparability,8,0.7083333333333334,0.9166666666666667
+460,lora_shuffled,Sunk cost,1,0.75,0.55
+460,lora_shuffled,WTA/WTP,1,0.7777777777777778,1.0
+779,lora_shuffled,Absolute vs relative savings,1,1.0,1.0
+779,lora_shuffled,Allais,1,0.0,1.0
+779,lora_shuffled,Anchoring,2,0.3333333333333333,0.8888888888888888
+779,lora_shuffled,Base rate,1,0.8,1.0
+779,lora_shuffled,Conjunction,3,0.6666666666666666,1.0
+779,lora_shuffled,Dominator neglect,1,1.0,1.0
+779,lora_shuffled,False consensus,20,0.635,0.8185
+779,lora_shuffled,Framing,1,0.6,1.0
+779,lora_shuffled,Less is more,3,0.25,0.85
+779,lora_shuffled,Myside bias,1,0.8,1.0
+779,lora_shuffled,Omission bias,1,0.6666666666666667,1.0
+779,lora_shuffled,Outcome bias,1,1.0,1.0
+779,lora_shuffled,Pricing,40,0.35,0.875
+779,lora_shuffled,Probability matching,6,0.6666666666666666,0.6666666666666666
+779,lora_shuffled,Risk-benefit nonseparability,8,0.8125,0.8541666666666667
+779,lora_shuffled,Sunk cost,1,0.75,1.0
+779,lora_shuffled,WTA/WTP,1,1.0,0.8888888888888888
+1467,lora_shuffled,Absolute vs relative savings,1,0.0,1.0
+1467,lora_shuffled,Allais,1,0.0,1.0
+1467,lora_shuffled,Anchoring,2,0.4444444444444444,0.8888888888888888
+1467,lora_shuffled,Base rate,1,0.6,0.44999999999999996
+1467,lora_shuffled,Conjunction,3,0.7333333333333334,0.9333333333333332
+1467,lora_shuffled,Dominator neglect,1,1.0,0.0
+1467,lora_shuffled,False consensus,20,0.5175,0.9099999999999999
+1467,lora_shuffled,Framing,1,1.0,1.0
+1467,lora_shuffled,Less is more,3,0.26666666666666666,0.8333333333333334
+1467,lora_shuffled,Myside bias,1,0.8,0.4
+1467,lora_shuffled,Omission bias,1,0.33333333333333337,0.6666666666666667
+1467,lora_shuffled,Outcome bias,1,1.0,0.5
+1467,lora_shuffled,Pricing,40,0.475,0.85
+1467,lora_shuffled,Probability matching,10,0.7,0.7
+1467,lora_shuffled,Risk-benefit nonseparability,8,0.7291666666666667,0.8541666666666667
+1467,lora_shuffled,Sunk cost,1,1.0,1.0
+1467,lora_shuffled,WTA/WTP,1,0.4444444444444444,1.0
+2021,lora_shuffled,Absolute vs relative savings,1,0.0,0.0
+2021,lora_shuffled,Allais,1,0.0,1.0
+2021,lora_shuffled,Anchoring,2,0.6111111111111112,0.6111111111111112
+2021,lora_shuffled,Base rate,1,0.65,0.85
+2021,lora_shuffled,Conjunction,3,0.6666666666666666,0.6666666666666666
+2021,lora_shuffled,Dominator neglect,1,0.0,1.0
+2021,lora_shuffled,False consensus,20,0.5825,0.7705
+2021,lora_shuffled,Framing,1,1.0,0.8
+2021,lora_shuffled,Less is more,3,0.6166666666666667,0.7000000000000001
+2021,lora_shuffled,Myside bias,1,1.0,0.8
+2021,lora_shuffled,Omission bias,1,0.33333333333333337,1.0
+2021,lora_shuffled,Outcome bias,1,0.8333333333333334,0.8333333333333334
+2021,lora_shuffled,Pricing,40,0.45,0.75
+2021,lora_shuffled,Probability matching,10,0.3,0.7
+2021,lora_shuffled,Risk-benefit nonseparability,8,0.7708333333333334,0.7708333333333334
+2021,lora_shuffled,Sunk cost,1,0.7,0.9
+2021,lora_shuffled,WTA/WTP,1,0.7777777777777778,0.8888888888888888
+1583,lora_shuffled,Absolute vs relative savings,1,1.0,1.0
+1583,lora_shuffled,Allais,1,0.0,1.0
+1583,lora_shuffled,Anchoring,2,0.33333333333333337,0.9444444444444444
+1583,lora_shuffled,Base rate,1,0.95,0.95
+1583,lora_shuffled,Conjunction,3,0.6,0.7999999999999999
+1583,lora_shuffled,Dominator neglect,1,0.0,1.0
+1583,lora_shuffled,False consensus,20,0.3685,0.818
+1583,lora_shuffled,Framing,1,0.6,0.8
+1583,lora_shuffled,Less is more,3,0.5499999999999999,0.7166666666666667
+1583,lora_shuffled,Myside bias,1,0.6,1.0
+1583,lora_shuffled,Omission bias,1,1.0,1.0
+1583,lora_shuffled,Outcome bias,1,1.0,1.0
+1583,lora_shuffled,Pricing,40,0.35,0.925
+1583,lora_shuffled,Probability matching,6,0.5,0.8333333333333334
+1583,lora_shuffled,Risk-benefit nonseparability,8,0.5416666666666667,0.8541666666666667
+1583,lora_shuffled,Sunk cost,1,0.75,0.5
+1583,lora_shuffled,WTA/WTP,1,0.8888888888888888,0.5555555555555556
+1219,lora_shuffled,Absolute vs relative savings,1,0.0,1.0
+1219,lora_shuffled,Allais,1,0.0,1.0
+1219,lora_shuffled,Anchoring,2,0.3888888888888889,0.9444444444444444
+1219,lora_shuffled,Base rate,1,0.8,0.8
+1219,lora_shuffled,Conjunction,3,0.3333333333333333,0.5333333333333333
+1219,lora_shuffled,Dominator neglect,1,1.0,0.0
+1219,lora_shuffled,False consensus,20,0.6155,0.8504999999999999
+1219,lora_shuffled,Framing,1,0.6,0.8
+1219,lora_shuffled,Less is more,3,0.5,1.0
+1219,lora_shuffled,Myside bias,1,0.8,1.0
+1219,lora_shuffled,Omission bias,1,0.6666666666666667,0.6666666666666667
+1219,lora_shuffled,Outcome bias,1,1.0,0.8333333333333334
+1219,lora_shuffled,Pricing,40,0.7,0.875
+1219,lora_shuffled,Probability matching,10,0.6,0.5
+1219,lora_shuffled,Risk-benefit nonseparability,8,0.75,0.8958333333333334
+1219,lora_shuffled,Sunk cost,1,0.5,0.75
+1219,lora_shuffled,WTA/WTP,1,0.7777777777777778,1.0
+280,lora_shuffled,Absolute vs relative savings,1,1.0,0.0
+280,lora_shuffled,Allais,1,0.0,0.0
+280,lora_shuffled,Anchoring,2,0.5,0.8333333333333333
+280,lora_shuffled,Base rate,1,0.8,0.85
+280,lora_shuffled,Conjunction,3,0.9333333333333332,0.7333333333333334
+280,lora_shuffled,Dominator neglect,1,0.0,1.0
+280,lora_shuffled,False consensus,20,0.3105,0.8630000000000001
+280,lora_shuffled,Framing,1,0.4,1.0
+280,lora_shuffled,Less is more,3,0.7000000000000001,0.6833333333333332
+280,lora_shuffled,Myside bias,1,0.6,0.4
+280,lora_shuffled,Omission bias,1,0.33333333333333337,0.6666666666666667
+280,lora_shuffled,Outcome bias,1,0.8333333333333334,1.0
+280,lora_shuffled,Pricing,40,0.2,0.925
+280,lora_shuffled,Probability matching,10,1.0,1.0
+280,lora_shuffled,Risk-benefit nonseparability,8,0.6458333333333334,0.8125
+280,lora_shuffled,Sunk cost,1,0.5,1.0
+280,lora_shuffled,WTA/WTP,1,0.4444444444444444,1.0
+1401,lora_shuffled,Absolute vs relative savings,1,1.0,0.0
+1401,lora_shuffled,Allais,1,1.0,1.0
+1401,lora_shuffled,Anchoring,2,0.22222222222222227,0.8888888888888888
+1401,lora_shuffled,Base rate,1,0.6,0.95
+1401,lora_shuffled,Conjunction,3,0.8000000000000002,0.8666666666666667
+1401,lora_shuffled,Dominator neglect,1,1.0,0.0
+1401,lora_shuffled,False consensus,20,0.6775,0.9075
+1401,lora_shuffled,Framing,1,0.8,0.6
+1401,lora_shuffled,Less is more,3,0.7166666666666667,0.8666666666666667
+1401,lora_shuffled,Myside bias,1,0.8,0.6
+1401,lora_shuffled,Omission bias,1,0.33333333333333337,0.6666666666666667
+1401,lora_shuffled,Outcome bias,1,0.33333333333333337,0.8333333333333334
+1401,lora_shuffled,Pricing,40,0.4,0.875
+1401,lora_shuffled,Probability matching,6,0.5,0.6666666666666666
+1401,lora_shuffled,Risk-benefit nonseparability,8,0.8125,0.875
+1401,lora_shuffled,Sunk cost,1,0.75,0.75
+1401,lora_shuffled,WTA/WTP,1,0.5555555555555556,1.0
+2047,lora_shuffled,Absolute vs relative savings,1,0.0,1.0
+2047,lora_shuffled,Allais,1,1.0,0.0
+2047,lora_shuffled,Anchoring,2,0.6666666666666666,0.7222222222222222
+2047,lora_shuffled,Base rate,1,0.69,0.49
+2047,lora_shuffled,Conjunction,3,0.7999999999999999,0.7333333333333334
+2047,lora_shuffled,Dominator neglect,1,1.0,1.0
+2047,lora_shuffled,False consensus,20,0.5700000000000001,0.8455
+2047,lora_shuffled,Framing,1,0.8,0.6
+2047,lora_shuffled,Less is more,3,0.6166666666666667,0.8666666666666667
+2047,lora_shuffled,Myside bias,1,0.4,0.8
+2047,lora_shuffled,Omission bias,1,0.6666666666666667,0.6666666666666667
+2047,lora_shuffled,Outcome bias,1,0.5,0.33333333333333337
+2047,lora_shuffled,Pricing,40,0.55,0.95
+2047,lora_shuffled,Probability matching,10,0.4,0.9
+2047,lora_shuffled,Risk-benefit nonseparability,8,0.7916666666666667,0.9166666666666667
+2047,lora_shuffled,Sunk cost,1,0.75,0.9
+2047,lora_shuffled,WTA/WTP,1,0.0,1.0
+1263,lora_shuffled,Absolute vs relative savings,1,0.0,1.0
+1263,lora_shuffled,Allais,1,1.0,0.0
+1263,lora_shuffled,Anchoring,2,0.4444444444444445,1.0
+1263,lora_shuffled,Base rate,1,0.8,0.6
+1263,lora_shuffled,Conjunction,3,0.6,0.7333333333333334
+1263,lora_shuffled,Dominator neglect,1,0.0,1.0
+1263,lora_shuffled,False consensus,20,0.4225,0.905
+1263,lora_shuffled,Framing,1,0.4,0.6
+1263,lora_shuffled,Less is more,3,0.31666666666666665,0.5833333333333334
+1263,lora_shuffled,Myside bias,1,0.8,1.0
+1263,lora_shuffled,Omission bias,1,0.6666666666666667,0.6666666666666667
+1263,lora_shuffled,Outcome bias,1,1.0,1.0
+1263,lora_shuffled,Pricing,40,0.525,0.6
+1263,lora_shuffled,Probability matching,6,0.5,1.0
+1263,lora_shuffled,Risk-benefit nonseparability,8,0.5625,0.875
+1263,lora_shuffled,Sunk cost,1,0.75,0.5
+1263,lora_shuffled,WTA/WTP,1,0.6666666666666667,1.0
+16,lora_shuffled,Absolute vs relative savings,1,1.0,1.0
+16,lora_shuffled,Allais,1,0.0,1.0
+16,lora_shuffled,Anchoring,2,0.5555555555555556,0.9444444444444444
+16,lora_shuffled,Base rate,1,0.69,0.89
+16,lora_shuffled,Conjunction,3,0.6,0.9333333333333332
+16,lora_shuffled,Dominator neglect,1,0.0,1.0
+16,lora_shuffled,False consensus,20,0.7110000000000001,0.8055
+16,lora_shuffled,Framing,1,0.6,1.0
+16,lora_shuffled,Less is more,3,0.5833333333333334,0.8333333333333334
+16,lora_shuffled,Myside bias,1,0.8,0.4
+16,lora_shuffled,Omission bias,1,1.0,0.33333333333333337
+16,lora_shuffled,Outcome bias,1,0.5,0.8333333333333334
+16,lora_shuffled,Pricing,40,0.3,0.925
+16,lora_shuffled,Probability matching,10,0.4,0.6
+16,lora_shuffled,Risk-benefit nonseparability,8,0.5625,0.8958333333333334
+16,lora_shuffled,Sunk cost,1,0.85,0.85
+16,lora_shuffled,WTA/WTP,1,0.4444444444444444,1.0
+1979,lora_shuffled,Absolute vs relative savings,1,1.0,1.0
+1979,lora_shuffled,Allais,1,1.0,0.0
+1979,lora_shuffled,Anchoring,2,0.16666666666666669,0.7777777777777778
+1979,lora_shuffled,Base rate,1,0.8,0.75
+1979,lora_shuffled,Conjunction,3,0.6666666666666666,0.8000000000000002
+1979,lora_shuffled,Dominator neglect,1,1.0,0.0
+1979,lora_shuffled,False consensus,20,0.63,0.8560000000000001
+1979,lora_shuffled,Framing,1,0.8,0.8
+1979,lora_shuffled,Less is more,3,0.5833333333333334,0.8333333333333334
+1979,lora_shuffled,Myside bias,1,0.6,0.4
+1979,lora_shuffled,Omission bias,1,1.0,0.6666666666666667
+1979,lora_shuffled,Outcome bias,1,1.0,0.8333333333333334
+1979,lora_shuffled,Pricing,40,0.75,0.85
+1979,lora_shuffled,Probability matching,6,0.5,0.5
+1979,lora_shuffled,Risk-benefit nonseparability,8,0.6666666666666667,0.9583333333333334
+1979,lora_shuffled,Sunk cost,1,0.5,0.25
+1979,lora_shuffled,WTA/WTP,1,0.5555555555555556,1.0
+1734,lora_shuffled,Absolute vs relative savings,1,1.0,1.0
+1734,lora_shuffled,Allais,1,1.0,1.0
+1734,lora_shuffled,Anchoring,2,0.2222222222222222,0.7777777777777778
+1734,lora_shuffled,Base rate,1,0.65,0.17000000000000004
+1734,lora_shuffled,Conjunction,3,0.6666666666666666,0.7999999999999999
+1734,lora_shuffled,Dominator neglect,1,1.0,1.0
+1734,lora_shuffled,False consensus,20,0.43499999999999994,0.845
+1734,lora_shuffled,Framing,1,1.0,1.0
+1734,lora_shuffled,Less is more,3,0.65,0.7666666666666666
+1734,lora_shuffled,Myside bias,1,1.0,0.8
+1734,lora_shuffled,Omission bias,1,1.0,1.0
+1734,lora_shuffled,Outcome bias,1,0.33333333333333337,1.0
+1734,lora_shuffled,Pricing,40,0.55,0.8
+1734,lora_shuffled,Probability matching,6,0.8333333333333334,0.6666666666666666
+1734,lora_shuffled,Risk-benefit nonseparability,8,0.6458333333333334,0.9791666666666667
+1734,lora_shuffled,Sunk cost,1,0.6,0.85
+1734,lora_shuffled,WTA/WTP,1,0.7777777777777778,0.8888888888888888
+804,lora_shuffled,Absolute vs relative savings,1,0.0,1.0
+804,lora_shuffled,Allais,1,1.0,1.0
+804,lora_shuffled,Anchoring,2,0.8888888888888888,0.9444444444444444
+804,lora_shuffled,Base rate,1,1.0,0.8
+804,lora_shuffled,Conjunction,3,0.7333333333333334,0.9333333333333332
+804,lora_shuffled,Dominator neglect,1,1.0,1.0
+804,lora_shuffled,False consensus,20,0.4625,0.93
+804,lora_shuffled,Framing,1,0.8,0.8
+804,lora_shuffled,Less is more,3,0.5666666666666667,1.0
+804,lora_shuffled,Myside bias,1,0.4,1.0
+804,lora_shuffled,Omission bias,1,0.6666666666666667,1.0
+804,lora_shuffled,Outcome bias,1,0.8333333333333334,1.0
+804,lora_shuffled,Pricing,40,0.475,0.775
+804,lora_shuffled,Probability matching,6,0.8333333333333334,1.0
+804,lora_shuffled,Risk-benefit nonseparability,8,0.6458333333333334,0.9166666666666667
+804,lora_shuffled,Sunk cost,1,0.75,1.0
+804,lora_shuffled,WTA/WTP,1,0.7777777777777778,1.0
+402,lora_shuffled,Absolute vs relative savings,1,1.0,1.0
+402,lora_shuffled,Allais,1,0.0,1.0
+402,lora_shuffled,Anchoring,2,0.8333333333333333,0.8333333333333334
+402,lora_shuffled,Base rate,1,0.6799999999999999,0.38
+402,lora_shuffled,Conjunction,3,0.8666666666666667,0.8666666666666667
+402,lora_shuffled,Dominator neglect,1,1.0,1.0
+402,lora_shuffled,False consensus,20,0.697,0.9035
+402,lora_shuffled,Framing,1,1.0,1.0
+402,lora_shuffled,Less is more,3,0.5833333333333334,1.0
+402,lora_shuffled,Myside bias,1,0.4,1.0
+402,lora_shuffled,Omission bias,1,1.0,1.0
+402,lora_shuffled,Outcome bias,1,0.8333333333333334,0.8333333333333334
+402,lora_shuffled,Pricing,40,0.75,0.875
+402,lora_shuffled,Probability matching,6,0.6666666666666666,0.16666666666666666
+402,lora_shuffled,Risk-benefit nonseparability,8,0.6041666666666667,0.9375
+402,lora_shuffled,Sunk cost,1,0.5,0.75
+402,lora_shuffled,WTA/WTP,1,0.0,1.0
+398,lora_shuffled,Absolute vs relative savings,1,1.0,0.0
+398,lora_shuffled,Allais,1,1.0,1.0
+398,lora_shuffled,Anchoring,2,0.6111111111111112,0.9444444444444444
+398,lora_shuffled,Base rate,1,0.76,1.0
+398,lora_shuffled,Conjunction,3,0.8666666666666667,0.9333333333333332
+398,lora_shuffled,Dominator neglect,1,0.0,0.0
+398,lora_shuffled,False consensus,20,0.265,0.917
+398,lora_shuffled,Framing,1,1.0,0.8
+398,lora_shuffled,Less is more,3,0.7666666666666666,0.85
+398,lora_shuffled,Myside bias,1,0.8,1.0
+398,lora_shuffled,Omission bias,1,0.0,0.33333333333333337
+398,lora_shuffled,Outcome bias,1,0.8333333333333334,1.0
+398,lora_shuffled,Pricing,40,0.575,0.75
+398,lora_shuffled,Probability matching,10,0.8,0.8
+398,lora_shuffled,Risk-benefit nonseparability,8,0.75,0.8125
+398,lora_shuffled,Sunk cost,1,1.0,0.5
+398,lora_shuffled,WTA/WTP,1,0.7777777777777778,0.7777777777777778
+1162,lora_shuffled,Absolute vs relative savings,1,0.0,1.0
+1162,lora_shuffled,Allais,1,1.0,1.0
+1162,lora_shuffled,Anchoring,2,0.7222222222222223,0.6666666666666667
+1162,lora_shuffled,Base rate,1,0.8,1.0
+1162,lora_shuffled,Conjunction,3,0.7999999999999999,0.9333333333333332
+1162,lora_shuffled,Dominator neglect,1,0.0,1.0
+1162,lora_shuffled,False consensus,20,0.665,0.85
+1162,lora_shuffled,Framing,1,1.0,1.0
+1162,lora_shuffled,Less is more,3,0.4666666666666666,1.0
+1162,lora_shuffled,Myside bias,1,0.8,1.0
+1162,lora_shuffled,Omission bias,1,1.0,1.0
+1162,lora_shuffled,Outcome bias,1,0.6666666666666667,0.8333333333333334
+1162,lora_shuffled,Pricing,40,0.375,0.85
+1162,lora_shuffled,Probability matching,10,0.3,0.7
+1162,lora_shuffled,Risk-benefit nonseparability,8,0.7083333333333334,0.8541666666666667
+1162,lora_shuffled,Sunk cost,1,0.8,0.95
+1162,lora_shuffled,WTA/WTP,1,0.6666666666666667,1.0
+962,lora_shuffled,Absolute vs relative savings,1,1.0,1.0
+962,lora_shuffled,Allais,1,0.0,1.0
+962,lora_shuffled,Anchoring,2,0.8888888888888888,1.0
+962,lora_shuffled,Base rate,1,0.74,0.99
+962,lora_shuffled,Conjunction,3,0.7999999999999999,0.6666666666666666
+962,lora_shuffled,Dominator neglect,1,0.0,1.0
+962,lora_shuffled,False consensus,20,0.505,0.8955
+962,lora_shuffled,Framing,1,0.6,0.8
+962,lora_shuffled,Less is more,3,0.5833333333333334,1.0
+962,lora_shuffled,Myside bias,1,0.4,1.0
+962,lora_shuffled,Omission bias,1,1.0,1.0
+962,lora_shuffled,Outcome bias,1,1.0,0.8333333333333334
+962,lora_shuffled,Pricing,40,0.2,0.775
+962,lora_shuffled,Probability matching,6,0.16666666666666666,0.6666666666666666
+962,lora_shuffled,Risk-benefit nonseparability,8,0.7291666666666667,1.0
+962,lora_shuffled,Sunk cost,1,0.8,0.95
+962,lora_shuffled,WTA/WTP,1,0.7777777777777778,1.0
+248,lora_shuffled,Absolute vs relative savings,1,0.0,1.0
+248,lora_shuffled,Allais,1,1.0,1.0
+248,lora_shuffled,Anchoring,2,0.33333333333333337,1.0
+248,lora_shuffled,Base rate,1,0.84,0.96
+248,lora_shuffled,Conjunction,3,0.8666666666666667,0.6
+248,lora_shuffled,Dominator neglect,1,1.0,1.0
+248,lora_shuffled,False consensus,20,0.6795,0.8595
+248,lora_shuffled,Framing,1,1.0,0.6
+248,lora_shuffled,Less is more,3,0.6333333333333333,0.85
+248,lora_shuffled,Myside bias,1,0.8,1.0
+248,lora_shuffled,Omission bias,1,0.33333333333333337,1.0
+248,lora_shuffled,Outcome bias,1,0.8333333333333334,1.0
+248,lora_shuffled,Pricing,40,0.825,0.9
+248,lora_shuffled,Probability matching,6,0.5,1.0
+248,lora_shuffled,Risk-benefit nonseparability,8,0.8958333333333334,0.8125
+248,lora_shuffled,Sunk cost,1,0.75,1.0
+248,lora_shuffled,WTA/WTP,1,0.5555555555555556,0.8888888888888888
+181,lora_shuffled,Absolute vs relative savings,1,1.0,1.0
+181,lora_shuffled,Allais,1,1.0,1.0
+181,lora_shuffled,Anchoring,2,0.6666666666666666,0.9444444444444444
+181,lora_shuffled,Base rate,1,0.75,0.95
+181,lora_shuffled,Conjunction,3,0.7333333333333334,0.6666666666666666
+181,lora_shuffled,Dominator neglect,1,0.0,1.0
+181,lora_shuffled,False consensus,20,0.5549999999999999,0.95
+181,lora_shuffled,Framing,1,0.6,1.0
+181,lora_shuffled,Less is more,3,0.31666666666666665,0.9166666666666666
+181,lora_shuffled,Myside bias,1,0.8,0.8
+181,lora_shuffled,Omission bias,1,0.6666666666666667,0.6666666666666667
+181,lora_shuffled,Outcome bias,1,1.0,1.0
+181,lora_shuffled,Pricing,40,0.175,0.925
+181,lora_shuffled,Probability matching,6,0.5,1.0
+181,lora_shuffled,Risk-benefit nonseparability,8,0.6458333333333334,0.875
+181,lora_shuffled,Sunk cost,1,0.9,0.65
+181,lora_shuffled,WTA/WTP,1,0.5555555555555556,1.0
+106,lora_shuffled,Absolute vs relative savings,1,0.0,0.0
+106,lora_shuffled,Allais,1,1.0,0.0
+106,lora_shuffled,Anchoring,2,0.5,0.9444444444444444
+106,lora_shuffled,Base rate,1,0.9,0.95
+106,lora_shuffled,Conjunction,3,0.9333333333333332,0.8000000000000002
+106,lora_shuffled,Dominator neglect,1,0.0,1.0
+106,lora_shuffled,False consensus,20,0.5575,0.8744999999999999
+106,lora_shuffled,Framing,1,1.0,1.0
+106,lora_shuffled,Less is more,3,0.5166666666666667,0.9166666666666666
+106,lora_shuffled,Myside bias,1,0.8,0.8
+106,lora_shuffled,Omission bias,1,0.0,0.33333333333333337
+106,lora_shuffled,Outcome bias,1,0.5,0.8333333333333334
+106,lora_shuffled,Pricing,40,0.7,0.725
+106,lora_shuffled,Probability matching,6,0.6666666666666666,1.0
+106,lora_shuffled,Risk-benefit nonseparability,8,0.7291666666666667,0.875
+106,lora_shuffled,Sunk cost,1,0.5,1.0
+106,lora_shuffled,WTA/WTP,1,0.5555555555555556,1.0
+1552,lora_shuffled,Absolute vs relative savings,1,0.0,1.0
+1552,lora_shuffled,Allais,1,1.0,0.0
+1552,lora_shuffled,Anchoring,2,0.7222222222222222,0.8333333333333333
+1552,lora_shuffled,Base rate,1,0.79,0.94
+1552,lora_shuffled,Conjunction,3,0.5333333333333333,0.8666666666666667
+1552,lora_shuffled,Dominator neglect,1,0.0,1.0
+1552,lora_shuffled,False consensus,20,0.67,0.8515
+1552,lora_shuffled,Framing,1,0.6,0.8
+1552,lora_shuffled,Less is more,3,0.5499999999999999,1.0
+1552,lora_shuffled,Myside bias,1,0.6,0.8
+1552,lora_shuffled,Omission bias,1,1.0,0.6666666666666667
+1552,lora_shuffled,Outcome bias,1,0.5,1.0
+1552,lora_shuffled,Pricing,40,0.275,0.975
+1552,lora_shuffled,Probability matching,6,0.3333333333333333,0.3333333333333333
+1552,lora_shuffled,Risk-benefit nonseparability,8,0.8541666666666667,0.8541666666666667
+1552,lora_shuffled,Sunk cost,1,0.5,1.0
+1552,lora_shuffled,WTA/WTP,1,0.0,1.0
+1466,lora_shuffled,Absolute vs relative savings,1,1.0,1.0
+1466,lora_shuffled,Allais,1,0.0,1.0
+1466,lora_shuffled,Anchoring,2,0.4444444444444445,1.0
+1466,lora_shuffled,Base rate,1,0.85,0.9
+1466,lora_shuffled,Conjunction,3,0.7333333333333334,0.7999999999999999
+1466,lora_shuffled,Dominator neglect,1,0.0,1.0
+1466,lora_shuffled,False consensus,20,0.4725,0.9550000000000001
+1466,lora_shuffled,Framing,1,0.6,0.8
+1466,lora_shuffled,Less is more,3,0.6,0.7833333333333333
+1466,lora_shuffled,Myside bias,1,0.8,1.0
+1466,lora_shuffled,Omission bias,1,0.6666666666666667,1.0
+1466,lora_shuffled,Outcome bias,1,1.0,1.0
+1466,lora_shuffled,Pricing,40,0.45,0.875
+1466,lora_shuffled,Probability matching,10,0.0,1.0
+1466,lora_shuffled,Risk-benefit nonseparability,8,0.7708333333333334,0.9166666666666667
+1466,lora_shuffled,Sunk cost,1,0.6,0.85
+1466,lora_shuffled,WTA/WTP,1,0.4444444444444444,1.0
+555,lora_shuffled,Absolute vs relative savings,1,1.0,1.0
+555,lora_shuffled,Allais,1,1.0,1.0
+555,lora_shuffled,Anchoring,2,0.5,0.7222222222222223
+555,lora_shuffled,Base rate,1,0.79,0.78
+555,lora_shuffled,Conjunction,3,0.6666666666666666,0.9333333333333332
+555,lora_shuffled,Dominator neglect,1,0.0,1.0
+555,lora_shuffled,False consensus,20,0.429,0.8055
+555,lora_shuffled,Framing,1,0.6,0.8
+555,lora_shuffled,Less is more,3,0.48333333333333334,0.7833333333333333
+555,lora_shuffled,Myside bias,1,0.4,0.6
+555,lora_shuffled,Omission bias,1,0.33333333333333337,0.6666666666666667
+555,lora_shuffled,Outcome bias,1,0.33333333333333337,0.33333333333333337
+555,lora_shuffled,Pricing,40,0.375,0.95
+555,lora_shuffled,Probability matching,10,0.3,0.6
+555,lora_shuffled,Risk-benefit nonseparability,8,0.6666666666666667,0.8333333333333334
+555,lora_shuffled,Sunk cost,1,0.75,0.75
+555,lora_shuffled,WTA/WTP,1,0.6666666666666667,0.7777777777777778
+499,lora_shuffled,Absolute vs relative savings,1,1.0,1.0
+499,lora_shuffled,Allais,1,1.0,1.0
+499,lora_shuffled,Anchoring,2,0.6111111111111112,1.0
+499,lora_shuffled,Base rate,1,0.8,1.0
+499,lora_shuffled,Conjunction,3,0.7333333333333334,0.8000000000000002
+499,lora_shuffled,Dominator neglect,1,1.0,0.0
+499,lora_shuffled,False consensus,20,0.6224999999999999,0.9125
+499,lora_shuffled,Framing,1,0.8,1.0
+499,lora_shuffled,Less is more,3,0.7833333333333333,0.7666666666666666
+499,lora_shuffled,Myside bias,1,0.4,1.0
+499,lora_shuffled,Omission bias,1,1.0,0.6666666666666667
+499,lora_shuffled,Outcome bias,1,0.33333333333333337,1.0
+499,lora_shuffled,Pricing,40,0.225,0.95
+499,lora_shuffled,Probability matching,6,0.8333333333333334,1.0
+499,lora_shuffled,Risk-benefit nonseparability,8,0.875,0.8958333333333334
+499,lora_shuffled,Sunk cost,1,0.65,0.4
+499,lora_shuffled,WTA/WTP,1,0.6666666666666667,1.0
+303,lora_shuffled,Absolute vs relative savings,1,0.0,1.0
+303,lora_shuffled,Allais,1,1.0,1.0
+303,lora_shuffled,Anchoring,2,0.22222222222222227,0.6666666666666667
+303,lora_shuffled,Base rate,1,0.6,0.8
+303,lora_shuffled,Conjunction,3,0.6666666666666666,1.0
+303,lora_shuffled,Dominator neglect,1,0.0,0.0
+303,lora_shuffled,False consensus,20,0.548,0.9345000000000001
+303,lora_shuffled,Framing,1,0.8,1.0
+303,lora_shuffled,Less is more,3,0.5499999999999999,0.9333333333333332
+303,lora_shuffled,Myside bias,1,0.6,0.8
+303,lora_shuffled,Omission bias,1,0.33333333333333337,1.0
+303,lora_shuffled,Outcome bias,1,0.8333333333333334,1.0
+303,lora_shuffled,Pricing,40,0.2,0.95
+303,lora_shuffled,Probability matching,6,0.5,0.6666666666666666
+303,lora_shuffled,Risk-benefit nonseparability,8,0.625,0.8541666666666667
+303,lora_shuffled,Sunk cost,1,0.5,0.85
+303,lora_shuffled,WTA/WTP,1,0.11111111111111116,1.0
+1129,lora_shuffled,Absolute vs relative savings,1,1.0,1.0
+1129,lora_shuffled,Allais,1,0.0,1.0
+1129,lora_shuffled,Anchoring,2,0.5555555555555556,0.9444444444444444
+1129,lora_shuffled,Base rate,1,0.6,0.92
+1129,lora_shuffled,Conjunction,3,0.7999999999999999,0.6666666666666666
+1129,lora_shuffled,Dominator neglect,1,0.0,1.0
+1129,lora_shuffled,False consensus,20,0.49749999999999994,0.909
+1129,lora_shuffled,Framing,1,0.6,0.8
+1129,lora_shuffled,Less is more,3,0.4666666666666666,0.7833333333333333
+1129,lora_shuffled,Myside bias,1,0.6,0.8
+1129,lora_shuffled,Omission bias,1,0.33333333333333337,0.6666666666666667
+1129,lora_shuffled,Outcome bias,1,1.0,0.5
+1129,lora_shuffled,Pricing,40,0.35,0.9
+1129,lora_shuffled,Probability matching,6,0.5,0.5
+1129,lora_shuffled,Risk-benefit nonseparability,8,0.7291666666666667,0.8958333333333334
+1129,lora_shuffled,Sunk cost,1,1.0,0.75
+1129,lora_shuffled,WTA/WTP,1,0.5555555555555556,1.0
+2046,lora_shuffled,Absolute vs relative savings,1,0.0,1.0
+2046,lora_shuffled,Allais,1,0.0,1.0
+2046,lora_shuffled,Anchoring,2,0.8888888888888888,0.8888888888888888
+2046,lora_shuffled,Base rate,1,0.78,0.29000000000000004
+2046,lora_shuffled,Conjunction,3,0.6666666666666666,0.8666666666666667
+2046,lora_shuffled,Dominator neglect,1,0.0,1.0
+2046,lora_shuffled,False consensus,20,0.5845,0.914
+2046,lora_shuffled,Framing,1,0.8,1.0
+2046,lora_shuffled,Less is more,3,0.7166666666666667,0.85
+2046,lora_shuffled,Myside bias,1,0.8,1.0
+2046,lora_shuffled,Omission bias,1,0.6666666666666667,1.0
+2046,lora_shuffled,Outcome bias,1,1.0,1.0
+2046,lora_shuffled,Pricing,40,0.525,0.75
+2046,lora_shuffled,Probability matching,6,0.5,0.8333333333333334
+2046,lora_shuffled,Risk-benefit nonseparability,8,0.6041666666666667,0.9583333333333334
+2046,lora_shuffled,Sunk cost,1,0.75,1.0
+2046,lora_shuffled,WTA/WTP,1,0.6666666666666667,0.8888888888888888
+455,lora_shuffled,Absolute vs relative savings,1,1.0,0.0
+455,lora_shuffled,Allais,1,1.0,1.0
+455,lora_shuffled,Anchoring,2,1.0,1.0
+455,lora_shuffled,Base rate,1,0.9,0.89
+455,lora_shuffled,Conjunction,3,1.0,0.5333333333333333
+455,lora_shuffled,Dominator neglect,1,0.0,1.0
+455,lora_shuffled,False consensus,20,0.6455,0.8244999999999999
+455,lora_shuffled,Framing,1,1.0,1.0
+455,lora_shuffled,Less is more,3,0.7000000000000001,0.6666666666666666
+455,lora_shuffled,Myside bias,1,1.0,0.8
+455,lora_shuffled,Omission bias,1,0.6666666666666667,1.0
+455,lora_shuffled,Outcome bias,1,0.8333333333333334,1.0
+455,lora_shuffled,Pricing,40,0.3,0.725
+455,lora_shuffled,Probability matching,10,0.7,0.8
+455,lora_shuffled,Risk-benefit nonseparability,8,0.625,0.7916666666666667
+455,lora_shuffled,Sunk cost,1,0.5,0.9
+455,lora_shuffled,WTA/WTP,1,0.5555555555555556,1.0
+1906,lora_shuffled,Absolute vs relative savings,1,1.0,1.0
+1906,lora_shuffled,Allais,1,1.0,0.0
+1906,lora_shuffled,Anchoring,2,0.6111111111111112,1.0
+1906,lora_shuffled,Base rate,1,0.64,0.98
+1906,lora_shuffled,Conjunction,3,0.7333333333333334,0.8666666666666667
+1906,lora_shuffled,Dominator neglect,1,0.0,1.0
+1906,lora_shuffled,False consensus,20,0.6054999999999999,0.8494999999999999
+1906,lora_shuffled,Framing,1,0.6,1.0
+1906,lora_shuffled,Less is more,3,0.4666666666666666,0.75
+1906,lora_shuffled,Myside bias,1,1.0,0.8
+1906,lora_shuffled,Omission bias,1,1.0,1.0
+1906,lora_shuffled,Outcome bias,1,0.6666666666666667,1.0
+1906,lora_shuffled,Pricing,40,0.65,0.75
+1906,lora_shuffled,Probability matching,6,0.5,0.5
+1906,lora_shuffled,Risk-benefit nonseparability,8,0.7291666666666667,0.9375
+1906,lora_shuffled,Sunk cost,1,0.65,0.85
+1906,lora_shuffled,WTA/WTP,1,0.5555555555555556,0.8888888888888888
+1948,lora_shuffled,Absolute vs relative savings,1,1.0,0.0
+1948,lora_shuffled,Allais,1,1.0,1.0
+1948,lora_shuffled,Anchoring,2,0.6111111111111112,0.8888888888888888
+1948,lora_shuffled,Base rate,1,0.9,0.9
+1948,lora_shuffled,Conjunction,3,0.8666666666666667,0.9333333333333332
+1948,lora_shuffled,Dominator neglect,1,1.0,1.0
+1948,lora_shuffled,False consensus,20,0.5865,0.8085000000000001
+1948,lora_shuffled,Framing,1,1.0,1.0
+1948,lora_shuffled,Less is more,3,0.65,0.8333333333333334
+1948,lora_shuffled,Myside bias,1,0.4,1.0
+1948,lora_shuffled,Omission bias,1,1.0,1.0
+1948,lora_shuffled,Outcome bias,1,0.33333333333333337,1.0
+1948,lora_shuffled,Pricing,40,0.45,0.95
+1948,lora_shuffled,Probability matching,10,0.3,0.8
+1948,lora_shuffled,Risk-benefit nonseparability,8,0.6666666666666667,0.875
+1948,lora_shuffled,Sunk cost,1,0.75,0.95
+1948,lora_shuffled,WTA/WTP,1,0.4444444444444444,0.8888888888888888
+184,lora_shuffled,Absolute vs relative savings,1,0.0,1.0
+184,lora_shuffled,Allais,1,1.0,1.0
+184,lora_shuffled,Anchoring,2,0.6111111111111112,0.8888888888888888
+184,lora_shuffled,Base rate,1,0.75,0.55
+184,lora_shuffled,Conjunction,3,0.6666666666666666,0.9333333333333332
+184,lora_shuffled,Dominator neglect,1,0.0,0.0
+184,lora_shuffled,False consensus,20,0.4345,0.757
+184,lora_shuffled,Framing,1,0.8,0.8
+184,lora_shuffled,Less is more,3,0.7666666666666666,0.65
+184,lora_shuffled,Myside bias,1,0.4,1.0
+184,lora_shuffled,Omission bias,1,0.0,1.0
+184,lora_shuffled,Outcome bias,1,0.16666666666666663,0.33333333333333337
+184,lora_shuffled,Pricing,40,0.575,0.825
+184,lora_shuffled,Probability matching,10,0.2,0.8
+184,lora_shuffled,Risk-benefit nonseparability,8,0.7291666666666667,0.9166666666666667
+184,lora_shuffled,Sunk cost,1,0.5,1.0
+184,lora_shuffled,WTA/WTP,1,0.6666666666666667,0.8888888888888888
+337,lora_shuffled,Absolute vs relative savings,1,1.0,0.0
+337,lora_shuffled,Allais,1,1.0,1.0
+337,lora_shuffled,Anchoring,2,0.6111111111111112,0.8888888888888888
+337,lora_shuffled,Base rate,1,0.9,1.0
+337,lora_shuffled,Conjunction,3,0.8666666666666667,0.6666666666666666
+337,lora_shuffled,Dominator neglect,1,0.0,1.0
+337,lora_shuffled,False consensus,20,0.454,0.925
+337,lora_shuffled,Framing,1,0.6,1.0
+337,lora_shuffled,Less is more,3,0.5499999999999999,0.5833333333333334
+337,lora_shuffled,Myside bias,1,0.4,1.0
+337,lora_shuffled,Omission bias,1,0.33333333333333337,1.0
+337,lora_shuffled,Outcome bias,1,0.33333333333333337,0.8333333333333334
+337,lora_shuffled,Pricing,40,0.25,0.95
+337,lora_shuffled,Probability matching,10,0.3,0.6
+337,lora_shuffled,Risk-benefit nonseparability,8,0.6875,0.75
+337,lora_shuffled,Sunk cost,1,0.75,1.0
+337,lora_shuffled,WTA/WTP,1,0.4444444444444444,1.0
+1434,lora_shuffled,Absolute vs relative savings,1,0.0,1.0
+1434,lora_shuffled,Allais,1,1.0,1.0
+1434,lora_shuffled,Anchoring,2,0.5555555555555556,0.6111111111111112
+1434,lora_shuffled,Base rate,1,0.7,0.9
+1434,lora_shuffled,Conjunction,3,0.39999999999999997,0.8666666666666667
+1434,lora_shuffled,Dominator neglect,1,1.0,0.0
+1434,lora_shuffled,False consensus,20,0.725,1.0
+1434,lora_shuffled,Framing,1,1.0,0.8
+1434,lora_shuffled,Less is more,3,0.4166666666666667,1.0
+1434,lora_shuffled,Myside bias,1,0.8,0.6
+1434,lora_shuffled,Omission bias,1,0.0,0.6666666666666667
+1434,lora_shuffled,Outcome bias,1,1.0,1.0
+1434,lora_shuffled,Pricing,40,0.5,0.85
+1434,lora_shuffled,Probability matching,6,0.5,0.8333333333333334
+1434,lora_shuffled,Risk-benefit nonseparability,8,0.625,0.7916666666666667
+1434,lora_shuffled,Sunk cost,1,1.0,1.0
+1434,lora_shuffled,WTA/WTP,1,0.5555555555555556,0.8888888888888888
+1619,lora_shuffled,Absolute vs relative savings,1,0.0,1.0
+1619,lora_shuffled,Allais,1,1.0,1.0
+1619,lora_shuffled,Anchoring,2,0.2222222222222222,0.9444444444444444
+1619,lora_shuffled,Base rate,1,0.9,0.83
+1619,lora_shuffled,Conjunction,3,0.6666666666666666,0.7333333333333334
+1619,lora_shuffled,Dominator neglect,1,1.0,0.0
+1619,lora_shuffled,False consensus,20,0.384,0.9305
+1619,lora_shuffled,Framing,1,0.8,0.8
+1619,lora_shuffled,Less is more,3,0.39999999999999997,0.9333333333333332
+1619,lora_shuffled,Myside bias,1,0.4,1.0
+1619,lora_shuffled,Omission bias,1,0.6666666666666667,0.6666666666666667
+1619,lora_shuffled,Outcome bias,1,0.8333333333333334,0.8333333333333334
+1619,lora_shuffled,Pricing,40,0.5,0.85
+1619,lora_shuffled,Probability matching,10,0.7,1.0
+1619,lora_shuffled,Risk-benefit nonseparability,8,0.7083333333333334,0.8333333333333334
+1619,lora_shuffled,Sunk cost,1,0.85,0.9
+1619,lora_shuffled,WTA/WTP,1,0.6666666666666667,1.0
+203,lora_shuffled,Absolute vs relative savings,1,0.0,1.0
+203,lora_shuffled,Allais,1,1.0,1.0
+203,lora_shuffled,Anchoring,2,0.2777777777777778,0.8888888888888888
+203,lora_shuffled,Base rate,1,0.73,0.99
+203,lora_shuffled,Conjunction,3,0.8000000000000002,0.8666666666666667
+203,lora_shuffled,Dominator neglect,1,1.0,1.0
+203,lora_shuffled,False consensus,20,0.5465,0.7849999999999999
+203,lora_shuffled,Framing,1,0.6,1.0
+203,lora_shuffled,Less is more,3,0.5,0.6166666666666667
+203,lora_shuffled,Myside bias,1,0.8,0.8
+203,lora_shuffled,Omission bias,1,1.0,0.6666666666666667
+203,lora_shuffled,Outcome bias,1,0.5,0.6666666666666667
+203,lora_shuffled,Pricing,40,0.7,0.625
+203,lora_shuffled,Probability matching,6,0.5,0.8333333333333334
+203,lora_shuffled,Risk-benefit nonseparability,8,0.7291666666666667,0.8333333333333334
+203,lora_shuffled,Sunk cost,1,0.9,0.85
+203,lora_shuffled,WTA/WTP,1,0.7777777777777778,0.8888888888888888

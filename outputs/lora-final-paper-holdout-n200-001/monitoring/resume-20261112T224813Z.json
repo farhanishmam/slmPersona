@@ -1,0 +1,28 @@
+{
+  "campaign": "lora-final-paper-holdout-n200-001",
+  "runtime_hostname": "a0866a7f2dca",
+  "runner_pid": 19588,
+  "launched_at": "2026-11-12T22:48:13.436241+00:00",
+  "live_process_verified_at": "2026-11-12T22:48:46+00:00",
+  "observed_process_state": "Rsl",
+  "observed_process_cpu_percent": 99.1,
+  "max_wall_hours": 10,
+  "resume": true,
+  "supervised_notebook_cell_running": true,
+  "source_id": "79ed913f80aa601b1e7db996679bfa2f08b28a1a92df6ef3b04bb356e9b8ced9",
+  "saved_completed_targets_before_resume": 478,
+  "saved_completed_4b_adapters_before_resume": 78,
+  "completed_models_before_resume": ["Qwen/Qwen3-0.6B", "Qwen/Qwen3-1.7B"],
+  "verification_scope": "New worker is active in startup verification; no newly completed training fit observed yet.",
+  "recovery": {
+    "model": "Qwen/Qwen3-4B",
+    "pid": "1695",
+    "original_state": "training_config.json, tokenization_report.json and empty checkpoints directory only; no final output or resumable checkpoint",
+    "archive": "/content/drive/MyDrive/twin2k-lora/lora-final-paper-holdout-n200-001/recovery/20261112-runtime-loss/4b-1695",
+    "record": "/content/drive/MyDrive/twin2k-lora/lora-final-paper-holdout-n200-001/recovery/20261112-runtime-loss/4b-1695-before-rename.json",
+    "utility_sha256": "0d1d39f2b2f50cef2085d498eacda47ab5c13225c1dd1b1624108056fd23d07e",
+    "config_sha256": "2d2a13e6dc2bc5c7db186ac0f5d08f2ab3dff0ec1aba2710552e6235b483360c",
+    "inventory_sha256": "d3d944897e20779c487c526789f52cb14e704b9d3adee42d490ffbff31aa08fa",
+    "result": "Dry run passed, no-clobber archive move completed and archived bytes verified; one fit may restart from seed 42."
+  }
+}

@@ -25,6 +25,7 @@ Each method owns its notebooks, implementation where applicable, controls, resul
 | Expert-reflection grounding | [grounding](methods/grounding/README.md) | Four-model A100 generation, metadata and task summaries | Elicitation differs from direct-answer baselines; identity-swap controls incomplete |
 | Participant vectors | [participant_vectors](methods/participant_vectors/README.md) | Four-model layer/alpha selection, holdout and synthesis notebooks | 0.6B strict gate failed; pooled results are descriptive; exported artifacts remain external |
 | Demographic injection | [psii](methods/psii/README.md) | Four-model own/shuffled/zero development and holdout tables | Format failures; different GPU/backend and cohort from the other methods |
+| Personal LoRA | [lora](methods/lora/README.md) | Four-model own/stranger/no-adapter campaign on 200 holdout people, support-loss check, per-participant grader outputs | 200-person cohort; Transformers+PEFT backend; size confounded with learning rate; code kept at original paths (hash-pinned) |
 
 Imported means the work is available here. It does not mean every result is ready for every cross-method comparison. See the [experiment registry](experiments/registry.csv) and [comparison rules](analysis/cross_method/README.md).
 
@@ -37,8 +38,8 @@ slmPersona/
 │   ├── grounding/                   # Expert reflections and reasoning
 │   ├── participant_vectors/         # Persona-derived activation steering
 │   │   └── notebooks/               # Model-size folders, diagnostics, and required amendments
-│   └── psii/                        # Demographic injection; includes method-owned scripts
-│                                    # Future LoRA work belongs in methods/lora/ (not created yet)
+│   ├── psii/                        # Demographic injection; includes method-owned scripts
+│   └── lora/                        # Personal LoRA: method README; its code stays at original paths
 ├── evaluation/                      # Shared scoring contract across methods
 │   ├── scoring/                     # Canonical V6 core and pipeline adapter
 │   ├── notebooks/                   # Released GPT-4.1-mini / random benchmark replication (24)
@@ -71,28 +72,9 @@ slmPersona/
 
 The tree shows canonical ownership and the main compatibility surfaces, rather than every file. Original `runs/`, `reflections/`, and `routing/` paths also remain for existing runtime artifacts and caches; newly generated private data must remain outside tracked result summaries.
 
-## Adding the forthcoming LoRA method
+## LoRA integration
 
-A contributor will integrate a LoRA-based method; its training and personalization design are not yet specified. Start with a self-contained `methods/lora/` folder in a dedicated branch/PR, following this layout only where files are needed:
-
-```text
-methods/lora/
-├── README.md             # Method definition, execution sequence, controls, results, limitations
-├── src/                  # Training, adapter loading, and inference implementation
-├── scripts/              # Method-specific preparation, training, and evaluation entry points
-├── configs/              # Recorded training/inference settings and dependency specifications
-├── notebooks/            # Optional experiments and analysis notebooks
-└── results/              # Small scored summaries with original run IDs and provenance
-```
-
-Recommended integration sequence:
-
-1. **Document the actual method first.** Specify whether adapters are per-person or shared, what personal information they encode, how they are selected at inference, and the training objective. Record the base-model revision, LoRA settings, training data/splits, seeds, package versions, and GPU/backend. Keep held-out evaluation answers out of training and tuning.
-2. **Import the method independently.** Keep its code, prompts if needed, configurations, and scripts inside `methods/lora/`; put tests in `tests/methods/lora/`. Preserve existing notebooks and raw generations. Store large adapter checkpoints and private training/raw-output artifacts externally, recording their locations and checksums rather than committing weights or participant data.
-3. **Define identity controls appropriate to the design.** If adapters are per-person, compare own versus stranger adapters and an adapter-disabled condition while holding the prompt/backend fixed. If adapters are shared, document where identity enters and swap that input instead. Treat comparisons with Full / Empty as separate baseline comparisons; record any remaining personal information in each control.
-4. **Use the shared V6 scorer.** Preserve raw replies, and add a tested adapter to `evaluation/scoring/` only if the output schema requires one. Avoid another independently maintained scoring core. Keep method-specific parsing logic explicit and validate it against shared fixtures.
-5. **Register the runs before adding comparisons.** Add original run IDs, source commits, data/model/checkpoint hashes, cohort identity, environment, quality status, and artifact locations to `experiments/registry.csv` (extending its schema where needed). Start imported work as `imported`; resolve and document the checks required for each intended comparison before marking it ready. Keep development, holdout, pooled, and sensitivity results distinct.
-6. **Integrate comparisons in a follow-up change.** Add accepted LoRA runs to `analysis/cross_method/`, update this method table and `docs/paper_evidence.md`, and record unresolved compatibility issues in `docs/compatibility.md`. Validate any shared dispatcher or deployment changes separately. A method can be merged while its results are still awaiting comparison alignment.
+Personal LoRA was integrated from `lora-shared-personal`; see [methods/lora/README.md](methods/lora/README.md). Unlike the other methods, its code, tests, notebooks and outputs stay byte-for-byte at the branch's paths (`src/lora_*.py`, `scripts/lora_*.py`, `tests/test_lora_*.py`, `notebooks/colab/`, `docs/LORA*.md`, `outputs/lora-*/`), because its provenance checks pin repo-relative paths and file hashes. Adapters and raw generations stay external.
 
 ## Navigation
 

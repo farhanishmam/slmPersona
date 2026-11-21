@@ -1,0 +1,409 @@
+model,contrast,task,single_field,n_fields,estimate,ci_low,ci_high
+Qwen3-0.6B,P-S,Absolute vs relative savings,False,1,-2.5,-8.0,3.0
+Qwen3-0.6B,P-S,Allais,False,1,0.0,-3.5000000000000004,3.5000000000000004
+Qwen3-0.6B,P-S,Anchoring,False,2,0.38888888888888873,-0.6111111111111118,1.3888888888888893
+Qwen3-0.6B,P-S,Base rate,False,1,-0.1499999999999998,-0.9499999999999998,0.6000000000000005
+Qwen3-0.6B,P-S,Conjunction,False,3,-0.9000000000000008,-2.4666666666666677,0.6333333333333334
+Qwen3-0.6B,P-S,Dominator neglect,True,1,0.0,0.0,0.0
+Qwen3-0.6B,P-S,False consensus,False,20,1.9509999999999996,0.40948750000000067,3.5370000000000004
+Qwen3-0.6B,P-S,Framing,False,1,0.19999999999999996,-0.49999999999999994,0.8999999999999999
+Qwen3-0.6B,P-S,Less is more,False,3,0.05833333333333309,-1.9416666666666673,2.058333333333332
+Qwen3-0.6B,P-S,Myside bias,False,1,2.0999999999999996,-0.4,4.602499999999966
+Qwen3-0.6B,P-S,Omission bias,True,1,0.8333333333333337,-2.6666666666666656,4.333333333333334
+Qwen3-0.6B,P-S,Outcome bias,True,1,0.08333333333333343,-3.3354166666666663,3.5000000000000004
+Qwen3-0.6B,P-S,Pricing,False,40,1.4625,-0.4249999999999997,3.4374999999999973
+Qwen3-0.6B,P-S,Probability matching,False,10,0.1499999999999999,-4.849999999999997,5.150416666666661
+Qwen3-0.6B,P-S,Risk-benefit nonseparability,False,8,0.04166666666666613,-0.8541666666666679,0.9479166666666655
+Qwen3-0.6B,P-S,Sunk cost,False,1,2.7755575615628914e-17,-0.675,0.675
+Qwen3-0.6B,P-S,WTA/WTP,False,1,-1.1111111111111112,-3.6666666666666665,1.5000000000000004
+Qwen3-0.6B,S-E,Absolute vs relative savings,False,1,1.0,-3.0,5.0
+Qwen3-0.6B,S-E,Allais,False,1,-3.5000000000000004,-6.5,-1.0
+Qwen3-0.6B,S-E,Anchoring,False,2,-5.333333333333336,-8.945833333333345,-1.6666666666666667
+Qwen3-0.6B,S-E,Base rate,False,1,0.5499999999999998,0.049999999999999656,1.1
+Qwen3-0.6B,S-E,Conjunction,False,3,1.3666666666666663,0.1666666666666662,2.633333333333332
+Qwen3-0.6B,S-E,Dominator neglect,True,1,0.0,0.0,0.0
+Qwen3-0.6B,S-E,False consensus,False,20,-5.687500000000002,-7.218049999999995,-4.180000000000004
+Qwen3-0.6B,S-E,Framing,False,1,11.799999999999974,9.599999999999984,13.999999999999968
+Qwen3-0.6B,S-E,Less is more,False,3,3.4833333333333325,1.858333333333333,5.083333333333335
+Qwen3-0.6B,S-E,Myside bias,False,1,-6.0000000000000036,-10.099999999999996,-1.8000000000000003
+Qwen3-0.6B,S-E,Omission bias,True,1,6.166666666666668,3.1666666666666647,9.000000000000004
+Qwen3-0.6B,S-E,Outcome bias,True,1,-5.25,-8.083333333333334,-2.5833333333333335
+Qwen3-0.6B,S-E,Pricing,False,40,0.17499999999999968,-1.1250000000000004,1.525
+Qwen3-0.6B,S-E,Probability matching,False,10,5.783333333333336,1.3833333333333335,10.433333333333334
+Qwen3-0.6B,S-E,Risk-benefit nonseparability,False,8,3.875000000000002,2.8229166666666687,4.979166666666666
+Qwen3-0.6B,S-E,Sunk cost,False,1,38.025000000000006,34.349374999999995,41.375
+Qwen3-0.6B,S-E,WTA/WTP,False,1,9.55555555555553,5.611111111111109,13.3333333333333
+Qwen3-0.6B,P-E,Absolute vs relative savings,False,1,-1.5,-5.5,2.5
+Qwen3-0.6B,P-E,Allais,False,1,-3.5000000000000004,-6.0,-1.0
+Qwen3-0.6B,P-E,Anchoring,False,2,-4.94444444444445,-8.611111111111114,-1.2777777777777777
+Qwen3-0.6B,P-E,Base rate,False,1,0.39999999999999986,-0.20000000000000004,1.0000000000000002
+Qwen3-0.6B,P-E,Conjunction,False,3,0.4666666666666659,-0.8333333333333338,1.767499999999988
+Qwen3-0.6B,P-E,Dominator neglect,True,1,0.0,0.0,0.0
+Qwen3-0.6B,P-E,False consensus,False,20,-3.7364999999999973,-5.097025,-2.3459750000000006
+Qwen3-0.6B,P-E,Framing,False,1,11.999999999999973,9.799999999999983,14.099999999999968
+Qwen3-0.6B,P-E,Less is more,False,3,3.541666666666666,1.8333333333333326,5.291666666666666
+Qwen3-0.6B,P-E,Myside bias,False,1,-3.9000000000000012,-8.000000000000004,0.29999999999999993
+Qwen3-0.6B,P-E,Omission bias,True,1,7.0000000000000036,4.166666666666664,9.833333333333332
+Qwen3-0.6B,P-E,Outcome bias,True,1,-5.166666666666667,-8.166666666666666,-2.2500000000000004
+Qwen3-0.6B,P-E,Pricing,False,40,1.6375000000000008,0.20000000000000057,3.2878124999999976
+Qwen3-0.6B,P-E,Probability matching,False,10,5.9333333333333345,1.6329166666666661,10.399999999999991
+Qwen3-0.6B,P-E,Risk-benefit nonseparability,False,8,3.9166666666666647,2.9166666666666683,4.916666666666667
+Qwen3-0.6B,P-E,Sunk cost,False,1,38.025,34.3,41.4
+Qwen3-0.6B,P-E,WTA/WTP,False,1,8.44444444444442,4.444444444444447,12.27777777777775
+Qwen3-0.6B,mean:empty,Absolute vs relative savings,False,1,52.5,,
+Qwen3-0.6B,mean:empty,Allais,False,1,61.0,,
+Qwen3-0.6B,mean:empty,Anchoring,False,2,58.833333333333336,,
+Qwen3-0.6B,mean:empty,Base rate,False,1,75.5,,
+Qwen3-0.6B,mean:empty,Conjunction,False,3,67.16666666666666,,
+Qwen3-0.6B,mean:empty,Dominator neglect,True,1,36.5,,
+Qwen3-0.6B,mean:empty,False consensus,False,20,61.6225,,
+Qwen3-0.6B,mean:empty,Framing,False,1,64.5,,
+Qwen3-0.6B,mean:empty,Less is more,False,3,50.875,,
+Qwen3-0.6B,mean:empty,Myside bias,False,1,75.6,,
+Qwen3-0.6B,mean:empty,Omission bias,True,1,50.66666666666667,,
+Qwen3-0.6B,mean:empty,Outcome bias,True,1,85.33333333333333,,
+Qwen3-0.6B,mean:empty,Pricing,False,40,42.974999999999994,,
+Qwen3-0.6B,mean:empty,Probability matching,False,10,38.55,,
+Qwen3-0.6B,mean:empty,Risk-benefit nonseparability,False,8,66.0,,
+Qwen3-0.6B,mean:empty,Sunk cost,False,1,32.3,,
+Qwen3-0.6B,mean:empty,WTA/WTP,False,1,52.0,,
+Qwen3-0.6B,mean:personal,Absolute vs relative savings,False,1,51.0,,
+Qwen3-0.6B,mean:personal,Allais,False,1,57.49999999999999,,
+Qwen3-0.6B,mean:personal,Anchoring,False,2,53.8888888888889,,
+Qwen3-0.6B,mean:personal,Base rate,False,1,75.9,,
+Qwen3-0.6B,mean:personal,Conjunction,False,3,67.63333333333334,,
+Qwen3-0.6B,mean:personal,Dominator neglect,True,1,36.5,,
+Qwen3-0.6B,mean:personal,False consensus,False,20,57.885999999999996,,
+Qwen3-0.6B,mean:personal,Framing,False,1,76.5,,
+Qwen3-0.6B,mean:personal,Less is more,False,3,54.41666666666667,,
+Qwen3-0.6B,mean:personal,Myside bias,False,1,71.69999999999999,,
+Qwen3-0.6B,mean:personal,Omission bias,True,1,57.666666666666664,,
+Qwen3-0.6B,mean:personal,Outcome bias,True,1,80.16666666666667,,
+Qwen3-0.6B,mean:personal,Pricing,False,40,44.6125,,
+Qwen3-0.6B,mean:personal,Probability matching,False,10,44.483333333333334,,
+Qwen3-0.6B,mean:personal,Risk-benefit nonseparability,False,8,69.91666666666667,,
+Qwen3-0.6B,mean:personal,Sunk cost,False,1,70.325,,
+Qwen3-0.6B,mean:personal,WTA/WTP,False,1,60.44444444444444,,
+Qwen3-0.6B,mean:shuffled,Absolute vs relative savings,False,1,53.5,,
+Qwen3-0.6B,mean:shuffled,Allais,False,1,57.49999999999999,,
+Qwen3-0.6B,mean:shuffled,Anchoring,False,2,53.5,,
+Qwen3-0.6B,mean:shuffled,Base rate,False,1,76.05000000000001,,
+Qwen3-0.6B,mean:shuffled,Conjunction,False,3,68.53333333333333,,
+Qwen3-0.6B,mean:shuffled,Dominator neglect,True,1,36.5,,
+Qwen3-0.6B,mean:shuffled,False consensus,False,20,55.935,,
+Qwen3-0.6B,mean:shuffled,Framing,False,1,76.3,,
+Qwen3-0.6B,mean:shuffled,Less is more,False,3,54.358333333333334,,
+Qwen3-0.6B,mean:shuffled,Myside bias,False,1,69.6,,
+Qwen3-0.6B,mean:shuffled,Omission bias,True,1,56.833333333333336,,
+Qwen3-0.6B,mean:shuffled,Outcome bias,True,1,80.08333333333334,,
+Qwen3-0.6B,mean:shuffled,Pricing,False,40,43.15,,
+Qwen3-0.6B,mean:shuffled,Probability matching,False,10,44.33333333333333,,
+Qwen3-0.6B,mean:shuffled,Risk-benefit nonseparability,False,8,69.875,,
+Qwen3-0.6B,mean:shuffled,Sunk cost,False,1,70.325,,
+Qwen3-0.6B,mean:shuffled,WTA/WTP,False,1,61.55555555555555,,
+Qwen3-1.7B,P-S,Absolute vs relative savings,False,1,-5.5,-15.0,4.0
+Qwen3-1.7B,P-S,Allais,False,1,4.5,-2.0,11.0
+Qwen3-1.7B,P-S,Anchoring,False,2,0.5833333333333333,-0.9999999999999997,2.166666666666667
+Qwen3-1.7B,P-S,Base rate,False,1,1.515000000000001,-3.2049999999999987,6.14
+Qwen3-1.7B,P-S,Conjunction,False,3,2.1333333333333333,-0.3666666666666675,4.7
+Qwen3-1.7B,P-S,Dominator neglect,True,1,1.0,-2.0,4.0
+Qwen3-1.7B,P-S,False consensus,False,20,0.5175000000000002,-0.5590375,1.6160249999999998
+Qwen3-1.7B,P-S,Framing,False,1,1.4,-0.7,3.6000000000000005
+Qwen3-1.7B,P-S,Less is more,False,3,0.22500000000000028,-3.141666666666666,3.5835416666666657
+Qwen3-1.7B,P-S,Myside bias,False,1,0.7999999999999998,-0.2000000000000004,1.9000000000000004
+Qwen3-1.7B,P-S,Omission bias,True,1,2.333333333333333,-0.9999999999999996,5.504166666666609
+Qwen3-1.7B,P-S,Outcome bias,True,1,-0.08333333333333331,-0.33333333333333326,0.16666666666666663
+Qwen3-1.7B,P-S,Pricing,False,40,0.7874999999999996,-1.487499999999999,3.2750000000000004
+Qwen3-1.7B,P-S,Probability matching,False,10,0.3000000000000004,-1.866666666666666,2.4833333333333334
+Qwen3-1.7B,P-S,Risk-benefit nonseparability,False,8,1.0416666666666659,-1.0104166666666683,3.156249999999998
+Qwen3-1.7B,P-S,Sunk cost,False,1,-0.049999999999999906,-1.5,1.4006249999999913
+Qwen3-1.7B,P-S,WTA/WTP,False,1,3.7222222222222214,-0.1666666666666667,7.666666666666664
+Qwen3-1.7B,S-E,Absolute vs relative savings,False,1,-1.0,-9.5,7.5
+Qwen3-1.7B,S-E,Allais,False,1,-9.0,-20.5,3.0
+Qwen3-1.7B,S-E,Anchoring,False,2,-7.027777777777762,-8.472222222222204,-5.555555555555544
+Qwen3-1.7B,S-E,Base rate,False,1,-5.2550000000000034,-8.770000000000007,-1.6998750000000014
+Qwen3-1.7B,S-E,Conjunction,False,3,-11.46666666666666,-13.999999999999984,-8.900000000000004
+Qwen3-1.7B,S-E,Dominator neglect,True,1,2.0,0.0,4.5
+Qwen3-1.7B,S-E,False consensus,False,20,-29.000500000000002,-31.56018749999998,-26.475437499999988
+Qwen3-1.7B,S-E,Framing,False,1,20.700000000000017,15.000000000000014,26.50000000000004
+Qwen3-1.7B,S-E,Less is more,False,3,-5.299999999999998,-7.858333333333328,-2.6666666666666696
+Qwen3-1.7B,S-E,Myside bias,False,1,13.999999999999968,11.999999999999975,15.899999999999961
+Qwen3-1.7B,S-E,Omission bias,True,1,2.3333333333333326,0.16666666666666652,4.499999999999999
+Qwen3-1.7B,S-E,Outcome bias,True,1,0.16666666666666663,0.0,0.4166666666666666
+Qwen3-1.7B,S-E,Pricing,False,40,1.2375000000000003,-0.6375000000000001,3.112499999999999
+Qwen3-1.7B,S-E,Probability matching,False,10,-2.05,-3.8666666666666663,-0.55
+Qwen3-1.7B,S-E,Risk-benefit nonseparability,False,8,-20.69791666666668,-22.177083333333325,-19.197916666666675
+Qwen3-1.7B,S-E,Sunk cost,False,1,-1.1500000000000001,-2.2750000000000004,-0.22499999999999998
+Qwen3-1.7B,S-E,WTA/WTP,False,1,11.888888888888888,6.888888888888883,17.001388888888876
+Qwen3-1.7B,P-E,Absolute vs relative savings,False,1,-6.5,-15.0,2.0
+Qwen3-1.7B,P-E,Allais,False,1,-4.5,-16.0,7.000000000000001
+Qwen3-1.7B,P-E,Anchoring,False,2,-6.444444444444432,-7.749999999999982,-5.027777777777769
+Qwen3-1.7B,P-E,Base rate,False,1,-3.740000000000012,-7.24525000000001,-0.29987500000000256
+Qwen3-1.7B,P-E,Conjunction,False,3,-9.333333333333332,-11.866666666666653,-6.700000000000005
+Qwen3-1.7B,P-E,Dominator neglect,True,1,3.0,1.0,5.5
+Qwen3-1.7B,P-E,False consensus,False,20,-28.483000000000004,-31.009499999999996,-26.000900000000023
+Qwen3-1.7B,P-E,Framing,False,1,22.10000000000003,16.300000000000008,27.900000000000052
+Qwen3-1.7B,P-E,Less is more,False,3,-5.074999999999995,-7.750208333333325,-2.3416666666666686
+Qwen3-1.7B,P-E,Myside bias,False,1,14.799999999999965,12.899999999999972,16.59999999999997
+Qwen3-1.7B,P-E,Omission bias,True,1,4.666666666666666,1.9999999999999998,7.333333333333336
+Qwen3-1.7B,P-E,Outcome bias,True,1,0.08333333333333331,-0.16666666666666663,0.4166666666666666
+Qwen3-1.7B,P-E,Pricing,False,40,2.0249999999999995,0.2750000000000001,4.025
+Qwen3-1.7B,P-E,Probability matching,False,10,-1.7499999999999996,-3.3333333333333335,-0.49999999999999994
+Qwen3-1.7B,P-E,Risk-benefit nonseparability,False,8,-19.656250000000007,-21.25,-17.95833333333334
+Qwen3-1.7B,P-E,Sunk cost,False,1,-1.2,-2.325,-0.27499999999999997
+Qwen3-1.7B,P-E,WTA/WTP,False,1,15.611111111111118,10.666666666666666,20.49999999999999
+Qwen3-1.7B,mean:empty,Absolute vs relative savings,False,1,52.5,,
+Qwen3-1.7B,mean:empty,Allais,False,1,61.0,,
+Qwen3-1.7B,mean:empty,Anchoring,False,2,57.333333333333336,,
+Qwen3-1.7B,mean:empty,Base rate,False,1,75.5,,
+Qwen3-1.7B,mean:empty,Conjunction,False,3,76.53333333333333,,
+Qwen3-1.7B,mean:empty,Dominator neglect,True,1,36.5,,
+Qwen3-1.7B,mean:empty,False consensus,False,20,69.7725,,
+Qwen3-1.7B,mean:empty,Framing,False,1,53.5,,
+Qwen3-1.7B,mean:empty,Less is more,False,3,62.191666666666656,,
+Qwen3-1.7B,mean:empty,Myside bias,False,1,53.599999999999994,,
+Qwen3-1.7B,mean:empty,Omission bias,True,1,50.66666666666667,,
+Qwen3-1.7B,mean:empty,Outcome bias,True,1,85.33333333333333,,
+Qwen3-1.7B,mean:empty,Pricing,False,40,42.974999999999994,,
+Qwen3-1.7B,mean:empty,Probability matching,False,10,75.44999999999999,,
+Qwen3-1.7B,mean:empty,Risk-benefit nonseparability,False,8,66.22916666666667,,
+Qwen3-1.7B,mean:empty,Sunk cost,False,1,70.55,,
+Qwen3-1.7B,mean:empty,WTA/WTP,False,1,54.55555555555556,,
+Qwen3-1.7B,mean:personal,Absolute vs relative savings,False,1,46.0,,
+Qwen3-1.7B,mean:personal,Allais,False,1,56.49999999999999,,
+Qwen3-1.7B,mean:personal,Anchoring,False,2,50.88888888888889,,
+Qwen3-1.7B,mean:personal,Base rate,False,1,71.75999999999999,,
+Qwen3-1.7B,mean:personal,Conjunction,False,3,67.2,,
+Qwen3-1.7B,mean:personal,Dominator neglect,True,1,39.5,,
+Qwen3-1.7B,mean:personal,False consensus,False,20,41.289500000000004,,
+Qwen3-1.7B,mean:personal,Framing,False,1,75.6,,
+Qwen3-1.7B,mean:personal,Less is more,False,3,57.11666666666666,,
+Qwen3-1.7B,mean:personal,Myside bias,False,1,68.4,,
+Qwen3-1.7B,mean:personal,Omission bias,True,1,55.33333333333334,,
+Qwen3-1.7B,mean:personal,Outcome bias,True,1,85.41666666666667,,
+Qwen3-1.7B,mean:personal,Pricing,False,40,45.0,,
+Qwen3-1.7B,mean:personal,Probability matching,False,10,73.7,,
+Qwen3-1.7B,mean:personal,Risk-benefit nonseparability,False,8,46.572916666666664,,
+Qwen3-1.7B,mean:personal,Sunk cost,False,1,69.35,,
+Qwen3-1.7B,mean:personal,WTA/WTP,False,1,70.16666666666667,,
+Qwen3-1.7B,mean:shuffled,Absolute vs relative savings,False,1,51.5,,
+Qwen3-1.7B,mean:shuffled,Allais,False,1,52.0,,
+Qwen3-1.7B,mean:shuffled,Anchoring,False,2,50.30555555555556,,
+Qwen3-1.7B,mean:shuffled,Base rate,False,1,70.245,,
+Qwen3-1.7B,mean:shuffled,Conjunction,False,3,65.06666666666666,,
+Qwen3-1.7B,mean:shuffled,Dominator neglect,True,1,38.5,,
+Qwen3-1.7B,mean:shuffled,False consensus,False,20,40.772,,
+Qwen3-1.7B,mean:shuffled,Framing,False,1,74.2,,
+Qwen3-1.7B,mean:shuffled,Less is more,False,3,56.891666666666666,,
+Qwen3-1.7B,mean:shuffled,Myside bias,False,1,67.6,,
+Qwen3-1.7B,mean:shuffled,Omission bias,True,1,53.0,,
+Qwen3-1.7B,mean:shuffled,Outcome bias,True,1,85.5,,
+Qwen3-1.7B,mean:shuffled,Pricing,False,40,44.212500000000006,,
+Qwen3-1.7B,mean:shuffled,Probability matching,False,10,73.4,,
+Qwen3-1.7B,mean:shuffled,Risk-benefit nonseparability,False,8,45.53125,,
+Qwen3-1.7B,mean:shuffled,Sunk cost,False,1,69.4,,
+Qwen3-1.7B,mean:shuffled,WTA/WTP,False,1,66.44444444444444,,
+Qwen3-4B,P-S,Absolute vs relative savings,False,1,-1.5,-10.0,7.000000000000001
+Qwen3-4B,P-S,Allais,False,1,2.0,-7.000000000000001,11.0
+Qwen3-4B,P-S,Anchoring,False,2,0.1111111111111116,-2.944444444444445,3.1388888888888884
+Qwen3-4B,P-S,Base rate,False,1,-1.5549999999999993,-3.7752499999999998,0.5601249999999991
+Qwen3-4B,P-S,Conjunction,False,3,-1.0999999999999999,-4.133333333333335,1.933333333333334
+Qwen3-4B,P-S,Dominator neglect,True,1,3.0,-4.0,10.5
+Qwen3-4B,P-S,False consensus,False,20,2.2985,-0.3082999999999995,4.960262499999999
+Qwen3-4B,P-S,Framing,False,1,2.5000000000000004,-1.2000000000000002,6.299999999999999
+Qwen3-4B,P-S,Less is more,False,3,0.9916666666666671,-2.25,4.375
+Qwen3-4B,P-S,Myside bias,False,1,0.3000000000000003,-1.1024999999999983,1.8000000000000005
+Qwen3-4B,P-S,Omission bias,True,1,1.9999999999999998,-4.166666666666669,8.166666666666664
+Qwen3-4B,P-S,Outcome bias,True,1,0.9999999999999996,-3.75,5.666666666666668
+Qwen3-4B,P-S,Pricing,False,40,1.6874999999999991,-1.3875000000000002,4.762499999999999
+Qwen3-4B,P-S,Probability matching,False,10,-0.04999999999999996,-0.29999999999999993,0.20000000000000004
+Qwen3-4B,P-S,Risk-benefit nonseparability,False,8,0.10416666666666637,-1.2187499999999996,1.458593749999997
+Qwen3-4B,P-S,Sunk cost,False,1,-1.1250000000000002,-3.1249999999999996,0.8749999999999998
+Qwen3-4B,P-S,WTA/WTP,False,1,0.11111111111111163,-2.2777777777777772,2.5555555555555567
+Qwen3-4B,S-E,Absolute vs relative savings,False,1,-3.0,-10.0,3.5000000000000004
+Qwen3-4B,S-E,Allais,False,1,11.5,0.5,22.0
+Qwen3-4B,S-E,Anchoring,False,2,2.500000000000001,-2.0555555555555554,7.000000000000001
+Qwen3-4B,S-E,Base rate,False,1,-0.5750000000000002,-2.1199999999999988,0.9299999999999997
+Qwen3-4B,S-E,Conjunction,False,3,-2.800000000000003,-5.0,-0.6333333333333359
+Qwen3-4B,S-E,Dominator neglect,True,1,-6.0,-11.5,-1.0
+Qwen3-4B,S-E,False consensus,False,20,-10.398500000000002,-12.696525000000007,-8.2013875
+Qwen3-4B,S-E,Framing,False,1,17.699999999999992,13.299999999999997,21.999999999999986
+Qwen3-4B,S-E,Less is more,False,3,-16.116666666666667,-19.20833333333334,-13.208125
+Qwen3-4B,S-E,Myside bias,False,1,-8.099999999999989,-10.299999999999981,-5.797500000000031
+Qwen3-4B,S-E,Omission bias,True,1,-14.166666666666664,-19.5,-8.66666666666667
+Qwen3-4B,S-E,Outcome bias,True,1,3.416666666666664,-0.5000000000000004,7.5000000000000036
+Qwen3-4B,S-E,Pricing,False,40,4.799999999999998,2.5374999999999996,7.149999999999997
+Qwen3-4B,S-E,Probability matching,False,10,0.08333333333333331,0.0,0.24999999999999997
+Qwen3-4B,S-E,Risk-benefit nonseparability,False,8,-12.562500000000004,-14.156249999999993,-10.958333333333332
+Qwen3-4B,S-E,Sunk cost,False,1,0.42500000000000054,-1.225625000000002,2.024999999999999
+Qwen3-4B,S-E,WTA/WTP,False,1,2.9444444444444398,0.9444444444444438,4.9444444444444375
+Qwen3-4B,P-E,Absolute vs relative savings,False,1,-4.5,-11.0,2.0
+Qwen3-4B,P-E,Allais,False,1,13.5,3.0,24.0
+Qwen3-4B,P-E,Anchoring,False,2,2.611111111111111,-1.9451388888888892,7.1111111111111045
+Qwen3-4B,P-E,Base rate,False,1,-2.1299999999999994,-3.5851249999999975,-0.7849999999999998
+Qwen3-4B,P-E,Conjunction,False,3,-3.9000000000000012,-6.333333333333332,-1.5
+Qwen3-4B,P-E,Dominator neglect,True,1,-3.0,-8.5,2.5
+Qwen3-4B,P-E,False consensus,False,20,-8.1,-10.406787499999998,-5.850712500000004
+Qwen3-4B,P-E,Framing,False,1,20.199999999999974,15.899999999999995,24.300000000000004
+Qwen3-4B,P-E,Less is more,False,3,-15.125000000000002,-18.208333333333346,-12.05833333333333
+Qwen3-4B,P-E,Myside bias,False,1,-7.799999999999989,-10.09999999999998,-5.399999999999997
+Qwen3-4B,P-E,Omission bias,True,1,-12.166666666666657,-17.83333333333333,-6.500000000000003
+Qwen3-4B,P-E,Outcome bias,True,1,4.416666666666669,0.4166666666666663,8.583333333333327
+Qwen3-4B,P-E,Pricing,False,40,6.487499999999994,4.274999999999997,8.874999999999998
+Qwen3-4B,P-E,Probability matching,False,10,0.033333333333333354,-0.14999999999999997,0.25
+Qwen3-4B,P-E,Risk-benefit nonseparability,False,8,-12.458333333333329,-14.11458333333333,-10.781250000000009
+Qwen3-4B,P-E,Sunk cost,False,1,-0.7000000000000013,-2.350625000000001,0.9499999999999998
+Qwen3-4B,P-E,WTA/WTP,False,1,3.0555555555555536,0.8888888888888891,5.166666666666663
+Qwen3-4B,mean:empty,Absolute vs relative savings,False,1,52.5,,
+Qwen3-4B,mean:empty,Allais,False,1,35.5,,
+Qwen3-4B,mean:empty,Anchoring,False,2,58.94444444444444,,
+Qwen3-4B,mean:empty,Base rate,False,1,81.66999999999999,,
+Qwen3-4B,mean:empty,Conjunction,False,3,70.16666666666667,,
+Qwen3-4B,mean:empty,Dominator neglect,True,1,63.5,,
+Qwen3-4B,mean:empty,False consensus,False,20,70.9325,,
+Qwen3-4B,mean:empty,Framing,False,1,53.5,,
+Qwen3-4B,mean:empty,Less is more,False,3,73.925,,
+Qwen3-4B,mean:empty,Myside bias,False,1,78.2,,
+Qwen3-4B,mean:empty,Omission bias,True,1,71.0,,
+Qwen3-4B,mean:empty,Outcome bias,True,1,66.83333333333333,,
+Qwen3-4B,mean:empty,Pricing,False,40,44.325,,
+Qwen3-4B,mean:empty,Probability matching,False,10,75.44999999999999,,
+Qwen3-4B,mean:empty,Risk-benefit nonseparability,False,8,73.77083333333334,,
+Qwen3-4B,mean:empty,Sunk cost,False,1,74.1,,
+Qwen3-4B,mean:empty,WTA/WTP,False,1,69.33333333333334,,
+Qwen3-4B,mean:personal,Absolute vs relative savings,False,1,48.0,,
+Qwen3-4B,mean:personal,Allais,False,1,49.0,,
+Qwen3-4B,mean:personal,Anchoring,False,2,61.55555555555555,,
+Qwen3-4B,mean:personal,Base rate,False,1,79.54,,
+Qwen3-4B,mean:personal,Conjunction,False,3,66.26666666666667,,
+Qwen3-4B,mean:personal,Dominator neglect,True,1,60.5,,
+Qwen3-4B,mean:personal,False consensus,False,20,62.8325,,
+Qwen3-4B,mean:personal,Framing,False,1,73.7,,
+Qwen3-4B,mean:personal,Less is more,False,3,58.8,,
+Qwen3-4B,mean:personal,Myside bias,False,1,70.4,,
+Qwen3-4B,mean:personal,Omission bias,True,1,58.833333333333336,,
+Qwen3-4B,mean:personal,Outcome bias,True,1,71.25,,
+Qwen3-4B,mean:personal,Pricing,False,40,50.81250000000001,,
+Qwen3-4B,mean:personal,Probability matching,False,10,75.48333333333333,,
+Qwen3-4B,mean:personal,Risk-benefit nonseparability,False,8,61.3125,,
+Qwen3-4B,mean:personal,Sunk cost,False,1,73.4,,
+Qwen3-4B,mean:personal,WTA/WTP,False,1,72.38888888888889,,
+Qwen3-4B,mean:shuffled,Absolute vs relative savings,False,1,49.5,,
+Qwen3-4B,mean:shuffled,Allais,False,1,47.0,,
+Qwen3-4B,mean:shuffled,Anchoring,False,2,61.44444444444444,,
+Qwen3-4B,mean:shuffled,Base rate,False,1,81.095,,
+Qwen3-4B,mean:shuffled,Conjunction,False,3,67.36666666666667,,
+Qwen3-4B,mean:shuffled,Dominator neglect,True,1,57.49999999999999,,
+Qwen3-4B,mean:shuffled,False consensus,False,20,60.533999999999985,,
+Qwen3-4B,mean:shuffled,Framing,False,1,71.19999999999999,,
+Qwen3-4B,mean:shuffled,Less is more,False,3,57.80833333333333,,
+Qwen3-4B,mean:shuffled,Myside bias,False,1,70.1,,
+Qwen3-4B,mean:shuffled,Omission bias,True,1,56.833333333333336,,
+Qwen3-4B,mean:shuffled,Outcome bias,True,1,70.25,,
+Qwen3-4B,mean:shuffled,Pricing,False,40,49.125,,
+Qwen3-4B,mean:shuffled,Probability matching,False,10,75.53333333333333,,
+Qwen3-4B,mean:shuffled,Risk-benefit nonseparability,False,8,61.20833333333333,,
+Qwen3-4B,mean:shuffled,Sunk cost,False,1,74.525,,
+Qwen3-4B,mean:shuffled,WTA/WTP,False,1,72.27777777777779,,
+Qwen3-8B,P-S,Absolute vs relative savings,False,1,2.0,-3.5000000000000004,7.5
+Qwen3-8B,P-S,Allais,False,1,3.0,-4.0,10.0
+Qwen3-8B,P-S,Anchoring,False,2,-0.19444444444444337,-2.388888888888887,2.0555555555555567
+Qwen3-8B,P-S,Base rate,False,1,0.09999999999999998,-2.2,2.3750000000000004
+Qwen3-8B,P-S,Conjunction,False,3,1.1666666666666652,-0.7666666666666679,3.133333333333331
+Qwen3-8B,P-S,Dominator neglect,True,1,9.0,-0.5,18.5
+Qwen3-8B,P-S,False consensus,False,20,1.0199999999999998,-1.2320625000000007,3.3664999999999985
+Qwen3-8B,P-S,Framing,False,1,-0.6000000000000001,-3.3000000000000003,2.000000000000001
+Qwen3-8B,P-S,Less is more,False,3,1.1833333333333322,-0.4252083333333334,2.808333333333335
+Qwen3-8B,P-S,Myside bias,False,1,-5.551115123125783e-17,-0.3000000000000001,0.29999999999999993
+Qwen3-8B,P-S,Omission bias,True,1,4.5,-1.8333333333333355,10.999999999999998
+Qwen3-8B,P-S,Outcome bias,True,1,2.0000000000000004,-1.833333333333333,5.833333333333332
+Qwen3-8B,P-S,Pricing,False,40,2.15,-0.7750000000000005,5.1125000000000025
+Qwen3-8B,P-S,Probability matching,False,10,0.0,0.0,0.0
+Qwen3-8B,P-S,Risk-benefit nonseparability,False,8,0.14583333333333362,-1.0,1.291927083333332
+Qwen3-8B,P-S,Sunk cost,False,1,1.525,-0.9000000000000006,3.9250000000000016
+Qwen3-8B,P-S,WTA/WTP,False,1,2.0,-0.5555555555555549,4.666666666666664
+Qwen3-8B,S-E,Absolute vs relative savings,False,1,-0.5,-4.5,3.0
+Qwen3-8B,S-E,Allais,False,1,22.5,10.5,34.5
+Qwen3-8B,S-E,Anchoring,False,2,-3.3055555555555545,-4.86111111111111,-1.833333333333333
+Qwen3-8B,S-E,Base rate,False,1,-3.1750000000000007,-5.050000000000001,-1.4500000000000002
+Qwen3-8B,S-E,Conjunction,False,3,-1.566666666666665,-3.2,1.8887669206435274e-15
+Qwen3-8B,S-E,Dominator neglect,True,1,-21.5,-31.5,-11.5
+Qwen3-8B,S-E,False consensus,False,20,-4.881750000000002,-6.5045875,-3.306974999999999
+Qwen3-8B,S-E,Framing,False,1,3.2,1.2,5.3999999999999995
+Qwen3-8B,S-E,Less is more,False,3,-3.599999999999997,-4.950208333333333,-2.274999999999997
+Qwen3-8B,S-E,Myside bias,False,1,0.10000000000000002,0.0,0.3000000000000001
+Qwen3-8B,S-E,Omission bias,True,1,-14.833333333333332,-19.666666666666664,-9.999999999999998
+Qwen3-8B,S-E,Outcome bias,True,1,-5.166666666666668,-7.999999999999997,-2.500000000000001
+Qwen3-8B,S-E,Pricing,False,40,0.7249999999999999,-1.2875000000000005,2.8125
+Qwen3-8B,S-E,Probability matching,False,10,0.0,0.0,0.0
+Qwen3-8B,S-E,Risk-benefit nonseparability,False,8,-11.09375,-12.927083333333336,-9.28125
+Qwen3-8B,S-E,Sunk cost,False,1,2.3500000000000005,-0.12499999999999864,4.825000000000005
+Qwen3-8B,S-E,WTA/WTP,False,1,2.333333333333334,-0.666666666666666,5.334722222222206
+Qwen3-8B,P-E,Absolute vs relative savings,False,1,1.5,-2.5,5.5
+Qwen3-8B,P-E,Allais,False,1,25.5,13.0,37.5
+Qwen3-8B,P-E,Anchoring,False,2,-3.499999999999997,-5.249999999999993,-1.7777777777777777
+Qwen3-8B,P-E,Base rate,False,1,-3.075,-4.85,-1.4000000000000004
+Qwen3-8B,P-E,Conjunction,False,3,-0.40000000000000085,-2.166666666666668,1.366666666666667
+Qwen3-8B,P-E,Dominator neglect,True,1,-12.5,-22.5,-2.5
+Qwen3-8B,P-E,False consensus,False,20,-3.8617499999999985,-5.4530124999999945,-2.228750000000001
+Qwen3-8B,P-E,Framing,False,1,2.6,0.9000000000000001,4.5
+Qwen3-8B,P-E,Less is more,False,3,-2.4166666666666647,-3.691875,-1.099999999999998
+Qwen3-8B,P-E,Myside bias,False,1,0.09999999999999998,0.0,0.29999999999999993
+Qwen3-8B,P-E,Omission bias,True,1,-10.33333333333333,-15.333333333333336,-5.166666666666668
+Qwen3-8B,P-E,Outcome bias,True,1,-3.166666666666668,-5.833333333333334,-0.6666666666666666
+Qwen3-8B,P-E,Pricing,False,40,2.875,0.9749999999999996,4.937499999999998
+Qwen3-8B,P-E,Probability matching,False,10,0.0,0.0,0.0
+Qwen3-8B,P-E,Risk-benefit nonseparability,False,8,-10.947916666666663,-12.625000000000005,-9.270833333333332
+Qwen3-8B,P-E,Sunk cost,False,1,3.875000000000004,1.550000000000001,6.175000000000004
+Qwen3-8B,P-E,WTA/WTP,False,1,4.333333333333334,1.2777777777777797,7.499999999999998
+Qwen3-8B,mean:empty,Absolute vs relative savings,False,1,52.5,,
+Qwen3-8B,mean:empty,Allais,False,1,35.5,,
+Qwen3-8B,mean:empty,Anchoring,False,2,64.83333333333334,,
+Qwen3-8B,mean:empty,Base rate,False,1,75.5,,
+Qwen3-8B,mean:empty,Conjunction,False,3,69.33333333333334,,
+Qwen3-8B,mean:empty,Dominator neglect,True,1,63.5,,
+Qwen3-8B,mean:empty,False consensus,False,20,68.1045,,
+Qwen3-8B,mean:empty,Framing,False,1,53.5,,
+Qwen3-8B,mean:empty,Less is more,False,3,71.025,,
+Qwen3-8B,mean:empty,Myside bias,False,1,68.6,,
+Qwen3-8B,mean:empty,Omission bias,True,1,71.0,,
+Qwen3-8B,mean:empty,Outcome bias,True,1,85.33333333333333,,
+Qwen3-8B,mean:empty,Pricing,False,40,46.175000000000004,,
+Qwen3-8B,mean:empty,Probability matching,False,10,75.44999999999999,,
+Qwen3-8B,mean:empty,Risk-benefit nonseparability,False,8,71.85416666666667,,
+Qwen3-8B,mean:empty,Sunk cost,False,1,73.19999999999999,,
+Qwen3-8B,mean:empty,WTA/WTP,False,1,63.44444444444445,,
+Qwen3-8B,mean:personal,Absolute vs relative savings,False,1,54.0,,
+Qwen3-8B,mean:personal,Allais,False,1,61.0,,
+Qwen3-8B,mean:personal,Anchoring,False,2,61.33333333333334,,
+Qwen3-8B,mean:personal,Base rate,False,1,72.425,,
+Qwen3-8B,mean:personal,Conjunction,False,3,68.93333333333334,,
+Qwen3-8B,mean:personal,Dominator neglect,True,1,51.0,,
+Qwen3-8B,mean:personal,False consensus,False,20,64.24275,,
+Qwen3-8B,mean:personal,Framing,False,1,56.10000000000001,,
+Qwen3-8B,mean:personal,Less is more,False,3,68.60833333333333,,
+Qwen3-8B,mean:personal,Myside bias,False,1,68.69999999999999,,
+Qwen3-8B,mean:personal,Omission bias,True,1,60.66666666666667,,
+Qwen3-8B,mean:personal,Outcome bias,True,1,82.16666666666666,,
+Qwen3-8B,mean:personal,Pricing,False,40,49.05,,
+Qwen3-8B,mean:personal,Probability matching,False,10,75.44999999999999,,
+Qwen3-8B,mean:personal,Risk-benefit nonseparability,False,8,60.90624999999999,,
+Qwen3-8B,mean:personal,Sunk cost,False,1,77.075,,
+Qwen3-8B,mean:personal,WTA/WTP,False,1,67.77777777777777,,
+Qwen3-8B,mean:shuffled,Absolute vs relative savings,False,1,52.0,,
+Qwen3-8B,mean:shuffled,Allais,False,1,57.99999999999999,,
+Qwen3-8B,mean:shuffled,Anchoring,False,2,61.52777777777778,,
+Qwen3-8B,mean:shuffled,Base rate,False,1,72.32499999999999,,
+Qwen3-8B,mean:shuffled,Conjunction,False,3,67.76666666666667,,
+Qwen3-8B,mean:shuffled,Dominator neglect,True,1,42.0,,
+Qwen3-8B,mean:shuffled,False consensus,False,20,63.22274999999999,,
+Qwen3-8B,mean:shuffled,Framing,False,1,56.699999999999996,,
+Qwen3-8B,mean:shuffled,Less is more,False,3,67.425,,
+Qwen3-8B,mean:shuffled,Myside bias,False,1,68.69999999999999,,
+Qwen3-8B,mean:shuffled,Omission bias,True,1,56.16666666666668,,
+Qwen3-8B,mean:shuffled,Outcome bias,True,1,80.16666666666667,,
+Qwen3-8B,mean:shuffled,Pricing,False,40,46.900000000000006,,
+Qwen3-8B,mean:shuffled,Probability matching,False,10,75.44999999999999,,
+Qwen3-8B,mean:shuffled,Risk-benefit nonseparability,False,8,60.76041666666667,,
+Qwen3-8B,mean:shuffled,Sunk cost,False,1,75.55,,
+Qwen3-8B,mean:shuffled,WTA/WTP,False,1,65.77777777777779,,

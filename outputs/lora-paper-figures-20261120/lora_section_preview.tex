@@ -1,0 +1,31 @@
+% Standalone preview of the integration fragments, not the full manuscript.
+% Compile from this directory with pdflatex twice.
+% This reading preview places floats inline; the manuscript fragments retain
+% two-column figure*/table* floats and inherit the paper's template.
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[10pt]{article}
+\usepackage[letterpaper,margin=0.7in,columnsep=0.25in]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\makeatletter
+\renewenvironment{figure*}[1][]{%
+  \par\medskip\noindent\begin{minipage}{\textwidth}\def\@captype{figure}%
+}{\end{minipage}\par\medskip}
+\renewenvironment{table*}[1][]{%
+  \par\medskip\noindent\begin{minipage}{\textwidth}\def\@captype{table}%
+}{\end{minipage}\par\medskip}
+\makeatother
+\raggedbottom
+\setlength{\parindent}{1em}
+\setlength{\parskip}{0pt}
+\setcounter{section}{5}
+\setcounter{subsection}{3}
+\setcounter{figure}{4}
+\begin{document}
+\input{section_5_4.tex}
+\clearpage
+\appendix
+\setcounter{section}{7}
+\input{appendix_lora_results.tex}
+\end{document}

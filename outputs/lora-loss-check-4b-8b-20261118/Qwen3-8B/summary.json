@@ -1,0 +1,113 @@
+{
+  "created_at": "2026-11-19T20:55:50.646374+00:00",
+  "design": {
+    "bootstrap": {
+      "replicates": 10000,
+      "seed": 42
+    },
+    "clean_comparisons_per_person": {
+      "max": 69,
+      "median": 53,
+      "min": 39,
+      "total": 10542
+    },
+    "integrity_tolerance": 0.01,
+    "stranger_seed": "lora-loss-check-strangers-v1",
+    "strangers_per_person": 10
+  },
+  "deviations": [
+    "Positive-control loss check added after the 0.6B benchmark result was seen; its design and reading rule were fixed before any loss-check outcome was computed.",
+    "Uses each participant's 25 held-out support QuestionIDs (Waves 1-3 persona questions); no benchmark question is used.",
+    "Teacher-forced answer-token loss, not generated answers scored by the frozen v6 grader.",
+    "Primary contrast pools 10 strangers (registered donor plus 9 seeded extras) on questions neither adapter trained on; the benchmark used only the registered donor.",
+    "Run in a separate runtime from the campaign with the same pinned packages; the GPU may differ from training, which the eval_loss reproduction gate checks."
+  ],
+  "identity_sha256": "b75c25350b53508b7f8eb785130e530159e3e7084920ece7530b17cbb1391339",
+  "integrity_gate": {
+    "max_abs_diff": 1.0466632938133102e-07,
+    "median_abs_diff": 1.5267902414572987e-08,
+    "n_failed": 0,
+    "passed": true,
+    "tolerance": 0.01
+  },
+  "model": "Qwen/Qwen3-8B",
+  "n_participants": 200,
+  "primary": {
+    "ci95": [
+      0.041453393761488835,
+      0.07161309739300759
+    ],
+    "label": "stranger minus own loss on questions neither adapter trained on (10 strangers pooled; > 0 means own fits better)",
+    "mean": 0.0562174184634863,
+    "reading": "own_better",
+    "reading_text": "Own adapters fit their own person's unseen support answers better than strangers' adapters do: person-specific learning that transfers to unseen questions."
+  },
+  "reading_rule": {
+    "no_detectable_difference": "No detectable person-specific transfer: on questions neither adapter trained on, own adapters fit no better than strangers' adapters.",
+    "not_interpretable": "Integrity gate failed: own-adapter loss did not reproduce the training-time validation loss, so no reading is made.",
+    "own_better": "Own adapters fit their own person's unseen support answers better than strangers' adapters do: person-specific learning that transfers to unseen questions.",
+    "stranger_better": "Strangers' adapters fit better than own adapters (unexpected; inspect before use)."
+  },
+  "schema_version": 1,
+  "secondary": {
+    "generic_gap": {
+      "ci95": [
+        1.3209099142159073,
+        1.498966254979652
+      ],
+      "label": "base minus stranger loss, same clean examples",
+      "mean": 1.4090535342225519
+    },
+    "personal_gap": {
+      "ci95": [
+        1.3690589078608735,
+        1.5629209121927836
+      ],
+      "label": "base minus own loss, same clean examples",
+      "mean": 1.4652709526860384
+    },
+    "personal_gap_all": {
+      "ci95": [
+        1.380425815513736,
+        1.563028605014983
+      ],
+      "label": "base minus own on all 25 held-out questions",
+      "mean": 1.4704196278598183
+    },
+    "registered_donor_all": {
+      "ci95": [
+        0.01931594652415166,
+        0.05447547425421239
+      ],
+      "label": "registered donor minus own on all 25 held-out questions (tilted toward the stranger)",
+      "mean": 0.03688311311345629
+    },
+    "registered_donor_clean": {
+      "ci95": [
+        -0.005545384972542362,
+        0.057327891980098133
+      ],
+      "label": "registered donor only, its clean questions",
+      "mean": 0.025320257454525468,
+      "n_participants": 200
+    },
+    "rho_loss": {
+      "ci95": [
+        0.029165395098333224,
+        0.04741157238310366
+      ],
+      "label": "identity gap / personal gap (share of own adapter's gain that is personal)",
+      "mean": 0.038366568558826766
+    },
+    "win_rate": {
+      "ci95": [
+        0.5681105035186967,
+        0.5947115642971899
+      ],
+      "label": "share of clean comparisons where own loss < stranger loss (chance 0.5)",
+      "mean": 0.5813757723737056
+    }
+  },
+  "study": "lora-final-paper-holdout-n200-001",
+  "units": "nats per answer token, averaged over examples"
+}

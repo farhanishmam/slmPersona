@@ -1,0 +1,13 @@
+model,contrast,label,estimate,ci_low,ci_high,p_boot,holm_p
+Qwen3-0.6B,P-S,Own - stranger (identity; registered primary),0.1534084967320266,-0.46859150326797283,0.7640924428104575,0.6256,0.6256
+Qwen3-0.6B,S-E,Stranger - base (generic adapter effect),3.294689542483659,2.695422344771241,3.906696200980391,0.0,
+Qwen3-0.6B,P-E,Own - base (total adapter effect; registered secondary),3.4480980392156857,2.7866891339869264,4.10330829248366,0.0,
+Qwen3-1.7B,P-S,Own - stranger (identity; registered primary),0.8956209150326799,-0.0887621732026144,1.8937832924836608,0.0742,0.22260000000000002
+Qwen3-1.7B,S-E,Stranger - base (generic adapter effect),-2.330674836601306,-3.4632116830065356,-1.1862987336601298,0.0,
+Qwen3-1.7B,P-E,Own - base (total adapter effect; registered secondary),-1.4350539215686262,-2.517469607843136,-0.3718570261437912,0.0094,
+Qwen3-4B,P-S,Own - stranger (identity; registered primary),0.6337679738562085,-0.46777005718954373,1.7321698120915014,0.2592,0.5184
+Qwen3-4B,S-E,Stranger - base (generic adapter effect),-1.7852875816993463,-2.848440522875815,-0.7467539215686276,0.0008,
+Qwen3-4B,P-E,Own - base (total adapter effect; registered secondary),-1.1515196078431376,-2.177710498366013,-0.11487528594771362,0.0328,
+Qwen3-8B,P-S,Own - stranger (identity; registered primary),1.7056699346405222,0.6309872957516329,2.7457205065359465,0.0016,0.0064
+Qwen3-8B,S-E,Stranger - base (generic adapter effect),-2.259669934640524,-3.3524545751633985,-1.1723979983660144,0.0,
+Qwen3-8B,P-E,Own - base (total adapter effect; registered secondary),-0.5540000000000017,-1.6668116421568644,0.5928650326797371,0.34,
