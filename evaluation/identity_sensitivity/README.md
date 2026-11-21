@@ -25,6 +25,8 @@ Human retest ι = 13.32 points.
 
 Bold marks the best condition by accuracy at each size, the one Table 1 reports.
 
+**GPT-4.1-mini** (released predictions, V6 rescore of notebook 24): ι = 0.564 points, ρ = **0.042**, on the same 192,700 fields (accuracy 71.71; human ι 13.3227, identical to v1). Computed by [notebook 28](notebooks/28_twin2k_gpt41mini_identity_sensitivity_rho_cpu.ipynb), which converts notebook 24's field scores and runs this script unchanged at `b625c1d`; its converted inputs and results (`gpt41mini_identity_sensitivity_v1`) are on Drive under `twin2k-baselines/outputs/`, with hashes in the notebook's saved report.
+
 ## Checks the script enforces
 
 - Own-pair scores reproduce every run's saved field scores exactly, and 20,000 sampled stranger pairs per run match `v6_core.score_field`.

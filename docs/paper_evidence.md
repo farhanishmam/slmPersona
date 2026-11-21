@@ -11,7 +11,7 @@
 | Decodability and positive controls | Participant-vector diagnostics and amendments | Preserve model-specific scope and failed controls |
 | Population estimation | [Notebook 25](../analysis/population_estimation/notebooks/25_twin2k_ppi_full_empty_a100_v6_cpu.ipynb) | Saved completed clean A100 Full/Empty analysis across four sizes; external exports needed; older truncated-text A9 kept separately |
 | Heterogeneity | No implementation folder yet | Dedicated analysis pending |
-| Identity sensitivity / attribution ratio ρ | [`evaluation/identity_sensitivity`](../evaluation/identity_sensitivity/README.md) | Recomputed on all A100 runs with same-question strangers (V6); Empty ι = 0 |
+| Identity sensitivity / attribution ratio ρ | [`evaluation/identity_sensitivity`](../evaluation/identity_sensitivity/README.md) | Recomputed on all A100 runs with same-question strangers (V6); Empty ι = 0; GPT-4.1-mini ρ 0.042 (notebook 28) |
 | Pipeline audit | `archive/matrix_repair`, method diagnostics, evaluation tests | Evidence imported; unified audit/checklist pending |
 
 Build final tables and figures only from explicitly selected run artifacts. A confidence interval containing zero supports no detected advantage, not automatic equivalence.
