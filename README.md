@@ -74,6 +74,7 @@ slmPersona/
 - [Evaluation](evaluation/README.md) covers V6 scoring, regression tests and the released GPT-4.1-mini and random benchmarks.
 - [Population prior](evaluation/population_prior/README.md) compares the item-median baseline with leave-one-out and retest variants.
 - [Identity sensitivity](evaluation/identity_sensitivity/README.md) measures how accuracy changes when answers are reassigned among respondents who saw the same question and context.
+- [Distributional fidelity](scripts/dfs.py) measures how closely simulated populations reproduce human response distributions across 104 binary and ordinal items. See the [scores reported in the appendix](results/paper_summary/dfs_v1/dfs.csv).
 - [Population estimation](analysis/population_estimation/README.md) compares Qwen3 Full and Empty runs with released GPT-4.1-mini predictions. Only Qwen3 has matched Empty predictions.
 - [Cross-method analysis](analysis/cross_method/README.md) documents grounding and PSII comparisons. The [archive](archive/README.md) preserves earlier campaigns and superseded notebooks.
 

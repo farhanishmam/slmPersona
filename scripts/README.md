@@ -1,11 +1,12 @@
 # Scripts by purpose
 
-Run commands from the repository root. Each script has one canonical file in a purpose-specific subfolder. The flat `.py` entries are compatibility symlinks for existing notebooks, tests, and deployment commands; edit the canonical file.
+Run commands from the repository root. Most top-level `.py` files in `scripts/` are compatibility symlinks. Edit their targets in the purpose-specific subfolders. The DFS script lives directly in `scripts/`.
 
 | Folder | Purpose | Scripts |
 |---|---|---|
 | [data](data) | Fetch and inspect benchmark inputs | `fetch_data.py`, `audit_data.py` |
 | [evaluation](evaluation) | Fetch V6 regression fixture, validate benchmark grading, build V6 tables | `fetch_v6_fixture.py`, `validate_grader.py`, `v6_tables.py` |
+| `scripts/` | Compute the distributional fidelity score (DFS) for the [appendix table](../results/paper_summary/dfs_v1/dfs.csv) | [`dfs.py`](dfs.py) |
 | [analysis](analysis) | Reports, exports, diagnostic summaries, and twin-index analysis | `report.py`, `results_table.py`, `detailed_export.py`, `diagnostics.py`, `twin_index.py` |
 | [Method-owned PSII scripts](../methods/psii/scripts) | Build vectors, prepare/collect runs, inspect injection strength and output format | `build_psii_vectors.py`, `prepare_psii_continuation.py`, `collect_psii_continuation.py`, `psii_injection_ratio.py`, `psii_smoke_report.py` |
 | [repair](repair) | Prepare, merge, and monitor historical matrix-question repairs | `prepare_matrix_repair.py`, `merge_matrix_repair.py`, `watch_matrix_repair.py` |
