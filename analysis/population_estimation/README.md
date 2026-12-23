@@ -1,5 +1,13 @@
 # Population estimation: A9 / PPI
 
+## Released GPT-4.1-mini predictions
+
+[Notebook 29](notebooks/29_twin2k_gpt41mini_ppi_v6_cpu.ipynb) uses notebook 25's estimator on the released GPT-4.1-mini predictions. With 100 labels, the effective sample size is **107.33** (95% item-bootstrap CI 105.77–109.05). No matched Empty run is available to isolate the persona's contribution.
+
+Run on a CPU in Colab or set `TWIN2K_OUTPUTS` to the local equivalent of `MyDrive/twin2k-baselines/outputs/`. The only input is [notebook 28](../../evaluation/identity_sensitivity/notebooks/28_twin2k_gpt41mini_identity_sensitivity_rho_cpu.ipynb)'s `gpt41mini_identity_sensitivity_v1/inputs/gpt41mini_v6/gpt41mini_all_field_scores.csv.gz`. The notebook verifies the hash and 71.7123% V6 accuracy before estimating the 118 non-anchoring items.
+
+The [five-model comparison](results/gpt41mini_v6/ppi_summary.csv) embeds Full results from [notebook 25](results/full_empty_a100_v6/ppi_summary.csv). Source row order differs, so the same seed selects different labeled respondents across models. Reordering GPT rows to match Qwen3-8B Full gave 1.0714× versus 1.0733× in the saved run. See the [per-item estimates](results/gpt41mini_v6/per_item.csv) and [run report](results/gpt41mini_v6/ppi_report.json) for details.
+
 ## Clean A100 Full / Empty analysis: notebook 25
 
 Start with [notebook 25](notebooks/25_twin2k_ppi_full_empty_a100_v6_cpu.ipynb) for population estimation using the current clean Waves 1–3 Full-text and matched Empty A100 field scores. This CPU-only notebook performs no inference or rescoring. It reads eight existing V6 field-score CSVs, validates their individual accuracies against the matched baselines, and checks identical Full/Empty truths for all 193,464 participant-field keys per model.
@@ -17,7 +25,7 @@ These values are transcribed from the saved notebook output; the integration did
 
 PPI drops missing truths or unreadable numeric predictions per item; it does not retain V6's zero-credit handling for those predictions in the population estimator. All 118 candidate items were used in every saved analysis. The report records input hashes, truth checks, individual-accuracy checks, and successful PDF font/plot-data checks.
 
-The notebook's A9 source hash (`6277f0e0499647752b6853fdaa8fbfd9013f1aebeafc55eb9c9b6757a5b88f8b`) matches [the retained A9 notebook](notebooks/A9_rectification.ipynb). Its estimator behavior is preserved while the input campaign changes. Inputs remain external under `/content/drive/MyDrive/twin2k-baselines/outputs/`. The notebook's aggregate exports (`population_estimation/full_empty_a100_v6/` on Drive) are imported byte-for-byte in [results/full_empty_a100_v6/](results/full_empty_a100_v6/): summary, Full−Empty contrast, per-item and per-task tables, acceptance and font checks, timings, the report JSON and figures. They contain no person-level rows. The other files in `results/` belong to the historical campaign below.
+The notebook's A9 source hash (`6277f0e0499647752b6853fdaa8fbfd9013f1aebeafc55eb9c9b6757a5b88f8b`) matches [the retained A9 notebook](notebooks/A9_rectification.ipynb). Its estimator behavior is preserved while the input campaign changes. Inputs remain external under `/content/drive/MyDrive/twin2k-baselines/outputs/`. The notebook's aggregate exports (`population_estimation/full_empty_a100_v6/` on Drive) are imported byte-for-byte in [results/full_empty_a100_v6/](results/full_empty_a100_v6/): summary, Full−Empty contrast, per-item and per-task tables, acceptance and font checks, timings, the report JSON and figures. They contain no person-level rows. The historical A9 files are documented below.
 
 ### Paper figure 5
 

@@ -47,7 +47,7 @@ slmPersona/
 │   └── pending_metrics.md           # Person-skill specification
 ├── analysis/                        # Analyses that consume method results
 │   ├── cross_method/                # Comparison notebook, report, tables, and figures
-│   └── population_estimation/       # Clean A100 Full/Empty PPI (25) and historical A9 results
+│   └── population_estimation/       # Qwen3 Full/Empty (25), released GPT-4.1-mini (29) and historical A9 PPI
 ├── experiments/                     # Run registry, source hashes, and relocation manifests
 │   ├── registry.csv                 # Imported / validated / comparison-ready status
 │   ├── cohorts.md                   # Participant-set alignment requirements
@@ -80,7 +80,7 @@ Personal LoRA was integrated from `lora-shared-personal`; see [methods/lora/READ
 
 - [Evaluation](evaluation/README.md): canonical V6 scoring, regression tests, and notebook 24's released GPT-4.1-mini / random benchmark replication, and the population-prior floor; pending person-skill work.
 - [Cross-method analysis](analysis/cross_method/README.md): imported grounding/PSII synthesis and explicit comparison limitations.
-- [Population estimation](analysis/population_estimation/README.md): notebook 25's clean A100 Full/Empty PPI analysis, plus the separate historical truncated-text A9 campaign.
+- [Population estimation](analysis/population_estimation/README.md) compares Qwen3 Full/Empty PPI (25) with released GPT-4.1-mini predictions (29) and documents the historical A9 campaign separately.
 - [Paper evidence](docs/paper_evidence.md): completed evidence, pending analyses, and paper integration.
 - [Experiments](experiments/README.md): source commits, file checksums, cohorts, environments, and acceptance status.
 - [Archive](archive/README.md): original baseline campaigns, pilot results, amendments, repairs, and superseded notebooks.
